@@ -1,0 +1,86 @@
+# Driver companion settings. Paths are relative to the repository root.
+# Override the file with DC_CONFIG=<path>. Model-specific values (normalization, thresholds,
+# class order, feature order, window length, frame rate) are NOT here: they are read from the
+# model's meta file (tcn.meta) and must never be copied into code or config.
+
+[tcn]
+model = "models/tcn/driver_3s_tcn.onnx"
+meta = "models/tcn/driver_3s_tcn.json"
+sha256 = "d7ce0ef167b5f061bde3774a8d8611de0fc4da60fadaf1621eef740b8189a86c"
+inference_stride = 1          # run the model on every Nth 15 Hz frame; 1 = every frame (run_live_3s.py)
+min_face_coverage = 0.30      # windows with face_mask.mean() below this are "no reliable data", never inferred (build_3s_dataset.py:280)
+
+[vision]
+# MediaPipe settings of the training code (run_live_3s.py:104-120)
+width = 640                   # frames are centre-cropped to 4:3 and resized: training videos were 640x480
+height = 480
+face_min_detection_confidence = 0.25
+face_min_presence_confidence = 0.25
+face_min_tracking_confidence = 0.25
+pose_min_detection_confidence = 0.3
+pose_min_presence_confidence = 0.3
+pose_min_tracking_confidence = 0.3
+preview_every = 3             # send a preview image every Nth frame
+preview_width = 320
+
+[calibration]
+# Enrollment: the driver stands in front of the camera; the measured baseline is transformed to
+# the in-car camera view before it is stored (see app/drowsiness/viewpoint.py).
+frames = 45                   # frames with a usable face, median baseline (run_live_3s.py:22,188-191)
+ear_clip = [0.18, 0.42]       # baseline EAR clip (run_live_3s.py:190)
+face_fallback = [0.28, 0.12, -15.0, 10.0, 0.0, 0.0, 0.0]   # build_3s_dataset.py:226
+pose_fallback = [0.0, 0.0, 0.55]                           # build_3s_dataset.py:227 / run_live_3s.py:191
+timeout_s = 30.0              # give up collecting after this long; missing parts use the fallbacks
+max_frontal_turn_deg = 15.0   # enrollment frames must roughly face the camera: |turn| and |nod| within these
+max_frontal_nod_deg = 25.0    # (a standing driver looks down at a dashboard camera; the transform removes it)
+min_pose_frames = 15          # fewer usable shoulder frames than this -> pose fallback
+
+[calibration.viewpoint]
+enabled = true
+# In-car camera view of a driver looking at the road, as head angles in the TCN's own convention
+# [pitch (= turn), yaw (= in-plane tilt), roll (= nod)], degrees: the chordal mean head rotation of
+# the 5 golden dev drivers over non-drowsy frames (per driver the turn is -20.6 to -31.6 deg).
+# Re-estimate for another camera position: eval/golden_pipeline.py --estimate
+# (docs/reports/phase1_installation_estimates.json).
+mount_euler_deg = [-23.6, -0.2, -1.2]
+# The same for the shoulders/nose (pose landmarks): the torso faces the road like the head, so the
+# face's turn; shoulder line level (median 1.3 deg). The enrollment torso is assumed square to the camera.
+body_mount_euler_deg = [-23.6, 0.0, 0.0]
+
+[readiness]
+# Is a driver seated in front of the camera and in driving position? Until they are, nothing is
+# inferred and nothing reaches the agent (standing up / sitting down produced false "drowsy").
+enter_s = 2.0                 # conditions must hold this long to become IN_POSITION
+exit_s = 1.0                  # ... and fail this long to leave it
+motion_exit_s = 0.25          # fast torso movement leaves position after only this long
+no_driver_s = 1.0             # no face and no shoulders this long -> NO_DRIVER
+max_torso_speed = 0.6         # shoulder widths per second (median over 0.5 s); seated golden dev drivers exceed it 0.21 % of the time, standing up is 1-2
+max_torso_speed_enter = 0.3   # entering needs a calmer torso than staying (a slow sit-down must not count as seated)
+confirm_delay_s = 0.6         # episode logic sees model outputs this late; outputs from just before leaving the position are discarded (standing up is recognised after ~0.53 s)
+min_shoulder_y = 0.45         # shoulder midpoint above this (fraction of the frame height from the top) = standing
+# entering only (never applied while seated, so slumping or nodding cannot end the position):
+max_shoulder_tilt_deg = 25.0  # |shoulder line angle|; larger = turning or getting in/out
+head_h_range = [0.15, 1.40]   # nose height above the shoulder line, shoulder widths
+shoulder_width_range = [0.18, 0.95]   # fraction of the frame width (distance to the camera)
+face_edge_margin = 0.01       # the face box must be inside the frame by this much (entering only)
+
+[gate]
+window = 3                    # last N thresholded model outputs
+agree = 2                     # ... at least this many must agree on a non-alert class
+classes = ["yawn", "severe_drowsy"]
+clear_s = 10.0                # an open episode ends after this long without agreement on a non-alert class
+update_interval_s = 2.0       # state updates to the agent while an episode is open
+cooldown_s = { yawn = 60.0, severe_drowsy = 20.0 }       # after an episode ends, no new one of this class (or lower) for this long
+dismiss_cooldown_s = { yawn = 120.0, severe_drowsy = 45.0 }  # after the LLM dismisses a candidate
+
+[agent]
+reply_timeout_s = 8.0         # no reply this long after the companion finished speaking -> "no reply" turn
+turn_max_tokens = 220         # one wake-up turn: the assessment plus at most two spoken sentences
+temperature = 0.5
+episode_volume_gain = 1.6     # speech is louder during an episode (clipped at full scale)
+episodes_jsonl = "data/episodes"   # one JSONL file per day: candidates, replies, decisions, probabilities
+
+[safety_layer]
+# Extension point for a future deterministic safety layer (app/safety/extension.py).
+# Off: the LLM is the only responder.
+enabled = false

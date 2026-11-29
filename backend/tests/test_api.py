@@ -39,9 +39,9 @@ def test_index_is_revalidated_and_assets_are_served(client):
 def test_session_and_calibration_endpoints(client):
     s = client.get("/api/session").json()
     assert s["stt"] == "off" and s["vision_mode"] == "sim" and "ear_threshold" not in s
-    assert client.get("/api/calibration").json()["state"] in ("calibrating", "calibrated")
+    assert client.get("/api/calibration").json()["state"] == "not_calibrated"   # fresh driver: enroll first
     assert client.post("/api/calibrate").json() == {"ok": True}
-    assert client.get("/api/calibration").json()["state"] == "calibrating"
+    assert client.get("/api/calibration").json()["state"] == "enrolling"
 
 
 def test_chat_validation(client):

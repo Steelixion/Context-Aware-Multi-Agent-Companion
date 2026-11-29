@@ -1,5 +1,6 @@
 """Companion Agent: LangGraph pipeline  retrieve_memory -> build_prompt -> generate+speak.
-Every await is cancellable, so the Safety Agent can kill a reply mid-token."""
+Every await is cancellable, so a reply can be dropped mid-token (barge-in, or a drowsiness
+episode: then the Wake Agent takes over the conversation)."""
 from __future__ import annotations
 
 import asyncio
@@ -37,6 +38,7 @@ class CompanionAgent:
                  arbiter: AudioArbiter):
         self.bus, self.s, self.llm, self.store, self.arbiter = bus, session, llm, store, arbiter
         self.task: asyncio.Task | None = None
+        self.wake = None            # WakeAgent: owns the conversation while a drowsiness episode is open
         self.graph = self._build_graph()
 
     # ---- lifecycle ----
@@ -44,6 +46,10 @@ class CompanionAgent:
         q = self.bus.subscribe("speech")
         while True:
             msg = await q.get()
+            if self.wake is not None and self.wake.active and msg.get("source") != "safety":
+                self._emit("user", msg["text"], str(uuid.uuid4()), True, emotion=msg.get("emotion"))
+                self.wake.on_driver_speech(msg)
+                continue
             if msg.get("source") != "safety":
                 self.cancel()  # barge-in: new utterance replaces any running reply
             self.task = asyncio.create_task(self._turn(msg), name="companion-turn")

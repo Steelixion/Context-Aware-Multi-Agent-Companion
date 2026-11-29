@@ -10,7 +10,7 @@ from app.vision.calibration import Profile, default_profile
 from app.vision.features import FrameFeatures
 from app.vision.monitor import DriverMonitor
 from app.vision.temporal_model import SEQ_FEATURES, OnnxTCN, TemporalModel, heuristic
-from app.vision.worker import SIM_MODES, SimSource
+from app.vision.worker import SIM_MODES
 
 from .conftest import vision_cfg
 
@@ -260,27 +260,8 @@ def test_failed_calibration_keeps_the_old_profile():
     assert tel[-1]["calibration"]["state"] == "calibrated" and d.m.profile.base["ear"] == 0.27
 
 
-# --------------------------------------------------------------------------- simulator scenarios
-@pytest.mark.parametrize("mode,check", [
-    ("normal", lambda tel: {t["drowsiness_level"] for t in tel} == {"ALERT"}),
-    ("drowsy", lambda tel: tel[-1]["long_closures"] >= 1 and any(t["drowsiness_level"] == "HIGH" for t in tel)),
-    ("yawning", lambda tel: tel[-1]["yawns"] >= 2),
-    ("nodding", lambda tel: tel[-1]["head_drops"] >= 3 and any(t["drowsiness_level"] == "HIGH" for t in tel)),
-    ("distracted", lambda tel: any(t["gaze"]["distracted"] for t in tel)),
-    ("slouching", lambda tel: any(t["posture"]["unstable"] for t in tel)),
-    ("no_face", lambda tel: not tel[-1]["face_detected"] and tel[-1]["quality"] == 0.0),
-])
-def test_simulator_scenarios_from_a_fresh_start(mode, check):
-    d = Drive(profile=default_profile())
-    sim = SimSource(seed=1, clock=lambda: d.t)        # the simulator shares the fake clock
-    d.m.start_calibration(d.t)
-    frames = lambda t: sim.read()[0]
-    d.run(11, frames)                                  # calibrate on the neutral driver
-    assert d.events and d.events[0]["ok"]
-    sim.set_mode(mode)
-    assert check(d.run(40, frames)), mode
-
-
+# --------------------------------------------------------------------------- simulator
+# (the simulator now drives the TCN pipeline: tests/test_vision_worker.py)
 def test_simulator_knows_every_dashboard_scenario():
     assert set(SIM_MODES) == {"normal", "drowsy", "yawning", "nodding", "distracted", "slouching", "no_face"}
 

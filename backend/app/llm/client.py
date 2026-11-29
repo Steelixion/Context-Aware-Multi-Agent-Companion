@@ -24,9 +24,14 @@ class LLMClient:
             return False
 
     async def stream(self, messages: list[dict], max_tokens: int = 160,
-                     temperature: float = 0.4) -> AsyncIterator[str]:
+                     temperature: float = 0.4, json_schema: dict | None = None) -> AsyncIterator[str]:
+        """Stream the reply's tokens. json_schema constrains the output (llama.cpp grammar /
+        OpenAI-style structured output); the tokens are still streamed as generated."""
         body = dict(model=self.model, messages=messages, max_tokens=max_tokens,
                     temperature=temperature, stream=True)
+        if json_schema is not None:
+            body["response_format"] = dict(type="json_schema",
+                                           json_schema=dict(name="reply", strict=True, schema=json_schema))
         try:
             async with self.http.stream("POST", self.base + "/chat/completions", json=body) as r:
                 if r.status_code != 200:

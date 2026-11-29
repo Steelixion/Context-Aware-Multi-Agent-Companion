@@ -7,24 +7,25 @@ This document describes how the system is built. For setup see [COMMANDS.md](../
 ```mermaid
 flowchart LR
   subgraph V["Vision process (own CPU budget)"]
-    CAM[Camera / video file / simulator] --> LM[MediaPipe Face Landmarker<br/>+ Pose Landmarker]
-    LM --> FE[Per-frame features<br/>EAR, MAR, head pose, gaze, posture]
-    FE --> CAL[Calibration<br/>median / MAD baselines]
-    FE --> MON[DriverMonitor<br/>events, PERCLOS, quality]
-    CAL --> MON
-    MON --> TM[Temporal model<br/>TCN via ONNX or heuristic]
-    TM --> RISK[EMA + max-fusion<br/>R and level]
+    CAM[Camera / video file / simulator] --> LM[MediaPipe Face + Pose Landmarker<br/>training settings, 15 Hz]
+    LM --> FE[Raw features<br/>EAR, MAR, head angles, gaze, posture]
+    FE --> ENR[Enrollment<br/>standing, facing the camera<br/>+ viewpoint transform]
+    FE --> POS[Driver-position check]
+    POS --> WIN[12-feature frames<br/>45-frame window]
+    ENR -- baseline --> WIN
+    WIN --> TCN[driver_3s_tcn<br/>ONNX, softmax, thresholds]
+    TCN --> GATE[2-of-3 gate<br/>episodes, cooldown]
   end
 
   subgraph A["Audio (threads in the orchestrator)"]
     MIC[Mic 16 kHz] --> VAD[Silero VAD v5] --> ASR[Parakeet TDT 0.6B v2 int8] --> BUS
-    MIC --> SER[Speech emotion]
     ARB[Audio arbiter] --> TTS[Piper / pyttsx3] --> SPK[Speaker]
   end
 
   subgraph O["Orchestrator (asyncio)"]
     BUS[(Event bus)]
-    SAFE[Safety Agent<br/>deterministic rules]
+    EXT[Safety extension point<br/>disabled]
+    WAKE[Wake Agent<br/>LLM wakes the driver]
     COMP[Companion Agent<br/>LangGraph]
     MEM[Memory Agent]
     SYNC[Sync manager]
@@ -34,104 +35,107 @@ flowchart LR
   LLM[[llama.cpp server<br/>separate process]]
   SQL[(SQLite)]
   VEC[(LanceDB)]
-  UI[React dashboard]
+  UI[Dashboard]
 
-  RISK -- telemetry --> BUS
-  CAL -- calibration profile --> BUS
-  LID -- transcript + language --> BUS
-  SER --> BUS
-  BUS --> SAFE & COMP & API
-  SAFE -- warn --> ARB
+  GATE -- episode events --> EXT --> BUS
+  TCN -- telemetry --> BUS
+  ENR -- baseline --> SQL
+  BUS --> WAKE & COMP & API
+  WAKE <--> LLM
   COMP <--> LLM
-  COMP -- reply --> ARB
+  WAKE & COMP -- speech --> ARB
+  WAKE -- episodes, replies, decisions --> SQL
   COMP --> MEM --> VEC
-  SAFE --> SQL
-  BUS -- profiles --> SQL
   SYNC --> SQL & VEC
   API <--> UI
 ```
 
 | Component | Where it runs | Code |
 |---|---|---|
-| Vision pipeline | separate OS process (`multiprocessing`, spawn) | `app/vision/` |
-| Speech-to-text, VAD | background thread | `app/audio/stt.py`, `vad.py`, `language.py` |
+| Vision pipeline | separate OS process (`multiprocessing`, spawn) | `app/vision/worker.py`, `app/drowsiness/` |
+| Speech-to-text, VAD | background thread | `app/audio/stt.py`, `vad.py` |
 | Text-to-speech, playback | executor threads behind the audio arbiter | `app/audio/tts.py`, `arbiter.py` |
 | Agents, API, bus | asyncio event loop | `app/agents/`, `app/api/`, `app/bus.py` |
 | LLM | llama.cpp server (OpenAI-compatible HTTP) | `app/llm/client.py` |
+| Settings | `config/companion.toml` (override: `DC_CONFIG`) | `app/settings.py` |
+
+**The LLM is the only responder to drowsiness.** There is no scripted alarm, no deterministic escalation and nothing that preempts or bypasses the LLM. The deterministic Safety Agent (`app/agents/safety.py`) is kept in the tree but disabled in `app/runtime.py`. `app/safety/extension.py` is the one marked extension point for a future deterministic layer: an interface plus `[safety_layer] enabled = false`. The runtime already passes every drowsiness event through it.
 
 ## 2. Non-blocking guarantees
 
 | Risk | Mitigation |
 |---|---|
 | LLM or speech work starves vision | Vision is its own process; the LLM is a separate server. |
-| Blocking work in the event loop | ASR, TTS, embeddings and LanceDB run in threads/executors. ASR decoding releases the GIL (measured: event-loop tick gaps unchanged while transcribing). |
-| Safety latency | The Safety Agent has its own task that reads telemetry directly; it never waits for the companion. |
-| Preemption | The arbiter keeps one playback and a priority queue (0 = safety, 5 = chat). A warning cancels the companion's generation, flushes queued chat and mutes chat for 10 s. Warnings are pre-rendered at start-up. |
+| Blocking work in the event loop | ASR, TTS, embeddings, LanceDB and the episode JSONL log run in threads/executors. |
 | Telemetry flooding | Bounded queues drop the oldest item; only the latest frame matters. |
-| Vision crash | Watchdog: no telemetry for 3 s gives a "camera signal lost" warning. |
+| One drowsy episode spamming the agent | The 2-of-3 gate feeds an episode tracker: one start event per episode, escalation and 2 s updates inside it, a cooldown after it ends. |
 | The companion hearing itself | Audio captured while the companion speaks (and 0.3 s after) is discarded; the decision is made in the audio callback, at capture time. |
 
-## 3. Vision pipeline (Implementation ch. 6.2-6.4)
+## 3. Drowsiness pipeline (`app/drowsiness/`)
 
-**Landmarks.** MediaPipe Tasks in VIDEO mode: Face Landmarker (478 points including the irises, plus the facial transformation matrix) on every frame, Pose Landmarker (33 points) on every 5th frame; posture changes slowly and the cached pose expires after 1 s. Frames are processed unmirrored; only the dashboard preview is mirrored. Measured on an i5-13420H at 640x480: 4.5 ms per frame on average, 13 ms at the 95th percentile.
+One 15 Hz frame at a time; the same `DrowsinessPipeline` class runs in the vision process and in the golden-dataset evaluation (`eval/golden_pipeline.py`), so what is measured is what runs.
 
-**Per-frame features** (`features.py`):
+**Landmarks** (`landmarks.py`). MediaPipe Face Landmarker and Pose Landmarker with the TCN training code's settings (FYP-Training `run_live_3s.py`): VIDEO mode, confidences 0.25 (face) and 0.3 (pose), the facial transformation matrix on, both models on every frame. Frames are centre-cropped to 4:3 and resized to 640×480 (the training videos' size), because the features are computed on normalized coordinates and so depend on the aspect ratio. Video files are read like the training code did: every round(fps/15)-th frame, timestamp = frame index × 1000 / fps.
 
-| Feature | Definition |
+**Features** (`features.py`). These are ported operation by operation from `build_3s_dataset.py` and `run_live_3s.py`. `tests/test_drowsiness_features.py` compares them with verbatim copies of the training functions. Raw per frame: EAR, MAR, three head angles from the transformation matrix, iris gaze h/v, and shoulder tilt, lean and head height. Two quirks of the training code are kept on purpose, because the model learned them:
+- The angle names don't match the anatomy. The rotation is decomposed as Rz·Ry·Rx, so "pitch" is the left/right head turn, "yaw" is the in-plane tilt and "roll" is the nod. This was checked by rotating a photo: a 15° in-plane rotation moves "yaw" by about 15°.
+- "tilt" is atan2 from MediaPipe's left shoulder to its right one. For a driver facing the camera that reads about ±180°, not 0° (hence norm_std ≈ 168).
+
+**12-feature frame** (`window.py`): ear_norm = EAR / EAR_base (base clipped to [0.18, 0.42]); every other value minus its baseline; face_mask and pose_mask 1/0. When a detection is lost, the last valid values are held and the mask is 0.
+
+**Calibration = enrollment** (`enrollment.py`, `viewpoint.py`). The driver is asked to stand in front of the camera and the system captures 45 usable frames:
+- Each frame must have the face fully in view, the head within 15° of facing the camera (turn) and within 25° of level (nod), and no blink.
+- The face baseline is the median of those frames. The pose baseline is the median of the shoulder frames seen meanwhile. This mirrors `run_live_3s.py:181-191`.
+
+Before the baseline is stored, it is moved into the in-car view by the **viewpoint transform**, because in the car the camera sees the seated driver from the side (the NTHU-DDD setup the model was trained on):
+- The driver's own 3-D face landmarks are rotated by dR = R_mount · R̄_enrollᵀ.
+- They are projected back orthographically, and EAR, MAR and gaze are recomputed with the training formulas.
+- The head angles come out as the mount angles.
+- The shoulders are rotated by the body's mount rotation.
+
+The mount angles in `[calibration.viewpoint]` were estimated from the golden dev clips (`eval/golden_pipeline.py --estimate`, report in `docs/reports/`). Missing parts fall back to the configured face/pose fallbacks (`build_3s_dataset.py:226-227`), and the stored baseline records which parts are enrolled and which are fallbacks. Baselines are stored per driver (SQLite `calibration_profiles`, newest active) and re-enrollment is one command (`/api/calibrate`).
+
+**Driver-position check** (`readiness.py`). Nothing is inferred and nothing reaches the agent until a driver is seated in front of the camera in driving position: shoulders visible, not moving fast, not raised as when standing, plus (to enter only) a sane distance, shoulder tilt, head height and the whole face in view, all held for 2 s. Standing up or getting out (fast torso movement) leaves the position after 0.25 s. Anything else must persist for 1 s. Head drops, slumping and a lost face never leave the position: those are drowsiness. Leaving the position clears the window and the gate, so frames from standing up or sitting down never reach the model.
+
+**TCN** (`tcn.py`). `driver_3s_tcn.onnx` with input `seq` [1, 45, 12] and output `logits` [1, 3]. Classes, feature order, normalization and thresholds are read only from the meta file, which is validated on load. Normalization: x = (seq − mean) / std, then the face features are multiplied by face_mask and the pose features by pose_mask (`train_3s_tcn.py:71-78`). Probabilities come from a softmax. Thresholded class: yawn if p_yawn ≥ t_yawn, severe_drowsy if p_drowsy ≥ t_drowsy (which overrides yawn), otherwise alert. A window whose face_mask mean is below 0.30 is never run (training excluded such windows) and is reported as "no reliable data", never as alert. The visual state is the TCN's thresholded output, with no smoothing.
+
+**2-of-3 gate and episodes** (`gate.py`):
+
+| Element | Rule |
 |---|---|
-| EAR | (‖p2−p6‖ + ‖p3−p5‖) / (2‖p1−p4‖), averaged over both eyes (6.5) |
-| MAR | (‖q3−q4‖ + ‖q5−q6‖ + ‖q7−q8‖) / (3‖q1−q2‖), inner-lip points (6.7) |
-| Head pose | Rotation from the Face Landmarker's facial transformation matrix, Euler angles by (6.10). 6-point PnP (6.9) is the fallback. |
-| Gaze | g_h = (c_x − co_x)/(ci_x − co_x) − 0.5, g_v = (c_y − eu_y)/(el_y − eu_y) − 0.5 per eye (6.11); undefined while the eye is closed |
-| Posture | shoulder tilt θ, lateral lean λ = (n_x − m_x)/w, head height δ = (m_y − n_y)/w (6.12-6.13), in pixels so they are scale-invariant |
+| Gate | last 3 model outputs; ≥ 2 equal to a non-alert class → that class is agreed (window, agreement and classes configurable); a no-data output occupies a slot and never agrees |
+| Episode start | first agreement while idle, unless that class is cooling down → one `episode_started` event (class, probabilities, position, calibration state, timestamp) |
+| Inside an episode | a more severe agreement → `episode_escalated` (same episode); every 2 s → `episode_update` with the output mix and mean probabilities since the last update |
+| Episode end | 10 s of observed time without agreement (no-data time does not count), or the LLM dismisses the candidate |
+| Cooldown | after an episode ends, no new episode of its peak class or a milder one for 60 s (yawn) / 20 s (severe); after a dismissal 120 s / 45 s; a more severe class is never blocked |
 
-Why the matrix and not PnP for head pose: against MediaPipe's own fit, 6-point PnP was 13-20° off in pitch on frontal faces and moved about 20° when the same face sat higher in the frame. Before calibration, that would have read as a head drop.
+**Wake Agent** (`app/agents/wake.py`). While an episode is open, it owns the conversation and every driver utterance is routed to it:
+- **One turn = one LLM call** constrained to `{"assessment": "confirmed|dismissed|unsure", "say": "..."}`. The "say" text is spoken sentence by sentence while it streams, louder than normal chat.
+- **When it speaks:** when an episode starts or escalates, after every driver reply (with the reply latency), and after 8 s without a reply.
+- **Tone:** the system prompt escalates urgency with severity, unanswered prompts and episode age. It asks open questions, suggests pulling over when appropriate, and treats the severe_drowsy flag as a candidate.
+- **Decisions:** "dismissed" ends the episode (a dismissal is accepted only after the driver has replied), "confirmed" is recorded. If the LLM is down, nothing is spoken (no scripted fallback) and an `agent_error` is published.
+- **Logging:** every candidate, model update, line spoken, driver reply, assessment and end goes to SQLite (`drowsiness_episodes`, `episode_log`) and to `data/episodes/<date>.jsonl` for later labelling.
 
-Sign conventions: pitch < 0 = head down; yaw > 0 = turned towards the image's right (the driver's left); roll > 0 = clockwise in the image; gaze h > 0 = towards the image's right.
-
-**Calibration** (`calibration.py`). When no usable stored profile exists, and on request, the first 10 s of usable neutral frames (face found, |yaw| ≤ 35°, |pitch| ≤ 40°) give per-feature baselines x_base = median and σ = 1.4826 · MAD (6.1-6.2). Thresholds are personal: τ_EAR = 0.80 · EAR_base (6.3), τ_MAR = MAR_base + 0.25 (6.4). Profiles are stored per driver in SQLite and loaded at the next start, so the driver is monitored with their own thresholds from the first frame and startup does not recalibrate. A calibration that sees too few usable frames keeps the previous profile.
-
-**DriverMonitor** (`monitor.py`), every frame:
-
-| Signal | Rule |
-|---|---|
-| Blink | closure shorter than 0.5 s |
-| Microsleep (long closure) | EAR < τ_EAR continuously for ≥ 1.5 s (one noisy frame tolerated) |
-| PERCLOS | share of usable frames with EAR < τ_EAR over the last 60 s (6.15) |
-| Yawn | MAR > τ_MAR for ≥ 1.2 s (brief speech gaps under 0.25 s are tolerated) |
-| Head drop | pitch ≤ −15° from neutral for ≥ 1 s |
-| Eyes off road | \|yaw\| ≥ 15°, \|g_h\| ≥ 0.10, or \|g_v\| ≥ 0.20 from baseline; distracted after 1.2 s |
-| Posture instability | D_t = max(\|θ−θ_b\|/8°, \|λ−λ_b\|/0.15, max(0, 1−δ/δ_b)/0.20) > 1 for 2.5 s (6.14) |
-| Quality | share of frames over 2 s with a tracked face and \|yaw\| ≤ 45°. Steep pitch does not lower it: that is a drowsiness sign, not bad tracking. |
-
-**Temporal estimate and risk.** Every 5 frames, p_t comes from a trained TCN (ONNX Runtime, input `[1, 45, 7]`: ear_norm, mar_rel, pitch, yaw, roll, gaze_h, gaze_v) when `DC_TEMPORAL_MODEL` is set. Otherwise it comes from a noisy-OR heuristic over current cues (PERCLOS anchored at 15 % → 0.5 and 30 % → 0.9, current eye closure, current yawn, current head drop), so the level recovers as soon as the cue ends. Then p̂_t = 0.3 · p_t + 0.7 · p̂_{t−1} (6.16) and R_t = max(p̂_t, r_t), with r_t = 1 during a microsleep or head drop (6.17). While quality is below 0.5, p̂ is held and r_t = 0, so occlusion and head turns cannot raise false alarms.
-
-| Level | Risk | Behaviour |
-|---|---|---|
-| ALERT | R < 0.50 | normal conversation |
-| MILD | 0.50 ≤ R < 0.85 | shorter, simpler, engaging replies; spoken check-in after 20 s, then not again for 120 s |
-| HIGH | R ≥ 0.85 | urgent warning, all chat stopped and muted; repeated every 6 s |
+The pre-TCN modules (`app/vision/monitor.py`, `calibration.py`, `temporal_model.py`, `features.py`, `landmarks.py`) are no longer used by the vision process. They stay in the tree, with their tests, until their removal is approved.
 
 ## 4. Telemetry contract (vision → orchestrator, one message per frame)
 
 ```json
 {
-  "ts": 1764000000.12, "face_detected": true, "quality": 1.0,
-  "ear": 0.31, "ear_norm": 0.97, "mar": 0.06, "mar_rel": 0.0,
-  "head_pose": {"yaw": -2.0, "pitch": 1.0, "roll": -1.0},
-  "gaze": {"h": 0.01, "v": 0.02, "on_road": true, "off_road_ms": 0, "distracted": false},
-  "posture": {"visible": true, "shoulder_tilt": 0.0, "lean": 0.02, "head_height": 0.58,
-              "slump_score": 0.0, "deviation": 0.1, "unstable": false},
-  "window_s": 60, "perclos": 0.06, "eyes_closed_ms": 0,
-  "blinks": 16, "long_closures": 0, "yawns": 0, "head_drops": 0,
-  "yawning": false, "head_drop": false,
-  "fatigue_score": 0.04, "risk": 0.04, "drowsiness_level": "ALERT",
-  "calibration": {"state": "calibrated", "progress": 1.0, "ear_threshold": 0.224, "mar_threshold": 0.46},
-  "source": "camera", "note": ""
+  "ts": 1764000000.12, "source": "camera", "note": "",
+  "face_detected": true, "pose_detected": true,
+  "position": {"state": "in_position", "reasons": []},
+  "state": "alert", "probs": {"alert": 0.91, "yawn": 0.05, "severe_drowsy": 0.04}, "agreed": null,
+  "face_coverage": 1.0,
+  "features": {"ear_norm": 1.02, "mar_rel": 0.01, "pitch": 1.2, "...": "the 12 TCN inputs"},
+  "raw": {"ear": 0.29, "mar": 0.12, "pitch": -14.1, "yaw": 9.8, "roll": 1.1, "gaze_h": 0.01, "gaze_v": -0.02},
+  "episode": null,
+  "calibration": {"state": "calibrated", "progress": 1.0, "face": "enrolled", "pose": "enrolled"},
+  "drowsiness_level": "ALERT", "risk": 0.04, "quality": 1.0, "head_pose": {}, "gaze": {}, "posture": {}
 }
 ```
 
-The schema is `app/contracts.py`. Angles and gaze are relative to the driver's calibrated neutral.
+`state` is `alert` / `yawn` / `severe_drowsy` (the TCN's thresholded output), `no_reliable_data`, `warming_up`, or a position state (`no_driver`, `not_in_position`, `settling`). The last line holds the legacy fields the current web dashboard reads; `drowsiness_level` is derived from the open episode (none → ALERT, yawn → MILD, severe → HIGH). Episode events travel separately as `{"type": "drowsiness", "event": {...}}`.
 
 ## 5. Voice pipeline
 
@@ -151,7 +155,8 @@ VAD choice, measured on speech mixed into synthetic cabin, pink and white noise 
 
 ## 6. Data stores
 
-- **SQLite** (WAL), schema in `app/db/schema.sql`: `users`, `monitoring_records` (one per session), `monitoring_logs` (state changes, debounced by 1 s, and every alert with its prompt), `calibration_profiles` (last 10 per driver), `sync_state`.
+- **SQLite** (WAL), schema in `app/db/schema.sql`: `users`, `monitoring_records` (one per session), `monitoring_logs`, `calibration_profiles` (enrolled baselines, last 10 per driver), `drowsiness_episodes` and `episode_log` (candidates, replies, LLM decisions, probabilities), `sync_state`.
+- **Episode log**: `data/episodes/<date>.jsonl`, the same episode records as JSON lines, for labelling and retraining.
 - **LanceDB**: `memories` (`context_text`, 384-d `embedding`, `category`, `topic`, `user_id`).
 - **Sync**: SQLite snapshot + LanceDB → zip → AES-256-GCM → upload when online (or `data/cloud_outbox/`).
 
@@ -161,13 +166,17 @@ VAD choice, measured on speech mixed into synthetic cabin, pink and white noise 
 backend/app/
   main.py, config.py, runtime.py, bus.py, contracts.py, state.py
   api/server.py                FastAPI routes + WebSocket, serves the built dashboard
-  agents/                      safety.py, companion.py, memory.py, tone_policy.py
+  settings.py                  loads config/companion.toml
+  agents/                      wake.py, companion.py, memory.py, tone_policy.py, safety.py (disabled)
+  drowsiness/                  features, landmarks, enrollment, viewpoint, readiness, window, tcn, gate, pipeline
+  safety/extension.py          extension point for a deterministic safety layer (off)
   audio/                       stt.py, vad.py, language.py, emotion.py, tts.py, arbiter.py
-  vision/                      worker.py, landmarks.py, features.py, calibration.py,
-                               monitor.py, temporal_model.py
+  vision/worker.py             the vision process (the other vision/ modules are the unused pre-TCN pipeline)
   db/                          schema.sql, relational.py, vector_store.py
   llm/client.py  memory/embeddings.py  sync/manager.py
 backend/tests/                 pytest suite
+config/companion.toml          all settings (thresholds come from the model's meta file)
+eval/golden_pipeline.py        golden-dataset evaluation of the drowsiness pipeline (one command)
 dashboard/src/                 React + Tailwind (Vite)
 scripts/download_models.py     fetches and verifies all model files into models/
 ```

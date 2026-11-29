@@ -4,6 +4,7 @@
     python scripts/download_models.py                 # speech-to-text, VAD and vision models
     python scripts/download_models.py --test-assets   # also the sample images used by the tests
     python scripts/download_models.py --only vision   # just one group
+    python scripts/download_models.py --tcn-from DIR  # install driver_3s_tcn.onnx/.json from a local folder
 
 Every file is checked against a pinned SHA-256; interrupted downloads resume; files that are
 already present and correct are skipped. Standard library only, so it runs before any pip install.
@@ -52,6 +53,12 @@ FILES = {
 STT_ARCHIVE = GH + STT_NAME + ".tar.bz2"
 STT_ARCHIVE_SHA256 = "6fc4426b54aa549a0019b8a75b8dea59164e71790a37ac56a045ad57f915f714"
 STT_FILES = ("encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt")
+# The drowsiness TCN (FYP-Training, artifacts_3s/) has no public download: it is installed from a
+# local copy and checked against these pinned hashes. config/companion.toml pins the same .onnx hash.
+TCN_FILES = {
+    "driver_3s_tcn.onnx": "d7ce0ef167b5f061bde3774a8d8611de0fc4da60fadaf1621eef740b8189a86c",
+    "driver_3s_tcn.json": "340d9b0d9e95ab091d77c88dbb3a8ec2f1e444d273f5b9bf43501fd05ef21999",
+}
 
 
 def set_models_dir(path: Path) -> None:
@@ -165,14 +172,37 @@ def get_stt() -> bool:
     return True
 
 
+def install_tcn(src: Path) -> bool:
+    ok = True
+    for name, digest in TCN_FILES.items():
+        f = Path(src) / name
+        dest = MODELS / "tcn" / name
+        if not f.is_file():
+            print(f"FAILED    tcn/{name}: not found in {src}")
+            ok = False
+            continue
+        if sha256(f) != digest:
+            print(f"FAILED    tcn/{name}: checksum mismatch (not the model this app was built for)")
+            ok = False
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, dest)
+        print(f"ok        tcn/{name}")
+    return ok
+
+
 def main() -> int:
     groups = ["stt", "vad", "vision", "test-assets"]
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--only", nargs="+", choices=groups, help="download only these groups")
     p.add_argument("--test-assets", action="store_true", help="also download the sample images for the tests")
     p.add_argument("--dest", type=Path, default=MODELS, help=argparse.SUPPRESS)  # for testing the script
+    p.add_argument("--tcn-from", type=Path, help="folder holding driver_3s_tcn.onnx and .json to install")
     a = p.parse_args()
     set_models_dir(a.dest)
+    if a.tcn_from:
+        MODELS.mkdir(exist_ok=True)
+        return 0 if install_tcn(a.tcn_from) else 1
     wanted = a.only or (["stt", "vad", "vision"] + (["test-assets"] if a.test_assets else []))
     MODELS.mkdir(exist_ok=True)
     ok = True

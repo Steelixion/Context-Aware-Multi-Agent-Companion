@@ -1,0 +1,1007 @@
+{
+ "split": "test",
+ "generated": "2026-11-30 00:48",
+ "machine": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel, Windows 11",
+ "provenance": {
+  "golden checksum": "b40837945a43c92273be3888e22a215386d4c00823636bf78da361e70cbf3a43",
+  "model sha256": "d7ce0ef167b5f061bde3774a8d8611de0fc4da60fadaf1621eef740b8189a86c",
+  "meta sha256": "340d9b0d9e95ab091d77c88dbb3a8ec2f1e444d273f5b9bf43501fd05ef21999",
+  "config sha256 (companion.toml)": "60edcc53a123cfbe",
+  "thresholds (meta)": "{\"severe_drowsy\": 0.375, \"yawn\": 0.35}",
+  "gate": "2 of 3, clear 10.0 s, cooldown {'yawn': 60.0, 'severe_drowsy': 20.0}",
+  "clips": "010_glasses, 028_nightglasses, 018_nightnoglasses, 029_noglasses, 025_sunglasses, 016_noglasses, 011_noglasses, 027_glasses"
+ },
+ "scoring": {
+  "window_drowsy_share": 0.25
+ },
+ "detection": {
+  "positive_levels": {
+   "mild_or_high": "MILD",
+   "high_only": "HIGH"
+  },
+  "frame_lag_s": 0.0,
+  "event_early_s": 1.0,
+  "event_late_s": 3.0,
+  "min_event_s": 0.5,
+  "merge_event_gap_s": 1.0,
+  "false_alarm_margin_before_s": 1.0,
+  "false_alarm_margin_after_s": 5.0
+ },
+ "clips": [
+  {
+   "clip_id": "010_glasses",
+   "steps": 4809,
+   "confusion": {
+    "alert": [
+     2535,
+     1268
+    ],
+    "yawn": [
+     105,
+     179
+    ],
+    "severe_drowsy": [
+     16,
+     447
+    ],
+    "no_reliable_data": [
+     18,
+     0
+    ],
+    "not_inferred": [
+     0,
+     241
+    ]
+   },
+   "position_steps": {
+    "in_position": 4656,
+    "not_in_position": 77,
+    "settling": 76
+   },
+   "events": [
+    {
+     "onset": 192.693,
+     "offset": 335.836,
+     "detected": true,
+     "delay_s": 0.97,
+     "already_open": false
+    }
+   ],
+   "episodes": 4,
+   "false_alarms": 1,
+   "false_alarm_times": [
+    31.4
+   ],
+   "scored_s": 320.9,
+   "non_drowsy_s": 177.8,
+   "replay_s": 1.28,
+   "inference_step_ms": {
+    "p50": 0.228599994443357,
+    "p95": 0.3720399865414945
+   },
+   "baseline": {
+    "kind": "tcn_baseline_v1",
+    "face": [
+     0.3448982238769531,
+     0.018873276188969612,
+     -14.701495170593262,
+     -2.9033572673797607,
+     -5.081046104431152,
+     -0.013445362448692322,
+     -0.012296676635742188
+    ],
+    "pose": [
+     -178.49314880371094,
+     -0.0821009948849678,
+     0.7281531095504761
+    ],
+    "source": {
+     "face": "golden_span",
+     "pose": "golden_span"
+    },
+    "info": {
+     "frames": 45,
+     "pose_frames": 45
+    }
+   }
+  },
+  {
+   "clip_id": "028_nightglasses",
+   "steps": 5290,
+   "confusion": {
+    "alert": [
+     541,
+     1541
+    ],
+    "yawn": [
+     2,
+     285
+    ],
+    "severe_drowsy": [
+     853,
+     1549
+    ],
+    "no_reliable_data": [
+     16,
+     240
+    ],
+    "not_inferred": [
+     263,
+     0
+    ]
+   },
+   "position_steps": {
+    "not_in_position": 42,
+    "settling": 109,
+    "in_position": 5139
+   },
+   "events": [
+    {
+     "onset": 10.511,
+     "offset": 21.021,
+     "detected": true,
+     "delay_s": 1.9,
+     "already_open": false
+    },
+    {
+     "onset": 29.029,
+     "offset": 159.193,
+     "detected": true,
+     "delay_s": 2.74,
+     "already_open": false
+    },
+    {
+     "onset": 267.534,
+     "offset": 367.935,
+     "detected": true,
+     "delay_s": 0.0,
+     "already_open": true
+    }
+   ],
+   "episodes": 4,
+   "false_alarms": 1,
+   "false_alarm_times": [
+    209.5
+   ],
+   "scored_s": 353.0,
+   "non_drowsy_s": 111.9,
+   "replay_s": 2.31,
+   "inference_step_ms": {
+    "p50": 0.29690004885196686,
+    "p95": 0.9259000071324403
+   },
+   "baseline": {
+    "kind": "tcn_baseline_v1",
+    "face": [
+     0.18000000715255737,
+     0.008084322325885296,
+     -22.100120544433594,
+     4.943825721740723,
+     6.784073352813721,
+     -0.002598106861114502,
+     0.06424722075462341
+    ],
+    "pose": [
+     -173.76605224609375,
+     -0.313830703496933,
+     0.7563818097114563
+    ],
+    "source": {
+     "face": "golden_span",
+     "pose": "golden_span"
+    },
+    "info": {
+     "frames": 45,
+     "pose_frames": 45
+    }
+   }
+  },
+  {
+   "clip_id": "018_nightnoglasses",
+   "steps": 5113,
+   "confusion": {
+    "alert": [
+     2094,
+     788
+    ],
+    "yawn": [
+     57,
+     337
+    ],
+    "severe_drowsy": [
+     21,
+     1510
+    ],
+    "no_reliable_data": [
+     0,
+     230
+    ],
+    "not_inferred": [
+     76,
+     0
+    ]
+   },
+   "position_steps": {
+    "not_in_position": 2,
+    "settling": 30,
+    "in_position": 5081
+   },
+   "events": [
+    {
+     "onset": 10.677,
+     "offset": 197.998,
+     "detected": true,
+     "delay_s": 1.0,
+     "already_open": false
+    },
+    {
+     "onset": 201.068,
+     "offset": 204.071,
+     "detected": true,
+     "delay_s": 0.0,
+     "already_open": true
+    }
+   ],
+   "episodes": 2,
+   "false_alarms": 1,
+   "false_alarm_times": [
+    233.2
+   ],
+   "scored_s": 341.2,
+   "non_drowsy_s": 150.8,
+   "replay_s": 2.87,
+   "inference_step_ms": {
+    "p50": 0.5246999789960682,
+    "p95": 1.0286500328220427
+   },
+   "baseline": {
+    "kind": "tcn_baseline_v1",
+    "face": [
+     0.3934839963912964,
+     0.01636536233127117,
+     -18.029552459716797,
+     -1.6329681873321533,
+     4.1446967124938965,
+     -0.06939564645290375,
+     -0.11931046843528748
+    ],
+    "pose": [
+     -174.88475036621094,
+     -0.14457444846630096,
+     0.7292687296867371
+    ],
+    "source": {
+     "face": "golden_span",
+     "pose": "golden_span"
+    },
+    "info": {
+     "frames": 45,
+     "pose_frames": 45
+    }
+   }
+  },
+  {
+   "clip_id": "029_noglasses",
+   "steps": 4082,
+   "confusion": {
+    "alert": [
+     1452,
+     1723
+    ],
+    "yawn": [
+     185,
+     176
+    ],
+    "severe_drowsy": [
+     236,
+     234
+    ],
+    "no_reliable_data": [
+     0,
+     0
+    ],
+    "not_inferred": [
+     76,
+     0
+    ]
+   },
+   "position_steps": {
+    "not_in_position": 2,
+    "settling": 30,
+    "in_position": 4050
+   },
+   "events": [
+    {
+     "onset": 6.974,
+     "offset": 133.767,
+     "detected": true,
+     "delay_s": 1.23,
+     "already_open": false
+    },
+    {
+     "onset": 145.479,
+     "offset": 150.484,
+     "detected": false,
+     "delay_s": null,
+     "already_open": false
+    },
+    {
+     "onset": 153.153,
+     "offset": 157.824,
+     "detected": false,
+     "delay_s": null,
+     "already_open": false
+    },
+    {
+     "onset": 160.494,
+     "offset": 162.529,
+     "detected": false,
+     "delay_s": null,
+     "already_open": false
+    }
+   ],
+   "episodes": 5,
+   "false_alarms": 2,
+   "false_alarm_times": [
+    219.8,
+    274.5
+   ],
+   "scored_s": 272.4,
+   "non_drowsy_s": 133.9,
+   "replay_s": 2.01,
+   "inference_step_ms": {
+    "p50": 0.3016000264324248,
+    "p95": 0.9281000238843262
+   },
+   "baseline": {
+    "kind": "tcn_baseline_v1",
+    "face": [
+     0.29719284176826477,
+     0.01966196298599243,
+     -24.044740676879883,
+     -1.4443532228469849,
+     3.4626212120056152,
+     -0.02943970263004303,
+     -0.05122882127761841
+    ],
+    "pose": [
+     -177.77432250976562,
+     -0.24371789395809174,
+     0.7064740061759949
+    ],
+    "source": {
+     "face": "golden_span",
+     "pose": "golden_span"
+    },
+    "info": {
+     "frames": 45,
+     "pose_frames": 45
+    }
+   }
+  },
+  {
+   "clip_id": "025_sunglasses",
+   "steps": 4688,
+   "confusion": {
+    "alert": [
+     1282,
+     1324
+    ],
+    "yawn": [
+     63,
+     166
+    ],
+    "severe_drowsy": [
+     153,
+     1624
+    ],
+    "no_reliable_data": [
+     0,
+     0
+    ],
+    "not_inferred": [
+     76,
+     0
+    ]
+   },
+   "position_steps": {
+    "not_in_position": 2,
+    "settling": 30,
+    "in_position": 4656
+   },
+   "events": [
+    {
+     "onset": 12.012,
+     "offset": 18.352,
+     "detected": true,
+     "delay_s": 1.07,
+     "already_open": false
+    },
+    {
+     "onset": 24.024,
+     "offset": 30.03,
+     "detected": true,
+     "delay_s": 0.0,
+     "already_open": true
+    },
+    {
+     "onset": 36.036,
+     "offset": 38.038,
+     "detected": true,
+     "delay_s": 0.0,
+     "already_open": true
+    },
+    {
+     "onset": 40.707,
+     "offset": 99.433,
+     "detected": true,
+     "delay_s": 0.0,
+     "already_open": true
+    },
+    {
+     "onset": 100.434,
+     "offset": 157.491,
+     "detected": true,
+     "delay_s": 0.0,
+     "already_open": true
+    },
+    {
+     "onset": 158.825,
+     "offset": 165.832,
+     "detected": true,
+     "delay_s": 0.0,
+     "already_open": true
+    },
+    {
+     "onset": 166.834,
+     "offset": 197.197,
+     "detected": true,
+     "delay_s": 0.0,
+     "already_open": true
+    },
+    {
+     "onset": 198.198,
+     "offset": 230.264,
+     "detected": true,
+     "delay_s": 2.6,
+     "already_open": false
+    }
+   ],
+   "episodes": 5,
+   "false_alarms": 2,
+   "false_alarm_times": [
+    262.1,
+    324.5
+   ],
+   "scored_s": 312.9,
+   "non_drowsy_s": 113.3,
+   "replay_s": 2.4,
+   "inference_step_ms": {
+    "p50": 0.34630001755431294,
+    "p95": 0.822939979843795
+   },
+   "baseline": {
+    "kind": "tcn_baseline_v1",
+    "face": [
+     0.41999998688697815,
+     0.009933875873684883,
+     -22.46825408935547,
+     -0.16717620193958282,
+     -3.285348892211914,
+     -0.05090700089931488,
+     -0.08655805885791779
+    ],
+    "pose": [
+     -178.77980041503906,
+     -0.23615480959415436,
+     0.6473537087440491
+    ],
+    "source": {
+     "face": "golden_span",
+     "pose": "golden_span"
+    },
+    "info": {
+     "frames": 45,
+     "pose_frames": 45
+    }
+   }
+  },
+  {
+   "clip_id": "016_noglasses",
+   "steps": 4283,
+   "confusion": {
+    "alert": [
+     1572,
+     1336
+    ],
+    "yawn": [
+     9,
+     0
+    ],
+    "severe_drowsy": [
+     109,
+     1181
+    ],
+    "no_reliable_data": [
+     0,
+     0
+    ],
+    "not_inferred": [
+     76,
+     0
+    ]
+   },
+   "position_steps": {
+    "not_in_position": 2,
+    "settling": 30,
+    "in_position": 4251
+   },
+   "events": [
+    {
+     "onset": 20.687,
+     "offset": 56.056,
+     "detected": true,
+     "delay_s": 0.0,
+     "already_open": true
+    },
+    {
+     "onset": 60.394,
+     "offset": 192.192,
+     "detected": true,
+     "delay_s": 0.0,
+     "already_open": true
+    }
+   ],
+   "episodes": 3,
+   "false_alarms": 2,
+   "false_alarm_times": [
+    15.5,
+    279.5
+   ],
+   "scored_s": 285.8,
+   "non_drowsy_s": 118.7,
+   "replay_s": 2.54,
+   "inference_step_ms": {
+    "p50": 0.5304000223986804,
+    "p95": 1.006350037641823
+   },
+   "baseline": {
+    "kind": "tcn_baseline_v1",
+    "face": [
+     0.41999998688697815,
+     0.014314952306449413,
+     -21.602310180664062,
+     -2.3009285926818848,
+     0.44655048847198486,
+     -0.024334996938705444,
+     -0.05992470681667328
+    ],
+    "pose": [
+     -173.85772705078125,
+     -0.1269530951976776,
+     0.7616161108016968
+    ],
+    "source": {
+     "face": "golden_span",
+     "pose": "golden_span"
+    },
+    "info": {
+     "frames": 45,
+     "pose_frames": 45
+    }
+   }
+  },
+  {
+   "clip_id": "011_noglasses",
+   "steps": 902,
+   "confusion": {
+    "alert": [
+     868,
+     0
+    ],
+    "yawn": [
+     0,
+     0
+    ],
+    "severe_drowsy": [
+     21,
+     0
+    ],
+    "no_reliable_data": [
+     13,
+     0
+    ],
+    "not_inferred": [
+     0,
+     0
+    ]
+   },
+   "position_steps": {
+    "in_position": 902
+   },
+   "events": [],
+   "episodes": 1,
+   "false_alarms": 1,
+   "false_alarm_times": [
+    43.2
+   ],
+   "scored_s": 60.2,
+   "non_drowsy_s": 60.2,
+   "replay_s": 0.6,
+   "inference_step_ms": {
+    "p50": 0.6326000147964805,
+    "p95": 0.8508099592290819
+   },
+   "baseline": {
+    "kind": "tcn_baseline_v1",
+    "face": [
+     0.41999998688697815,
+     0.03931218385696411,
+     -22.16035270690918,
+     5.125034809112549,
+     5.155943870544434,
+     -0.039282530546188354,
+     -0.0113888680934906
+    ],
+    "pose": [
+     178.56704711914062,
+     -0.15821771323680878,
+     0.6725248694419861
+    ],
+    "source": {
+     "face": "golden_span",
+     "pose": "golden_span"
+    },
+    "info": {
+     "frames": 45,
+     "pose_frames": 45
+    }
+   }
+  },
+  {
+   "clip_id": "027_glasses",
+   "steps": 967,
+   "confusion": {
+    "alert": [
+     0,
+     0
+    ],
+    "yawn": [
+     58,
+     0
+    ],
+    "severe_drowsy": [
+     831,
+     0
+    ],
+    "no_reliable_data": [
+     0,
+     0
+    ],
+    "not_inferred": [
+     78,
+     0
+    ]
+   },
+   "position_steps": {
+    "in_position": 933,
+    "not_in_position": 4,
+    "settling": 30
+   },
+   "events": [],
+   "episodes": 0,
+   "false_alarms": 0,
+   "false_alarm_times": [],
+   "scored_s": 64.5,
+   "non_drowsy_s": 64.5,
+   "replay_s": 0.56,
+   "inference_step_ms": {
+    "p50": 0.6465999758802354,
+    "p95": 0.8767399820499121
+   },
+   "baseline": {
+    "kind": "tcn_baseline_v1",
+    "face": [
+     0.41999998688697815,
+     0.017149105668067932,
+     -33.238563537597656,
+     -2.3359272480010986,
+     -1.4845439195632935,
+     -0.05688701570034027,
+     -0.06198360025882721
+    ],
+    "pose": [
+     -176.99667358398438,
+     -0.4995231032371521,
+     0.9660083651542664
+    ],
+    "source": {
+     "face": "golden_span",
+     "pose": "golden_span"
+    },
+    "info": {
+     "frames": 45,
+     "pose_frames": 45
+    }
+   }
+  }
+ ],
+ "totals": {
+  "confusion": {
+   "alert": [
+    10344,
+    7980
+   ],
+   "yawn": [
+    479,
+    1143
+   ],
+   "severe_drowsy": [
+    2240,
+    6545
+   ],
+   "no_reliable_data": [
+    47,
+    470
+   ],
+   "not_inferred": [
+    645,
+    241
+   ]
+  },
+  "drowsy_any": {
+   "precision": 0.738733544729509,
+   "recall": 0.4693815251236339,
+   "f1": 0.5740312103337565,
+   "tp": 7688,
+   "fp": 2719,
+   "fn": 8691
+  },
+  "severe_only": {
+   "precision": 0.7450199203187251,
+   "recall": 0.39959704499664206,
+   "f1": 0.5201875695437926,
+   "tp": 6545,
+   "fp": 2240,
+   "fn": 9834
+  },
+  "alert": {
+   "precision": 0.564505566470203,
+   "recall": 0.7520174482006543,
+   "f1": 0.644907883662209,
+   "tp": 10344,
+   "fp": 7980,
+   "fn": 3411
+  },
+  "inferred_share": 0.9534,
+  "windows": {
+   "gt_drowsy": 16379,
+   "gt_non_drowsy": 13755
+  },
+  "events": {
+   "total": 20,
+   "detected": 17,
+   "missed": 3,
+   "recall": 0.85,
+   "already_open": 10,
+   "delay_p50_s": 0.0,
+   "delay_p95_s": 2.628,
+   "fresh_delay_p50_s": 1.23,
+   "fresh_delay_p95_s": 2.698,
+   "episodes": 24,
+   "false_alarms": 10,
+   "non_drowsy_hours": 0.259,
+   "false_alarms_per_hour": 38.66
+  }
+ },
+ "baseline_modes": {
+  "golden_span": {
+   "confusion": {
+    "alert": [
+     10344,
+     7980
+    ],
+    "yawn": [
+     479,
+     1143
+    ],
+    "severe_drowsy": [
+     2240,
+     6545
+    ],
+    "no_reliable_data": [
+     47,
+     470
+    ],
+    "not_inferred": [
+     645,
+     241
+    ]
+   },
+   "drowsy_any": {
+    "precision": 0.738733544729509,
+    "recall": 0.4693815251236339,
+    "f1": 0.5740312103337565,
+    "tp": 7688,
+    "fp": 2719,
+    "fn": 8691
+   },
+   "severe_only": {
+    "precision": 0.7450199203187251,
+    "recall": 0.39959704499664206,
+    "f1": 0.5201875695437926,
+    "tp": 6545,
+    "fp": 2240,
+    "fn": 9834
+   },
+   "alert": {
+    "precision": 0.564505566470203,
+    "recall": 0.7520174482006543,
+    "f1": 0.644907883662209,
+    "tp": 10344,
+    "fp": 7980,
+    "fn": 3411
+   },
+   "inferred_share": 0.9534,
+   "windows": {
+    "gt_drowsy": 16379,
+    "gt_non_drowsy": 13755
+   },
+   "events": {
+    "total": 20,
+    "detected": 17,
+    "missed": 3,
+    "recall": 0.85,
+    "already_open": 10,
+    "delay_p50_s": 0.0,
+    "delay_p95_s": 2.628,
+    "fresh_delay_p50_s": 1.23,
+    "fresh_delay_p95_s": 2.698,
+    "episodes": 24,
+    "false_alarms": 10,
+    "non_drowsy_hours": 0.259,
+    "false_alarms_per_hour": 38.66
+   }
+  },
+  "enrolled_transformed": {
+   "confusion": {
+    "alert": [
+     11340,
+     7453
+    ],
+    "yawn": [
+     622,
+     1333
+    ],
+    "severe_drowsy": [
+     1101,
+     6882
+    ],
+    "no_reliable_data": [
+     47,
+     470
+    ],
+    "not_inferred": [
+     645,
+     241
+    ]
+   },
+   "drowsy_any": {
+    "precision": 0.826625075467901,
+    "recall": 0.5015568716038831,
+    "f1": 0.6243112816810428,
+    "tp": 8215,
+    "fp": 1723,
+    "fn": 8164
+   },
+   "severe_only": {
+    "precision": 0.8620819240886884,
+    "recall": 0.42017217168325294,
+    "f1": 0.564978244807487,
+    "tp": 6882,
+    "fp": 1101,
+    "fn": 9497
+   },
+   "alert": {
+    "precision": 0.603416165593572,
+    "recall": 0.8244274809160306,
+    "f1": 0.6968170087255746,
+    "tp": 11340,
+    "fp": 7453,
+    "fn": 2415
+   },
+   "inferred_share": 0.9534,
+   "windows": {
+    "gt_drowsy": 16379,
+    "gt_non_drowsy": 13755
+   },
+   "events": {
+    "total": 20,
+    "detected": 18,
+    "missed": 2,
+    "recall": 0.9,
+    "already_open": 10,
+    "delay_p50_s": 0.0,
+    "delay_p95_s": 2.0199999999999987,
+    "fresh_delay_p50_s": 1.42,
+    "fresh_delay_p95_s": 2.5199999999999996,
+    "episodes": 23,
+    "false_alarms": 10,
+    "non_drowsy_hours": 0.259,
+    "false_alarms_per_hour": 38.66
+   }
+  },
+  "enrolled_untransformed": {
+   "confusion": {
+    "alert": [
+     12645,
+     12556
+    ],
+    "yawn": [
+     5,
+     672
+    ],
+    "severe_drowsy": [
+     413,
+     2440
+    ],
+    "no_reliable_data": [
+     47,
+     470
+    ],
+    "not_inferred": [
+     645,
+     241
+    ]
+   },
+   "drowsy_any": {
+    "precision": 0.8815864022662889,
+    "recall": 0.18999938946211611,
+    "f1": 0.3126224320658998,
+    "tp": 3112,
+    "fp": 418,
+    "fn": 13267
+   },
+   "severe_only": {
+    "precision": 0.8552400981423064,
+    "recall": 0.14897124366566947,
+    "f1": 0.2537437603993345,
+    "tp": 2440,
+    "fp": 413,
+    "fn": 13939
+   },
+   "alert": {
+    "precision": 0.5017658029443276,
+    "recall": 0.9193020719738277,
+    "f1": 0.6491939624191395,
+    "tp": 12645,
+    "fp": 12556,
+    "fn": 1110
+   },
+   "inferred_share": 0.9534,
+   "windows": {
+    "gt_drowsy": 16379,
+    "gt_non_drowsy": 13755
+   },
+   "events": {
+    "total": 20,
+    "detected": 11,
+    "missed": 9,
+    "recall": 0.55,
+    "already_open": 1,
+    "delay_p50_s": 3.74,
+    "delay_p95_s": 78.975,
+    "fresh_delay_p50_s": 6.125,
+    "fresh_delay_p95_s": 81.75449999999994,
+    "episodes": 21,
+    "false_alarms": 2,
+    "non_drowsy_hours": 0.259,
+    "false_alarms_per_hour": 7.73
+   }
+  }
+ },
+ "step_ms": {
+  "p50": 0.31049997778609395,
+  "p95": 0.9155149862635878
+ }
+}

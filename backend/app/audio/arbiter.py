@@ -19,6 +19,7 @@ class _Item:
     seq: int
     text: str = ""
     lang: str = "en"
+    gain: float = 1.0
 
 
 class AudioArbiter:
@@ -56,10 +57,15 @@ class AudioArbiter:
                 self.cache[(text, lang)] = res
 
     # ---- public API ----
-    async def say(self, text: str, lang: str = "en") -> None:
+    async def say(self, text: str, lang: str = "en", gain: float = 1.0) -> None:
         if self.session.safety_active:
             return  # chat is muted
-        self.q.put_nowait(_Item(CHAT, next(self.seq), text, lang))
+        self.q.put_nowait(_Item(CHAT, next(self.seq), text, lang, gain))
+
+    @property
+    def idle(self) -> bool:
+        """Nothing playing and nothing queued."""
+        return not self.speaking and self.q.empty()
 
     async def preempt(self, text: str, lang: str = "en") -> None:
         """Mute all chat, stop current playback immediately, speak the warning first."""
@@ -103,7 +109,11 @@ class AudioArbiter:
                 if pcm is None and self.have_audio:
                     pcm = await loop.run_in_executor(None, self.tts.synth, it.text, it.lang)
                 if pcm is not None and self.have_audio:
-                    await loop.run_in_executor(None, self._play, *pcm)
+                    data, sr = pcm
+                    if it.gain != 1.0:
+                        import numpy as np
+                        data = np.clip(np.asarray(data, np.float32) * it.gain, -1.0, 1.0)
+                    await loop.run_in_executor(None, self._play, data, sr)
                 else:  # no audio device/TTS: emulate speaking time so state machine stays honest
                     await self._sleep_interruptible(min(len(it.text) * 0.055, 6.0))
             except Exception as e:  # noqa: BLE001

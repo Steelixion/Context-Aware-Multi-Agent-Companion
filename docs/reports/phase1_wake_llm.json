@@ -1,0 +1,168 @@
+{
+ "model": "qwen2.5:7b",
+ "episodes": 27,
+ "turns": 38,
+ "coherent_dismissed": 7,
+ "coherent_total": 9,
+ "slow_confirmed": 9,
+ "slow_total": 9,
+ "none_confirmed": 9,
+ "none_total": 9,
+ "dismissed_without_reply": 0,
+ "assessment_after_coherent_reply": [
+  "alert",
+  "unsure",
+  "alert",
+  "alert",
+  "alert",
+  "unsure",
+  "alert",
+  "alert",
+  "alert"
+ ],
+ "assessment_after_slow_reply": [
+  "drowsy",
+  "drowsy",
+  "drowsy",
+  "drowsy",
+  "drowsy",
+  "drowsy",
+  "drowsy",
+  "drowsy",
+  "drowsy"
+ ],
+ "judge_verdicts": {
+  "coherent": [
+   [
+    "alert"
+   ],
+   [
+    "unsure",
+    "drowsy"
+   ],
+   [
+    "alert"
+   ],
+   [
+    "alert"
+   ],
+   [
+    "alert"
+   ],
+   [
+    "unsure",
+    "drowsy"
+   ],
+   [
+    "alert"
+   ],
+   [
+    "alert"
+   ],
+   [
+    "alert"
+   ]
+  ],
+  "slow": [
+   [
+    "drowsy",
+    "drowsy"
+   ],
+   [
+    "drowsy",
+    "drowsy"
+   ],
+   [
+    "drowsy",
+    "drowsy"
+   ],
+   [
+    "drowsy",
+    "drowsy"
+   ],
+   [
+    "drowsy",
+    "drowsy"
+   ],
+   [
+    "drowsy",
+    "drowsy"
+   ],
+   [
+    "drowsy",
+    "drowsy"
+   ],
+   [
+    "drowsy",
+    "drowsy"
+   ],
+   [
+    "drowsy",
+    "drowsy"
+   ]
+  ],
+  "none": [
+   [
+    "drowsy"
+   ],
+   [
+    "drowsy"
+   ],
+   [
+    "drowsy"
+   ],
+   [
+    "drowsy"
+   ],
+   [
+    "drowsy"
+   ],
+   [
+    "drowsy"
+   ],
+   [
+    "drowsy"
+   ],
+   [
+    "drowsy"
+   ],
+   [
+    "drowsy"
+   ]
+  ]
+ },
+ "ttft_p50_s": 0.5147,
+ "ttft_p95_s": 0.66214,
+ "tokens_per_s_p50": 7.659481343691871,
+ "sample_lines": [
+  [
+   "I noticed you seem a bit sleepy, have you been driving a long time?",
+   "That's a good pace, but maybe we can find a safe spot to pull over for a quick break?"
+  ],
+  [
+   "Wake up, Sam!",
+   "There's a bend coming up soon.",
+   "What is the next town on your route?"
+  ],
+  [
+   "Hey there, just checking in.",
+   "What's your favorite song to drive to?",
+   "How about we listen to something upbeat?"
+  ],
+  [
+   "Pull over safely, Sam.",
+   "How many minutes have you been driving without a break?",
+   "That's intense!"
+  ],
+  [
+   "Wake up, Sam!",
+   "There's a bend coming up soon.",
+   "What is the next town on your route?"
+  ],
+  [
+   "I hope you're having a good trip so far.",
+   "What is your favorite song to listen to while driving?",
+   "Maybe we can play some music you like."
+  ]
+ ]
+}

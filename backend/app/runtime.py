@@ -9,9 +9,13 @@ import threading
 import time
 from dataclasses import dataclass, field
 
+from . import settings as app_settings
 from .agents.companion import CompanionAgent
 from .agents.memory import MemoryAgent
-from .agents.safety import SafetyAgent, all_alert_lines
+# Deterministic Safety Agent: DISABLED. The LLM (Wake Agent) is the only responder to drowsiness.
+# The module stays in the tree; a deterministic layer comes back through app/safety/extension.py.
+# from .agents.safety import SafetyAgent, all_alert_lines
+from .agents.wake import WakeAgent
 from .audio.arbiter import AudioArbiter
 from .audio.emotion import EmotionClassifier
 from .audio.stt import SpeechListener
@@ -20,8 +24,10 @@ from .bus import Bus
 from .config import Config
 from .db.relational import Database
 from .db.vector_store import MemoryStore
+from .drowsiness.window import Baseline
 from .llm.client import LLMClient
 from .memory.embeddings import Embedder
+from .safety.extension import make_safety_layer
 from .state import Session
 from .sync.manager import SyncManager
 from .vision import worker as vision_worker
@@ -36,6 +42,8 @@ class Runtime:
     async def start(self) -> None:
         cfg = self.cfg
         cfg.data_dir.mkdir(parents=True, exist_ok=True)
+        self.settings = app_settings.load()
+        self.settings["_root"] = str(app_settings.ROOT)
         loop = asyncio.get_running_loop()
         self.loop = loop
 
@@ -46,10 +54,11 @@ class Runtime:
         user = await self.db.get_user(uid)
         rid = await self.db.start_record(uid)
         self.session = Session(user_id=uid, record_id=rid, name=user["display_name"], lang="en")
-        self.profile = await self.db.latest_profile(uid)   # driver's last calibration, if any
-        calibrated = bool(self.profile and self.profile.get("calibrated"))
-        self.calibration: dict = dict(state="calibrated" if calibrated else "calibrating", frames=0,
-                                      profile=self.profile, stored=self.profile is not None)
+        self.profile = await self.db.latest_profile(uid)   # driver's last enrollment, if any
+        baseline = Baseline.from_dict(self.profile)          # None for a missing or old-style profile
+        self.calibration: dict = dict(state="calibrated" if baseline else "not_calibrated",
+                                      progress=1.0 if baseline else 0.0, stored=baseline is not None,
+                                      source=baseline.source if baseline else {})
 
         self.embedder = await loop.run_in_executor(None, Embedder, cfg.embed_model)
         self.store = await loop.run_in_executor(None, MemoryStore, str(cfg.lance_path), self.embedder)
@@ -58,15 +67,21 @@ class Runtime:
         self.tts = TTS(cfg.piper_bin, cfg.piper_models)
         self.arbiter = AudioArbiter(self.bus, self.session, self.tts, cfg.enable_speaker, cfg.chat_mute_seconds)
         await self.arbiter.start()
-        await self.arbiter.prerender(all_alert_lines())
+        # await self.arbiter.prerender(all_alert_lines())      # Safety Agent disabled (see imports)
 
         self.companion = CompanionAgent(self.bus, self.session, self.llm, self.store, self.arbiter)
-        self.safety = SafetyAgent(cfg, self.bus, self.session, self.arbiter, self.db,
-                                  self.companion.cancel, nudge=self.nudge_companion)
+        # self.safety = SafetyAgent(cfg, self.bus, self.session, self.arbiter, self.db,
+        #                           self.companion.cancel, nudge=self.nudge_companion)
+        self.safety_layer = make_safety_layer(self.settings)   # extension point, disabled by default
+        self.wake = WakeAgent(self.settings, self.bus, self.session, self.llm, self.arbiter, self.db,
+                              decide=self.episode_decision, cancel_companion=self.companion.cancel)
+        self.companion.wake = self.wake                        # driver speech goes to it during episodes
         self.memory = MemoryAgent(cfg, self.bus, self.session, self.llm, self.store)
         self.sync = SyncManager(cfg, self.bus, uid)
-        for coro, name in [(self.safety.run(), "safety"), (self.companion.run(), "companion"),
+        for coro, name in [(self.wake.run(), "wake"), (self.companion.run(), "companion"),
                            (self.memory.run(), "memory"), (self.sync.run(), "sync"),
+                           (self._telemetry(), "telemetry"),
+                           # (self.safety.run(), "safety"),       # Safety Agent disabled
                            (self._vision_events(), "vision-events"), (self._llm_watch(), "llm-watch")]:
             self.tasks.append(asyncio.create_task(coro, name=name))
 
@@ -74,7 +89,8 @@ class Runtime:
         ctx = mp.get_context("spawn")
         self.vq, self.pq, self.rq, self.cq, self.eq = (ctx.Queue(maxsize=8), ctx.Queue(maxsize=2),
                                                       ctx.Queue(maxsize=2), ctx.Queue(), ctx.Queue())
-        vcfg = cfg.vision_dict() | dict(profile=self.profile)
+        vcfg = cfg.vision_dict() | dict(settings=self.settings,
+                                        baseline=baseline.to_dict() if baseline else None)
         self.vproc = ctx.Process(target=vision_worker.main,
                                  args=(self.vq, self.pq, self.cq, self.eq, vcfg, self.rq),
                                  daemon=True, name="vision")
@@ -106,23 +122,54 @@ class Runtime:
                 return
 
     async def _vision_events(self) -> None:
-        """Calibration results from the vision process: store the profile, tell the dashboard."""
-        q = self.bus.subscribe("vision_event")
+        """Events from the vision process: enrollment (store the baseline, tell the UI) and
+        drowsiness episodes (to the safety extension point, then the Wake Agent via the bus)."""
+        q = self.bus.subscribe("vision_event", maxsize=512)
         while True:
             ev = await q.get()
-            if ev.get("type") != "calibration":
-                continue
-            if ev.get("ok"):
-                try:
-                    await self.db.save_profile(self.session.user_id, ev["profile"])
-                    self.profile = ev["profile"]
-                    self.sync.trigger()
-                except Exception as e:  # noqa: BLE001
-                    print(f"[runtime] could not save calibration: {e}", flush=True)
-            self.calibration = dict(state="calibrated" if ev.get("ok") else "failed",
-                                    frames=ev.get("frames", 0), profile=self.profile,
-                                    stored=self.profile is not None, ts=time.time())
-            self.bus.publish("calibration", self.calibration)
+            kind = ev.get("type")
+            try:
+                if kind == "drowsiness":
+                    await self.safety_layer.on_drowsiness(ev["event"])
+                    self.bus.publish("drowsiness", ev)
+                elif kind == "enrollment_progress":
+                    self.calibration = dict(state="enrolling", progress=ev.get("progress", 0.0),
+                                            hint=ev.get("hint", ""), stored=self.profile is not None)
+                    self.bus.publish("calibration", self.calibration)
+                elif kind == "enrollment":
+                    await self._enrolled(ev)
+            except Exception as e:  # noqa: BLE001 - one bad event must not stop the bridge
+                print(f"[runtime] vision event {kind} failed: {e}", flush=True)
+
+    async def _enrolled(self, ev: dict) -> None:
+        b = ev["baseline"]
+        if ev.get("ok"):
+            try:
+                await self.db.save_profile(self.session.user_id,
+                                           dict(b, created_at=time.time(), frames=ev.get("frames", 0)))
+                self.profile = b
+                self.sync.trigger()
+            except Exception as e:  # noqa: BLE001
+                print(f"[runtime] could not save the baseline: {e}", flush=True)
+        self.calibration = dict(state="calibrated" if ev.get("ok") else "failed", progress=1.0,
+                                frames=ev.get("frames", 0), source=b.get("source", {}),
+                                stored=self.profile is not None, ts=time.time())
+        self.bus.publish("calibration", self.calibration)
+
+    async def _telemetry(self) -> None:
+        """Keep the session's view of the driver current (the companion's tone uses it), feed the
+        safety extension point and publish the compact state for the UI."""
+        q = self.bus.subscribe("telemetry", maxsize=8)
+        last_state = None
+        while True:
+            tel = await q.get()
+            self.session.telemetry = tel
+            await self.safety_layer.on_telemetry(tel)
+            state = (tel.get("state"), tel.get("drowsiness_level"), (tel.get("position") or {}).get("state"))
+            if state != last_state:
+                last_state = state
+                self.bus.publish("state", dict(state=state[0], level=state[1], position=state[2],
+                                               episode=tel.get("episode")))
 
     async def _llm_watch(self, every: float = 10.0) -> None:
         """Keep the LLM server's availability current (dashboard chip) without blocking requests."""
@@ -140,9 +187,14 @@ class Runtime:
         self.bus.publish("speech", dict(text=prompt, lang="en", emotion="neutral", source="safety"))
 
     def calibrate(self) -> None:
-        self.calibration = dict(self.calibration, state="calibrating")
-        self.cq.put({"type": "calibrate"})
+        """Start enrollment: the driver stands in front of the camera (see app/drowsiness/enrollment.py)."""
+        self.calibration = dict(self.calibration, state="enrolling", progress=0.0)
+        self.cq.put({"type": "enroll"})
         self.bus.publish("calibration", self.calibration)
+
+    def episode_decision(self, episode_id: str, action: str) -> None:
+        """The Wake Agent's decision on a candidate: 'dismiss' (false positive) or 'confirm'."""
+        self.cq.put({"type": "episode", "action": action, "episode_id": episode_id})
 
     async def stop(self) -> None:
         self._stop.set()
@@ -155,7 +207,12 @@ class Runtime:
         # cancel an in-flight reply and every agent, and wait for them, before closing the
         # LLM client and the database they use
         self.companion.cancel()
-        running = [t for t in (*self.tasks, self.companion.task) if t is not None]
+        if self.wake.ep is not None:
+            try:
+                await self.db.episode_update(self.wake.ep.episode_id, ended_at=time.time(), end_reason="shutdown")
+            except Exception:  # noqa: BLE001
+                pass
+        running = [t for t in (*self.tasks, self.companion.task, self.wake.turn) if t is not None]
         for t in running:
             t.cancel()
         await asyncio.gather(*running, return_exceptions=True)

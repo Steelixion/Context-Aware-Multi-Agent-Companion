@@ -27,6 +27,13 @@ This downloads about 460 MB compressed (~630 MB extracted) into `models/` (git-i
 | `models/vad/` | Silero VAD v5 |
 | `models/vision/` | MediaPipe Face Landmarker and Pose Landmarker (lite) |
 | `models/test-assets/` | sample photos for the tests |
+| `models/tcn/` | the drowsiness TCN (`driver_3s_tcn.onnx` + `.json`); no public download, install it from a local copy (below) |
+
+The TCN comes from the training project (FYP-Training, `artifacts_3s/`). Install it with its pinned checksum:
+
+```powershell
+python scripts/download_models.py --tcn-from C:\path\to\artifacts_3s
+```
 
 Backend:
 
@@ -70,7 +77,7 @@ $env:DC_VISION_MODE = "camera"
 .\.venv\Scripts\python -m app.main
 ```
 
-Sit in front of the camera and look ahead normally for the first 10 seconds while the dashboard says "Calibrating". Your baselines are saved and reused next time; press **Recalibrate** after moving the camera or changing drivers.
+**Enrollment (once per driver).** Press **Recalibrate** (or `Invoke-RestMethod -Method Post http://127.0.0.1:8000/api/calibrate`), stand in front of the camera facing it, with your shoulders in view, and hold still for a few seconds. The app captures 45 frames, transforms the measurements to the in-car camera view and stores them as your baseline. Until then it uses the fallback baseline and says so (`calibration.face = "fallback"`). Nothing is inferred until you sit in driving position and hold still for 2 s.
 
 **Live camera and voice:**
 
@@ -151,18 +158,16 @@ There are about 280 tests, taking roughly 70 s. Tests that need a model or the s
 
 ## 6. Configuration
 
-Every setting is an environment variable named `DC_<NAME>`.
+Drowsiness, enrollment, the driver-position check, the gate and the wake-up agent are configured in **`config/companion.toml`** (every value is commented with its source). Use `DC_CONFIG` to point to another file. The model's own values (feature order, normalization, thresholds, classes) are read from `models/tcn/driver_3s_tcn.json` only.
+
+Everything else is an environment variable named `DC_<NAME>`.
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `DC_VISION_MODE` | `sim` | `sim` (simulator) or `camera` |
 | `DC_CAMERA_INDEX` | `0` | webcam index |
 | `DC_VIDEO_FILE` | | in camera mode, read this video file instead of a webcam |
-| `DC_VISION_FPS` | `15` | vision frame rate |
-| `DC_CALIBRATION_SECONDS` | `10` | length of the calibration phase |
-| `DC_YAWN_SECONDS` | `1.2` | how long the mouth must stay open for a yawn |
-| `DC_DISTRACTION_SECONDS` | `1.2` | eyes off the road this long counts as distraction |
-| `DC_TEMPORAL_MODEL` | | trained TCN (`.onnx`); see `app/vision/temporal_model.py` for the input contract |
+| `DC_CONFIG` | `config/companion.toml` | the settings file |
 | `DC_FACE_MODEL`, `DC_POSE_MODEL` | `models/vision/...` | MediaPipe model files |
 | `DC_ENABLE_MIC` | `0` | `1` turns on voice input |
 | `DC_MIC_SOURCE` | `device` | `device` = default microphone; `stream` = 16 kHz mono int16 PCM sent in real time to the `/ws/audio` WebSocket (used by the evaluation harness in `eval/`) |
@@ -180,6 +185,20 @@ Every setting is an environment variable named `DC_<NAME>`.
 | `DC_HOST`, `DC_PORT` | `127.0.0.1`, `8000` | server address |
 | `DC_CLOUD_URL`, `DC_CLOUD_TOKEN` | | optional encrypted profile sync target |
 
+## 6a. Golden-dataset evaluation of the drowsiness pipeline
+
+One command replays the golden clips listed in `eval/config/golden_pipeline.yaml` through the app's own pipeline (MediaPipe → features → position check → TCN → thresholds → 2-of-3 gate → episodes) and writes `docs/reports/phase1_golden.md` and `.json`. The first run extracts landmarks, about 5 minutes per clip with 4 workers, cached in `results/golden_cache`. After that, re-scoring a change to the model, the thresholds, the gate or the position check takes about 30 s per clip.
+
+```powershell
+.\backend\.venv\Scripts\python eval\golden_pipeline.py
+```
+
+```powershell
+.\backend\.venv\Scripts\python eval\golden_pipeline.py --estimate
+```
+
+`--estimate` uses the dev clips only. It estimates the in-car camera viewpoint and the position-check ranges, and checks the viewpoint transform on real frames.
+
 ## 7. Troubleshooting
 
 | Symptom | Fix |
@@ -188,7 +207,9 @@ Every setting is an environment variable named `DC_<NAME>`.
 | `stt: parakeet (no mic)` | no input device found, or another app holds it exclusively |
 | `stt: parakeet + energy VAD` | the Silero model is missing; the energy fallback only works in a quiet room |
 | "camera pipeline unavailable" / no face | check the camera isn't in use by another app and isn't covered, and the face is lit and in frame; try `DC_CAMERA_INDEX=1` |
-| "Calibration failed" | the face wasn't visible for enough of the 10 s; face the camera and press Recalibrate |
+| "Calibration failed" / `calibration.face = "fallback"` | enrollment didn't get 45 usable frames in 30 s: stand facing the camera with your whole face in view, eyes open, and press Recalibrate |
+| `position.state` stays `not_in_position` | the telemetry's `position.reasons` say why (shoulders not visible, too far, standing...); the ranges are in `[readiness]` of `config/companion.toml` |
+| TCN unavailable in the log | install the model: `python scripts/download_models.py --tcn-from <folder>` |
 | Posture shows "shoulders not visible" | move the camera so both shoulders are in frame; posture is then monitored too |
 | "LLM offline" | start `llama-server` on port 8080 (or set `DC_LLM_URL`) |
 | Port 8000 in use | `$env:DC_PORT = "8001"` |

@@ -136,3 +136,47 @@ class Database:
                 (time.time(), record_id),
             )
         await self.conn.commit()
+
+    # ---- drowsiness episodes ----
+    async def episode_started(self, record_id: str, episode_id: str, started_at: float, cls: str,
+                              event: dict) -> None:
+        await self.conn.execute(
+            "INSERT OR IGNORE INTO drowsiness_episodes(episode_id, record_id, started_at, initial_class,"
+            " peak_class, start_json) VALUES (?,?,?,?,?,?)",
+            (episode_id, record_id, started_at, cls, cls, json.dumps(event)))
+        await self.conn.commit()
+
+    async def episode_update(self, episode_id: str, *, peak_class: str | None = None,
+                             llm_decision: str | None = None, decided_at: float | None = None,
+                             ended_at: float | None = None, end_reason: str | None = None) -> None:
+        sets, vals = [], []
+        for col, v in (("peak_class", peak_class), ("llm_decision", llm_decision), ("decided_at", decided_at),
+                       ("ended_at", ended_at), ("end_reason", end_reason)):
+            if v is not None:
+                sets.append(f"{col}=?")
+                vals.append(v)
+        if not sets:
+            return
+        await self.conn.execute(f"UPDATE drowsiness_episodes SET {', '.join(sets)} WHERE episode_id=?",
+                                (*vals, episode_id))
+        await self.conn.commit()
+
+    async def episode_log(self, episode_id: str, kind: str, *, ts: float | None = None, text: str | None = None,
+                          reply_latency_s: float | None = None, assessment: str | None = None,
+                          data: dict | None = None) -> None:
+        await self.conn.execute(
+            "INSERT INTO episode_log(episode_id, ts, kind, text, reply_latency_s, assessment, data_json)"
+            " VALUES (?,?,?,?,?,?,?)",
+            (episode_id, ts or time.time(), kind, text, reply_latency_s, assessment,
+             json.dumps(data) if data is not None else None))
+        await self.conn.commit()
+
+    async def episodes(self, record_id: str) -> list[dict]:
+        cur = await self.conn.execute(
+            "SELECT * FROM drowsiness_episodes WHERE record_id=? ORDER BY started_at", (record_id,))
+        return [dict(r) for r in await cur.fetchall()]
+
+    async def episode_entries(self, episode_id: str) -> list[dict]:
+        cur = await self.conn.execute(
+            "SELECT * FROM episode_log WHERE episode_id=? ORDER BY ts, log_id", (episode_id,))
+        return [dict(r) for r in await cur.fetchall()]

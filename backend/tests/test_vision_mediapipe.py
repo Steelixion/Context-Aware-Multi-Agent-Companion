@@ -9,9 +9,12 @@ import numpy as np
 import pytest
 
 from app.vision.features import GAZE_L, GAZE_R, HeadPose, extract
+from app import settings
 from app.vision.worker import CameraSource
 
 from .conftest import ASSETS, CFG, needs_vision, vision_cfg
+
+SETTINGS = settings.load()
 
 pytestmark = needs_vision
 
@@ -141,10 +144,10 @@ def test_video_mode_timestamps_and_pose_cache():
 
 @pytest.fixture
 def clip(tmp_path):
-    """3 s video of the photo slowly rolling (+-10 deg), 640 wide."""
-    im = cv2.resize(img("business-person.png"), (640, 906))
+    """3 s, 15 fps video of the photo (a 4:3 head-and-shoulders view) slowly rolling (+-10 deg)."""
+    im = cv2.resize(img("business-person.png"), (640, 906))[:480]
     path = str(tmp_path / "drive.avi")
-    out = cv2.VideoWriter(path, cv2.VideoWriter_fourcc(*"MJPG"), 15, (640, 906))
+    out = cv2.VideoWriter(path, cv2.VideoWriter_fourcc(*"MJPG"), 15, (640, 480))
     for i in range(45):
         out.write(rotate(im, 10 * np.sin(i / 45 * 2 * np.pi)))
     out.release()
@@ -152,13 +155,15 @@ def clip(tmp_path):
 
 
 def test_camera_source_on_a_video_file(clip):
-    src = CameraSource(vision_cfg(video_file=clip))
+    """The vision process's camera source: TCN raw features from MediaPipe at 15 Hz."""
+    src = CameraSource(vision_cfg(video_file=clip), SETTINGS)
     try:
         frames = [src.read() for _ in range(60)]        # more frames than the clip: it loops
         feats = [f for f, frame in frames if frame is not None]
-        assert len(feats) == 60 and all(f.face and f.posture is not None for f in feats)
-        rolls = [f.roll for f in feats[:45]]
-        assert max(rolls) - min(rolls) == pytest.approx(20, abs=4)   # follows the +-10 deg roll
+        assert len(feats) == 60 and all(f.face is not None and f.pose is not None for f in feats)
+        assert src.reader.stride == 1                    # a 15 fps file is read frame by frame
+        tilt = [f.face[3] for f in feats[:45]]           # the TCN's "yaw" is the in-plane head tilt
+        assert max(tilt) - min(tilt) == pytest.approx(20, abs=4)     # follows the +-10 deg roll
         jpg = base64.b64decode(src.preview(frames[0][1]))
         assert jpg[:2] == b"\xff\xd8" and len(jpg) > 1000            # a JPEG
     finally:
@@ -166,9 +171,9 @@ def test_camera_source_on_a_video_file(clip):
 
 
 def test_camera_source_reports_unreadable_video(tmp_path):
-    src = CameraSource(vision_cfg(video_file=str(tmp_path / "missing.avi")))
+    src = CameraSource(vision_cfg(video_file=str(tmp_path / "missing.avi")), SETTINGS)
     try:
         f, frame = src.read()
-        assert frame is None and not f.face and "could not be opened" in src.note
+        assert frame is None and f.face is None and "could not be opened" in src.note
     finally:
         src.close()

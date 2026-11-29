@@ -16,7 +16,7 @@ import numpy as np
 
 from ..bus import Bus
 from .emotion import EmotionClassifier
-from .vad import SR, make_segmenter
+from .vad import END_SILENCE_S, SR, make_segmenter
 
 BLOCK_S = 0.05      # mic callback block (50 ms)
 ECHO_TAIL_S = 0.3   # keep the mic muted this long after the companion stops talking (room echo)
@@ -196,8 +196,12 @@ class SpeechListener:
         if not text:
             return
         emo = self.emotion.classify(audio, SR)
+        audio_s = len(audio) / SR
+        # the VAD closes an utterance after END_SILENCE_S of silence, so speech started about
+        # this long before transcription began (used to time the driver's replies)
         self._publish("speech", dict(text=text, lang=ASR_LANG, emotion=emo, source="voice",
-                                     ts=time.time()))
+                                     ts=time.time(), audio_s=round(audio_s, 2),
+                                     speech_start_ts=round(t0 - END_SILENCE_S - audio_s, 3)))
         _log(f"[stt] {len(audio) / SR:.1f}s audio -> {dt * 1000:.0f} ms, lang={ASR_LANG}: {text}")
 
 
