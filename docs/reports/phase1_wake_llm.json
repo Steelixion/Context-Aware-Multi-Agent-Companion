@@ -1,32 +1,23 @@
 {
- "model": "qwen2.5:7b",
- "episodes": 27,
- "turns": 38,
- "coherent_dismissed": 7,
- "coherent_total": 9,
- "slow_confirmed": 9,
- "slow_total": 9,
- "none_confirmed": 9,
- "none_total": 9,
+ "model": "gemma-4-E2B-it-Q4_0",
+ "episodes": 10,
+ "turns": 13,
+ "spoken_turns": 23,
+ "empty_spoken_turns": 0,
+ "coherent_dismissed": 4,
+ "coherent_total": 4,
+ "slow_confirmed": 3,
+ "slow_total": 3,
+ "none_confirmed": 3,
+ "none_total": 3,
  "dismissed_without_reply": 0,
  "assessment_after_coherent_reply": [
   "alert",
-  "unsure",
-  "alert",
-  "alert",
-  "alert",
-  "unsure",
   "alert",
   "alert",
   "alert"
  ],
  "assessment_after_slow_reply": [
-  "drowsy",
-  "drowsy",
-  "drowsy",
-  "drowsy",
-  "drowsy",
-  "drowsy",
   "drowsy",
   "drowsy",
   "drowsy"
@@ -35,23 +26,6 @@
   "coherent": [
    [
     "alert"
-   ],
-   [
-    "unsure",
-    "drowsy"
-   ],
-   [
-    "alert"
-   ],
-   [
-    "alert"
-   ],
-   [
-    "alert"
-   ],
-   [
-    "unsure",
-    "drowsy"
    ],
    [
     "alert"
@@ -75,30 +49,6 @@
    [
     "drowsy",
     "drowsy"
-   ],
-   [
-    "drowsy",
-    "drowsy"
-   ],
-   [
-    "drowsy",
-    "drowsy"
-   ],
-   [
-    "drowsy",
-    "drowsy"
-   ],
-   [
-    "drowsy",
-    "drowsy"
-   ],
-   [
-    "drowsy",
-    "drowsy"
-   ],
-   [
-    "drowsy",
-    "drowsy"
    ]
   ],
   "none": [
@@ -110,59 +60,38 @@
    ],
    [
     "drowsy"
-   ],
-   [
-    "drowsy"
-   ],
-   [
-    "drowsy"
-   ],
-   [
-    "drowsy"
-   ],
-   [
-    "drowsy"
-   ],
-   [
-    "drowsy"
-   ],
-   [
-    "drowsy"
    ]
   ]
  },
- "ttft_p50_s": 0.5147,
- "ttft_p95_s": 0.66214,
- "tokens_per_s_p50": 7.659481343691871,
+ "ttft_p50_s": 1.1047,
+ "ttft_p95_s": 1.6107899999999997,
+ "tokens_per_s_p50": 14.746703678001387,
  "sample_lines": [
   [
-   "I noticed you seem a bit sleepy, have you been driving a long time?",
-   "That's a good pace, but maybe we can find a safe spot to pull over for a quick break?"
+   "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+   "Lahore is a long drive. What is the next major landmark you expect to see?"
   ],
   [
-   "Wake up, Sam!",
-   "There's a bend coming up soon.",
-   "What is the next town on your route?"
+   "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+   "Take a deep breath for me. Where are we headed next?",
+   "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car."
   ],
   [
-   "Hey there, just checking in.",
-   "What's your favorite song to drive to?",
-   "How about we listen to something upbeat?"
+   "Sam, wake up now. Look at the road ahead immediately.",
+   "Sam, I need you to focus right now. Tell me what you see directly in front of the car."
   ],
   [
-   "Pull over safely, Sam.",
-   "How many minutes have you been driving without a break?",
-   "That's intense!"
+   "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+   "That sounds like an exciting match. Which team are you rooting for right now?"
   ],
   [
-   "Wake up, Sam!",
-   "There's a bend coming up soon.",
-   "What is the next town on your route?"
+   "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+   "Take a deep breath for me now. What is the next exit sign you see?",
+   "Sam, please focus on the road ahead. Tell me what you see directly in front of the car."
   ],
   [
-   "I hope you're having a good trip so far.",
-   "What is your favorite song to listen to while driving?",
-   "Maybe we can play some music you like."
+   "Sam, wake up now. Look straight ahead at the road.",
+   "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car."
   ]
  ]
 }

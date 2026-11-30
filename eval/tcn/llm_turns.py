@@ -40,14 +40,28 @@ class Recorder:
 
 
 class Speaker:
+    """Stands in for the audio arbiter: keeps each spoken turn (text pushed between flushes)."""
+
     def __init__(self):
-        self.said, self.idle = [], True
+        self.said, self.idle, self.speaking, self._buf = [], True, False, ""
+
+    def push_text(self, text, gain=1.0):
+        self._buf += text
+
+    def flush(self):
+        if self._buf.strip():
+            self.said.append(self._buf.strip())
+        self._buf = ""
 
     async def say(self, text, lang="en", gain=1.0):
-        self.said.append(text)
+        self.push_text(text)
+        self.flush()
 
-    def flush_chat(self):
-        pass
+    def drop_partial(self):
+        self._buf = ""
+
+    def cancel(self):
+        self._buf = ""
 
 
 async def run_episodes(starts: list[dict], cfg: dict, llm_url: str, llm_model: str, out_jsonl: Path) -> dict:
@@ -56,7 +70,7 @@ async def run_episodes(starts: list[dict], cfg: dict, llm_url: str, llm_model: s
     from app.db.relational import Database
     from app.llm.client import LLMClient
     from app.state import Session
-    llm = LLMClient(llm_url, llm_model)
+    llm = LLMClient(llm_url, llm_model, cfg["llm"]["request_extra"])
     if not await llm.available():
         raise SystemExit(f"LLM server not reachable at {llm_url}")
     cfg = copy.deepcopy(cfg)
@@ -111,7 +125,8 @@ async def run_episodes(starts: list[dict], cfg: dict, llm_url: str, llm_model: s
                 results.append(dict(clip=start["clip"], cls=start["cls"], profile=profile,
                                     assessments=assessments, decisions=decisions,
                                     ttft=[t["ttft"] for t in say_turns], tps=[t["tps"] for t in say_turns],
-                                    said=spk.said))
+                                    said=spk.said, spoken_turns=len(say_turns),
+                                    empty_turns=sum(1 for t in say_turns if not t["tokens"])))
                 print(f"  {start['clip']} {start['cls']:13} {profile:8} -> {assessments} decisions={decisions}", flush=True)
         await db.close()
     await llm.close()
@@ -126,6 +141,8 @@ def summarize(results: list[dict], model: str) -> dict:
     tps = [x for r in results for x in r["tps"] if x is not None]
     return dict(
         model=model, episodes=len(results), turns=sum(len(r["assessments"]) for r in results),
+        spoken_turns=sum(r["spoken_turns"] for r in results),
+        empty_spoken_turns=sum(r["empty_turns"] for r in results),      # must be 0
         coherent_dismissed=sum("dismiss" in r["decisions"] for r in by["coherent"]), coherent_total=len(by["coherent"]),
         slow_confirmed=sum("confirm" in r["decisions"] for r in by["slow"]), slow_total=len(by["slow"]),
         none_confirmed=sum("confirm" in r["decisions"] for r in by["none"]), none_total=len(by["none"]),

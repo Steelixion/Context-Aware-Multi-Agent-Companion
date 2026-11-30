@@ -19,7 +19,7 @@ from .agents.wake import WakeAgent
 from .audio.arbiter import AudioArbiter
 from .audio.emotion import EmotionClassifier
 from .audio.stt import SpeechListener
-from .audio.tts import TTS
+from .audio.tts import make_tts
 from .bus import Bus
 from .config import Config
 from .db.relational import Database
@@ -45,6 +45,7 @@ class Runtime:
         cfg.data_dir.mkdir(parents=True, exist_ok=True)
         self.settings = app_settings.load()
         self.settings["_root"] = str(app_settings.ROOT)
+        self.settings["_data_dir"] = str(cfg.data_dir)
         loop = asyncio.get_running_loop()
         self.loop = loop
 
@@ -63,12 +64,12 @@ class Runtime:
 
         self.embedder = await loop.run_in_executor(None, Embedder, cfg.embed_model)
         self.store = await loop.run_in_executor(None, MemoryStore, str(cfg.lance_path), self.embedder)
-        self.llm = LLMClient(cfg.llm_url, cfg.llm_model)
+        self.llm = LLMClient(cfg.llm_url, cfg.llm_model, self.settings["llm"]["request_extra"])
         self.llm_online = False
-        self.tts = TTS(cfg.piper_bin, cfg.piper_models)
-        self.arbiter = AudioArbiter(self.bus, self.session, self.tts, cfg.enable_speaker, cfg.chat_mute_seconds)
+        # Pocket TTS to the speaker; with the speaker off, the same streaming path on silence
+        self.tts = make_tts(self.settings["tts"], app_settings.ROOT, speaker=cfg.enable_speaker)
+        self.arbiter = AudioArbiter(self.bus, self.session, self.tts, cfg.chat_mute_seconds)
         await self.arbiter.start()
-        # await self.arbiter.prerender(all_alert_lines())      # Safety Agent disabled (see imports)
 
         self.companion = CompanionAgent(self.bus, self.session, self.llm, self.store, self.arbiter)
         # self.safety = SafetyAgent(cfg, self.bus, self.session, self.arbiter, self.db,
@@ -82,7 +83,8 @@ class Runtime:
                            (self.memory.run(), "memory"),
                            (self._telemetry(), "telemetry"),
                            # (self.safety.run(), "safety"),       # Safety Agent disabled
-                           (self._vision_events(), "vision-events"), (self._llm_watch(), "llm-watch")]:
+                           (self._vision_events(), "vision-events"), (self._llm_watch(), "llm-watch"),
+                           (self._driver_voice(), "driver-voice")]:
             self.tasks.append(asyncio.create_task(coro, name=name))
 
         # vision runs in a separate process; daemon threads bridge its queues to the bus
@@ -179,6 +181,13 @@ class Runtime:
                 self.bus.publish("state", dict(state=state[0], level=state[1], position=state[2],
                                                episode=tel.get("episode")))
 
+    async def _driver_voice(self) -> None:
+        """The VAD's speaking on/off: the Wake Agent waits while the driver answers."""
+        q = self.bus.subscribe("vad", maxsize=64)
+        while True:
+            msg = await q.get()
+            self.wake.on_driver_voice(bool(msg.get("speaking")))
+
     async def _llm_watch(self, every: float = 10.0) -> None:
         """Keep the LLM server's availability current (dashboard chip) without blocking requests."""
         while True:
@@ -217,7 +226,7 @@ class Runtime:
         self.companion.cancel()
         if self.wake.turn and not self.wake.turn.done():
             self.wake.turn.cancel()
-        self.arbiter.flush_chat()
+        self.arbiter.cancel()
 
     def clear_memory(self) -> None:
         async def go():

@@ -26,15 +26,6 @@ def _first(*candidates: Path) -> str:
     return next((str(p) for p in candidates if p.is_file()), "")
 
 
-def _discover_voices() -> str:
-    """Map '<lang>_<REGION>-name-quality.onnx' Piper voices to 'lang=path' (models/tts or tts/voices)."""
-    found: dict[str, str] = {}
-    for d in (MODELS / "tts", ROOT / "tts" / "voices"):
-        for f in sorted(d.glob("*.onnx")):
-            found.setdefault(f.name.split("_")[0], str(f))
-    return ",".join(f"{k}={v}" for k, v in found.items())
-
-
 def _discover_asr() -> str:
     """First sherpa-onnx Parakeet TDT model dir (encoder/decoder/joiner/tokens) in models/stt."""
     needed = ("encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt")
@@ -86,9 +77,6 @@ class Config:
     vad_model: str = field(default_factory=lambda: _env(
         "VAD_MODEL", _first(MODELS / "vad" / "silero_vad_v5.onnx", MODELS / "vad" / "silero_vad.onnx")))
     vad_threshold: float = field(default_factory=lambda: _env("VAD_THRESHOLD", 0.5, float))
-    piper_bin: str = field(default_factory=lambda: _env("PIPER_BIN", "piper"))
-    # "en=path.onnx,es=path.onnx"; if unset, voices in models/tts or tts/voices are auto-detected
-    piper_models: str = field(default_factory=lambda: _env("PIPER_MODELS", _discover_voices()))
     ser_model: str = field(default_factory=lambda: _env("SER_MODEL", ""))  # HF audio-classification id
 
     # --- memory ---

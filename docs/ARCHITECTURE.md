@@ -19,7 +19,7 @@ flowchart LR
 
   subgraph A["Audio (threads in the orchestrator)"]
     MIC[Mic 16 kHz] --> VAD[Silero VAD v5] --> ASR[Parakeet TDT 0.6B v2 int8] --> BUS
-    ARB[Audio arbiter] --> TTS[Piper / pyttsx3] --> SPK[Speaker]
+    ARB[Audio arbiter] --> TTS[Pocket TTS, streamed<br/>chunker, ring buffer] --> SPK[Speaker]
   end
 
   subgraph O["Orchestrator (asyncio)"]
@@ -52,7 +52,7 @@ flowchart LR
 |---|---|---|
 | Vision pipeline | separate OS process (`multiprocessing`, spawn) | `app/vision/worker.py`, `app/drowsiness/` |
 | Speech-to-text, VAD | background thread | `app/audio/stt.py`, `vad.py` |
-| Text-to-speech, playback | executor threads behind the audio arbiter | `app/audio/tts.py`, `arbiter.py` |
+| Text-to-speech, playback | one synthesis thread + the PortAudio callback, behind the audio arbiter | `app/audio/tts.py`, `arbiter.py` |
 | Agents, API, bus | asyncio event loop on the "backend" thread | `app/agents/`, `app/api/`, `app/bus.py` |
 | UI | main thread (Slint event loop) | `app/ui/`, `app/main.py` |
 | LLM | llama.cpp server (OpenAI-compatible HTTP) | `app/llm/client.py` |
@@ -175,6 +175,41 @@ VAD choice, measured on speech mixed into synthetic cabin, pink and white noise 
 | **Silero v5** | **0** | **16 / 16** | **0.20** |
 | TEN-VAD | 2 | 16 / 16 | 0.93 |
 
+## 5a. Speech output (`app/audio/tts.py`)
+
+The agents stream the LLM's reply into the audio arbiter token by token (`push_text`), then `flush`;
+a barge-in or "stop talking" calls `cancel`. Underneath is Kyutai Pocket TTS on the CPU.
+
+**Pocket TTS has no streaming input**: the text conditions the model as a prefix, so it reads a
+whole prompt before generating (its output is streamed, in 80 ms frames). Streaming input is built
+around it, and nothing is faked:
+
+1. **Chunker.** The first piece of a reply is cut at its first clause boundary once it has 3 words
+   (or after 8 words), so the voice starts early; later pieces end at sentences (at a clause only past
+   14 words, hard cut at 28). Only complete words are cut (a boundary counts once whitespace follows
+   it); decimals and common abbreviations are not boundaries; a stalled LLM (0.6 s) gets its complete
+   words spoken. Each piece is a separate Pocket prompt from the same voice state, which is how Pocket
+   itself handles long text. Price: a clause cut ends with falling intonation (Pocket turns a trailing
+   comma into a period), so only the first piece is cut at a clause.
+2. **Synthesis thread.** Synthesizes the pieces in order with streamed output into a preallocated
+   ring buffer (`ring_s`), and starts the next piece as soon as the previous one is generated, so
+   synthesis runs ahead of playback; a full ring blocks it (backpressure).
+3. **Playout.** The PortAudio callback (20 ms blocks) copies from the ring: a prebuffer before the
+   first sample of a turn, a jitter buffer after an underrun. The output stream is opened when a turn
+   starts and closed after 2 s of silence, so an idle app runs no audio callback. `cancel` stops the
+   synthesis between two frames and clears the ring: silence from the next block.
+
+Per turn it reports time to first audio (from the first text pushed), real-time factor, underruns
+(synthesis behind playback) and starvation (playback waiting for the LLM's text) on the `tts` topic.
+If the model cannot load, the same path runs on timed silence, so nothing waits forever for speech
+that never comes; the error is logged and shown in the UI. Measurements: `docs/reports/phase3_tts.md`.
+
+Two rules protect the conversation. **No silent replies:** every LLM request switches reasoning off
+(`[llm] request_extra`, `thinking_budget_tokens = 0`; without it Gemma 4 E2B spends follow-up turns on
+hidden reasoning), and a reply with no text is an error. **The driver is not talked over:** while the
+voice detector hears them, the wake agent's "no reply" timer waits (bounded), and a follow-up that is not
+audible yet is dropped.
+
 ## 6. Data stores
 
 - **SQLite** (WAL), schema in `app/db/schema.sql`: `users`, `monitoring_records` (one per session), `monitoring_logs`, `calibration_profiles` (enrolled baselines, last 10 per driver), `drowsiness_episodes` and `episode_log` (candidates, replies, LLM decisions, probabilities).
@@ -201,6 +236,7 @@ backend/tests/                 pytest suite
 config/companion.toml          all settings (thresholds come from the model's meta file)
 eval/golden_pipeline.py        golden-dataset evaluation of the drowsiness pipeline (one command)
 eval/ui_bench.py               UI cost per renderer and screen, and the whole app driven through Slint's MCP server
+eval/tts_bench.py              Pocket TTS speed and intelligibility; recorded LLM turns streamed through StreamingTTS
 dashboard/src/                 the previous React dashboard (DC_UI=web), kept until its removal is confirmed
 scripts/download_models.py     fetches and verifies all model files into models/
 ```

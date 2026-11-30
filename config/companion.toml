@@ -91,12 +91,48 @@ dismiss_cooldown_s = { yawn = 120.0, severe_drowsy = 45.0 }  # after the LLM dis
 
 [agent]
 reply_timeout_s = 8.0         # no reply this long after the companion finished speaking -> "no reply" turn
+reply_hold_max_s = 20               # while the VAD hears the driver, "no reply" waits at most this long
+reply_grace_s = 4                   # after the driver stops, time for the transcript before "no reply"
 turn_max_tokens = 220         # one wake-up turn: the assessment plus at most two spoken sentences
 temperature = 0.5
 episode_volume_gain = 1.6     # speech is louder during an episode (clipped at full scale)
-episodes_jsonl = "data/episodes"   # one JSONL file per day: candidates, replies, decisions, probabilities
+episodes_jsonl = "episodes"          # JSON-lines episode log, for labelling; relative to the data directory (DC_DATA_DIR)
 
 [safety_layer]
 # Extension point for a future deterministic safety layer (app/safety/extension.py).
 # Off: the LLM is the only responder.
 enabled = false
+
+[tts]
+# Kyutai Pocket TTS, CPU only, offline (files from scripts/download_models.py --only tts).
+engine = "pocket"
+model_dir = "models/tts/pocket-tts"
+language = "english"                # Pocket's packaged config of that name, pointed at the local files
+weights = "model.safetensors"
+tokenizer = "tokenizer.json"
+voice = "alba.safetensors"          # a precomputed voice state (the public weights cannot clone voices)
+quantize = true                     # dynamic int8 transformer: RTF 0.74 vs 1.03, WER 0.4 vs 0.1 % (phase3_tts.md)
+threads = 2                         # torch intra-op threads; the Phase 4 budget overrides this
+warmup_text = "Ready."
+# temperature: unset = the model's own default (0.3)
+ring_s = 30.0                       # preallocated playback ring; bounds how far synthesis runs ahead
+prebuffer_ms = 160                  # audio held before the first sample of a turn plays
+jitter_ms = 240                     # audio held before resuming after an underrun
+block_ms = 20                       # audio callback block
+device_latency = "low"              # PortAudio output latency hint
+close_after_s = 2.0                 # close the output stream after this long with nothing to say
+stall_restart_s = 1.5               # reopen the output if the device stops asking for audio this long
+
+[tts.chunking]
+first_min_words = 3                 # the first piece of a turn starts at its first clause boundary...
+first_max_words = 8                 # ...or after this many words, boundary or not
+clause_min_words = 14               # later pieces end at sentences; at a clause only past this many words
+max_words = 28                      # hard cut at a word boundary
+idle_flush_s = 0.6                  # LLM stalled this long with enough words waiting: speak them
+turn_timeout_s = 10.0               # a turn that is never flushed ends after this long without text
+
+[llm]
+# Fields added to every request to llama-server.
+# thinking_budget_tokens = 0 ends a reasoning block at once. Without it, Gemma 4 E2B "thinks" on
+# follow-up turns (even with --reasoning off), spends the whole token limit on it and says nothing.
+request_extra = { thinking_budget_tokens = 0 }

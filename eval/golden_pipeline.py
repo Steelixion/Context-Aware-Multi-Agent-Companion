@@ -69,8 +69,8 @@ def main() -> int:
     p.add_argument("--extract-only", action="store_true")
     p.add_argument("--llm-turns", action="store_true",
                    help="test clips: run the Wake Agent with a local LLM on every episode the replay opens")
-    p.add_argument("--llm-url", default="http://127.0.0.1:11434/v1")
-    p.add_argument("--llm-model", default="qwen2.5:7b")
+    p.add_argument("--llm-url", default="http://127.0.0.1:8080/v1", help="llama-server (OpenAI-compatible)")
+    p.add_argument("--llm-model", default="gemma-4-E2B-it-Q4_0")
     p.add_argument("--gate-study", action="store_true",
                    help="dev clips only: compare gate settings (window/agree/stride/clear) on the same model outputs")
     p.add_argument("--estimate", action="store_true",

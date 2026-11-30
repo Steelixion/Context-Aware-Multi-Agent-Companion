@@ -24,7 +24,7 @@ Final year project. The design follows the Implementation chapter of the project
 - No ASR language setting is needed; Parakeet v2 is English-only
 - A LangGraph agent on a local llama.cpp model; its tone adapts to fatigue level and speech emotion
 - Long-term memory of the driver's facts and preferences (LanceDB)
-- Piper or OS text-to-speech, with safety warnings pre-rendered
+- Kyutai Pocket TTS on the CPU, streamed: the voice starts on the LLM's first clause while the rest is still being written
 
 **The app window** (Slint, native; GPU renderer when one works, otherwise the CPU renderer)
 - Cockpit: the companion's orb (idle is completely still; it shows what you said while it listens and thinks)
@@ -60,7 +60,7 @@ Vision runs in its own process, so speech recognition and the LLM can never slow
 | Backend | Python 3.10+, FastAPI, WebSocket, asyncio |
 | Vision | MediaPipe Tasks (Face Landmarker, Pose Landmarker), OpenCV, NumPy, ONNX Runtime (driver_3s_tcn) |
 | Speech-to-text | sherpa-onnx: Silero VAD v5 + Parakeet TDT 0.6B v2 int8 (CPU) |
-| Text-to-speech | Piper, or pyttsx3 with OS voices |
+| Text-to-speech | Kyutai Pocket TTS (PyTorch CPU, int8), streamed through a ring buffer to PortAudio |
 | LLM | llama.cpp server (OpenAI-compatible), LangGraph |
 | Storage | SQLite (aiosqlite), LanceDB |
 | UI | Slint 1.19 (Python binding), Skia/FemtoVG GPU or software renderer |
@@ -69,7 +69,8 @@ Vision runs in its own process, so speech recognition and the LLM can never slow
 
 ```powershell
 python scripts/download_models.py --test-assets
-cd backend; python -m venv .venv; .\.venv\Scripts\pip install -r requirements-dev.txt
+cd backend; python -m venv .venv; .\.venv\Scripts\pip install torch --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\pip install --pre -r requirements-dev.txt
 .\.venv\Scripts\python -m app.main
 ```
 

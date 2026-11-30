@@ -27,7 +27,8 @@ default `DC_MIC_SOURCE=device` the app is unchanged. Investigation notes: [FINDI
 Prerequisites on this machine: the app's backend venv and models (`python scripts/download_models.py`;
 see `COMMANDS.md`), OBS
 Studio (for its **OBS Virtual Camera**), ffmpeg on PATH, and an OpenAI-compatible LLM server for
-the app (default in `config/app.yaml`: Ollama at `http://127.0.0.1:11434/v1`, `qwen2.5:7b`).
+the app (default in `config/app.yaml`: llama.cpp's `llama-server` at `http://127.0.0.1:8080/v1` with
+`gemma-4-E2B-it-Q4_0.gguf`, CPU only; see `COMMANDS.md`).
 
 ```powershell
 python -m venv eval\.venv

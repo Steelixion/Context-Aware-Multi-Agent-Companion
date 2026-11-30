@@ -169,7 +169,7 @@ def run_slint(cfg) -> None:
                 ui_loop.call_soon_threadsafe(presenter.handle, topic, msg)
         backend.call(lambda: rt.tasks.append(backend.loop.create_task(forward(), name="ui-forward")))
         view.frames = rt.frames
-        presenter.tts_name = getattr(rt.tts, "engine_name", "")
+        presenter.tts_name = rt.arbiter.engine_name + ("" if rt.tts.ready.is_set() else " (loading)")
         presenter.start(rt.calibration, rt.llm_online, rt.listener.engine if rt.listener else "off")
         view.apply()
 

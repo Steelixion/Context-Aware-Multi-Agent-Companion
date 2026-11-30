@@ -58,7 +58,7 @@ def create_app(cfg: Config | None = None, rt: Runtime | None = None) -> FastAPI:
     async def session():
         s = rt.session
         return dict(user_id=s.user_id, name=s.name, lang=s.lang, record_id=s.record_id,
-                    vision_mode=cfg.vision_mode, mic=cfg.enable_mic, tts=rt.tts.engine_name,
+                    vision_mode=cfg.vision_mode, mic=cfg.enable_mic, tts=rt.arbiter.engine_name,
                     stt=rt.listener.engine if rt.listener else "off",
                     embedder=rt.embedder.name, llm_online=rt.llm_online)
 

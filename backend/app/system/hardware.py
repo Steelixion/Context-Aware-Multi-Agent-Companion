@@ -76,10 +76,10 @@ class Hardware:
                 f"{self.power_text()}")
 
     def power_text(self) -> str:
-        freq = f" at {self.freq_mhz:.0f}/{self.freq_max_mhz:.0f} MHz" if self.freq_mhz and self.freq_max_mhz else ""
+        # no clock speed here: on Windows psutil reports the nominal clock whatever the CPU runs at
         if self.on_battery is None:
-            return f"; power: mains{freq}"
-        return f"; power: {'BATTERY' if self.on_battery else 'AC'} ({self.battery_percent:.0f} %){freq}"
+            return "; power: mains"
+        return f"; power: {'BATTERY' if self.on_battery else 'AC'} ({self.battery_percent:.0f} %)"
 
     def to_dict(self) -> dict:
         d = asdict(self)

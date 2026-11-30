@@ -10,8 +10,10 @@ numpy
 langgraph>=0.2
 soundfile
 sounddevice
-pyttsx3
-piper-tts
+pocket-tts>=4.0        # text-to-speech (Kyutai Pocket TTS, CPU); weights via download_models.py
+pyyaml
+# torch for pocket-tts: install the CPU-only build first, from PyTorch's CPU index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
 slint>=1.19.1b1        # the UI (Python binding; pre-release on PyPI: pip install --pre slint)
 psutil                 # hardware detection, CPU/RAM sampling
 sherpa-onnx>=2.0.0     # speech-to-text (Parakeet TDT int8) and VAD (Silero), CPU

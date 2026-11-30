@@ -15,17 +15,15 @@ app:
 models:
   DC_ASR_MODEL_DIR: ""         # default: first model folder in models/stt
   DC_VAD_MODEL: ""             # default: models/vad/silero_vad_v5.onnx
-  DC_TEMPORAL_MODEL: ""        # default: heuristic (no trained TCN)
-  DC_PIPER_MODELS: ""          # default: auto-detected Piper voices, else OS voices (pyttsx3)
   DC_FACE_MODEL: ""
   DC_POSE_MODEL: ""
-  DC_LLM_MODEL: "qwen2.5:7b"   # model name sent to the LLM server
+  DC_LLM_MODEL: "gemma-4-E2B-it-Q4_0"   # model name sent to the LLM server
 
 # The app's LLM server. The harness starts a recording proxy and points DC_LLM_URL at it; the
-# proxy forwards to `upstream`. Assumption: Ollama (already installed here) until you choose.
+# proxy forwards to `upstream`: llama.cpp's llama-server with Gemma 4 E2B, CPU only (no Ollama).
 llm:
-  upstream: http://127.0.0.1:11434/v1
-  family: qwen                 # model family of the app's LLM; the judge must differ
+  upstream: http://127.0.0.1:8080/v1
+  family: google               # Gemma is a Google model family; the judge must differ (not Gemini)
   proxy: true                  # false: DC_LLM_URL = upstream, LLM stages become NOT OBSERVABLE
 
 # Other app settings for every eval run.
@@ -33,8 +31,6 @@ env:
   DC_VISION_MODE: camera
   DC_VISION_FPS: "15"
   DC_ENABLE_SPEAKER: "1"
-  DC_PROBE_HOST: 127.0.0.1     # no network probe from the sync manager
-  DC_SYNC_INTERVAL: "3600"
   DC_CALIBRATION_SECONDS: "10"
 
 video:

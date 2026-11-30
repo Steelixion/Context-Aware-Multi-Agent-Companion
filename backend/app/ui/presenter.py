@@ -268,6 +268,13 @@ class Presenter:
             self._set(agent_error="")
         self._system()
 
+    def _on_tts(self, m: dict) -> None:
+        if m.get("kind") == "ready":
+            self.tts_name = f"{m.get('engine')} ({m.get('sample_rate', 0) // 1000} kHz)"
+            self._system()
+        elif m.get("kind") == "error":
+            self._add_log("No voice: " + str(m.get("error", ""))[:120])
+
     def _on_agent_error(self, m: dict) -> None:
         if m.get("error") == "llm_unavailable":
             if not self.vm.agent_error:          # once, not on every retry

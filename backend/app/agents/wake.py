@@ -74,8 +74,8 @@ def system_prompt(name: str, cls: str, urgency: int) -> str:
 
 
 class SayStream:
-    """Incrementally extracts the "say" string from streamed JSON, unescaping as it goes, and
-    hands out complete sentences."""
+    """Incrementally extracts the "say" string from streamed JSON, unescaping as it goes: hands
+    out the new text as it arrives (take_text, for streaming speech) or complete sentences."""
 
     _ESC = {'"': '"', "\\": "\\", "/": "/", "b": "", "f": "", "n": " ", "r": " ", "t": " "}
 
@@ -85,6 +85,7 @@ class SayStream:
         self._done = False
         self._text = ""                     # unescaped say content so far
         self._emitted = 0
+        self._taken = 0
 
     def feed(self, tok: str) -> list[str]:
         self.raw += tok
@@ -137,6 +138,11 @@ class SayStream:
             self._emitted += ends[-1].end()
         return [p.strip() for p in _SENT_END.split(chunk) if re.search(r"\w", p)]
 
+    def take_text(self) -> str:
+        """The say text that arrived since the last call (unescaped; may end mid-word)."""
+        new, self._taken = self._text[self._taken:], len(self._text)
+        return new
+
     def finish(self) -> str:
         """The full say text after the stream ended; tolerant of malformed output."""
         try:
@@ -180,7 +186,9 @@ class WakeAgent:
         self.ep: EpisodeContext | None = None
         self.turn: asyncio.Task | None = None
         self._timer: asyncio.Task | None = None
-        root = Path(cfg.get("_root", "."))
+        self._holding = False                  # the timer is waiting out the driver's speech
+        self._turn_reason = ""
+        root = Path(cfg.get("_data_dir") or Path(cfg.get("_root", ".")) / "data")
         self.jsonl_dir = Path(self.cfg["episodes_jsonl"])
         if not self.jsonl_dir.is_absolute():
             self.jsonl_dir = root / self.jsonl_dir
@@ -247,7 +255,7 @@ class WakeAgent:
         self._cancel_timer()
         if self.turn and not self.turn.done():      # barge-in: the driver talks over the companion
             self.turn.cancel()
-            self.arbiter.flush_chat()
+            self.arbiter.cancel()
         start = msg.get("speech_start_ts")
         latency = None if ep.spoke_end is None or start is None else round(max(0.0, start - ep.spoke_end), 2)
         ep.replies += 1
@@ -255,12 +263,34 @@ class WakeAgent:
         self._start_turn(driver=dict(text=msg.get("text", ""), latency_s=latency,
                                      words=len(str(msg.get("text", "")).split())), reason="reply")
 
+    # ---- the driver's voice (VAD), before any transcript exists ----
+    def on_driver_voice(self, speaking: bool) -> None:
+        """While the driver is answering, don't count "no reply" and don't talk over them (the
+        microphone is muted while the companion speaks, so their answer would be lost)."""
+        if self.ep is None:
+            return
+        waiting = self._timer is not None and not self._timer.done()
+        if speaking:
+            nudging = (self.turn is not None and not self.turn.done() and self._turn_reason == "no_reply"
+                       and not self.arbiter.speaking)
+            if nudging:                          # a nudge nobody has heard yet: let the driver speak
+                self.turn.cancel()
+                self.arbiter.cancel()
+                self.ep.unanswered = max(0, self.ep.unanswered - 1)
+            if waiting or nudging:               # bounded, so noise can't silence the agent for good
+                self._arm_timer(float(self.cfg["reply_hold_max_s"]))
+                self._holding = True
+        elif waiting and self._holding:          # they stopped: give the transcript time to arrive
+            self._arm_timer(float(self.cfg["reply_grace_s"]))
+
     # ---- turns ----
     def _start_turn(self, driver: dict | None, reason: str) -> None:
         if self.ep is not None and self.ep.closing and driver is None:
             return                                  # dismissed: no more prompts from us
         if self.turn and not self.turn.done():
             self.turn.cancel()
+            self.arbiter.drop_partial()           # don't glue the new turn onto half a sentence
+        self._turn_reason = reason
         self.turn = asyncio.create_task(self._turn(driver, reason), name="wake-turn")
 
     def _context(self, driver: dict | None, reason: str, now: float) -> str:
@@ -296,10 +326,11 @@ class WakeAgent:
         try:
             async for tok in self.llm.stream(msgs, max_tokens=int(self.cfg["turn_max_tokens"]),
                                              temperature=float(self.cfg["temperature"]), json_schema=SAY_SCHEMA):
-                for sentence in parser.feed(tok):
-                    await self.arbiter.say(sentence, "en", gain=gain)
-            for sentence in parser.remainder():
-                await self.arbiter.say(sentence, "en", gain=gain)
+                parser.feed(tok)
+                self.arbiter.push_text(parser.take_text(), gain=gain)     # streamed into the TTS
+            parser.remainder()
+            self.arbiter.push_text(parser.take_text(), gain=gain)
+            self.arbiter.flush()
             say = parser.finish()
             self._emit(mid, say, final=True)
             ep.last_said = say
@@ -310,6 +341,7 @@ class WakeAgent:
         except LLMUnavailable as e:
             # No scripted fallback by design (the LLM is the only responder): report it loudly.
             print(f"[wake] LLM unavailable during an episode: {e}", flush=True)
+            self.arbiter.flush()                       # speak whatever had arrived before the drop
             self.bus.publish("agent_error", dict(error="llm_unavailable", episode_id=ep.episode_id))
             await self._log("error", text=str(e))
             self._emit(mid, "", final=True, interrupted=True)
@@ -360,17 +392,19 @@ class WakeAgent:
             await asyncio.sleep(poll)
 
     # ---- no-reply timer ----
-    def _arm_timer(self) -> None:
+    def _arm_timer(self, delay: float | None = None) -> None:
         self._cancel_timer()
-        self._timer = asyncio.create_task(self._no_reply(), name="wake-no-reply")
+        delay = float(self.cfg["reply_timeout_s"]) if delay is None else delay
+        self._timer = asyncio.create_task(self._no_reply(delay), name="wake-no-reply")
 
     def _cancel_timer(self) -> None:
         if self._timer and not self._timer.done() and self._timer is not asyncio.current_task():
             self._timer.cancel()
         self._timer = None
+        self._holding = False
 
-    async def _no_reply(self) -> None:
-        await asyncio.sleep(float(self.cfg["reply_timeout_s"]))
+    async def _no_reply(self, delay: float) -> None:
+        await asyncio.sleep(delay)
         if self.ep is not None:
             self.ep.unanswered += 1
             self._start_turn(driver=None, reason="no_reply")

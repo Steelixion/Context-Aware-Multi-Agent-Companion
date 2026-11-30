@@ -71,15 +71,31 @@ class FakeLLM:
 
 
 class FakeArbiter:
+    """Records each spoken turn: the text pushed between flushes."""
+
     def __init__(self):
-        self.said, self.flushed = [], 0
-        self.idle = True
+        self.said, self.cancelled, self._buf, self._gain = [], 0, "", 1.0
+        self.idle, self.speaking = True, False
+
+    def push_text(self, text, gain=1.0):
+        self._buf += text
+        self._gain = gain
+
+    def flush(self):
+        if self._buf.strip():
+            self.said.append((self._buf.strip(), self._gain))
+        self._buf = ""
 
     async def say(self, text, lang="en", gain=1.0):
-        self.said.append((text, gain))
+        self.push_text(text, gain)
+        self.flush()
 
-    def flush_chat(self):
-        self.flushed += 1
+    def drop_partial(self):
+        self._buf = ""
+
+    def cancel(self):
+        self.cancelled += 1
+        self._buf = ""
 
 
 @pytest.fixture
@@ -130,7 +146,7 @@ def test_episode_start_makes_the_llm_speak_first_louder_and_logs_everything(env,
         agent, llm, arb, db, decisions, _ = await env([{"say": "Sam, talk to me. Where are you driving to right now?"}])
         await agent.on_event(START, NOW)
         await settle(agent)
-        assert [t for t, _ in arb.said] == ["Sam, talk to me.", "Where are you driving to right now?"]
+        assert [t for t, _ in arb.said] == ["Sam, talk to me. Where are you driving to right now?"]
         assert all(g == CFG["agent"]["episode_volume_gain"] for _, g in arb.said)
         call = llm.calls[0]
         assert call["json_schema"] == SAY_SCHEMA and llm.judged == []     # nothing to judge yet
@@ -264,5 +280,44 @@ def test_a_dismissal_needs_a_driver_reply(env):
         assert decisions == []                       # judged "alert" without any reply: ignored
         entries = await db.episode_entries("e1")
         assert any(e["kind"] == "decision" and "ignored" in (e["text"] or "") for e in entries)
+        await close(agent, db)
+    asyncio.run(go())
+
+
+def test_no_reply_waits_while_the_driver_is_talking(env):
+    async def go():
+        agent, llm, arb, db, decisions, bus = await env([{"say": "Talk to me."}], reply_timeout=0.2)
+        agent.cfg["reply_hold_max_s"], agent.cfg["reply_grace_s"] = 5.0, 0.3
+        await agent.on_event(dict(type="episode_started", episode_id="h1", cls="severe_drowsy"), 0.0)
+        await agent.turn
+        await asyncio.sleep(0.05)
+        agent.on_driver_voice(True)                     # they start answering before the timeout
+        await asyncio.sleep(0.5)
+        assert len(llm.calls) == 1 and agent.ep.unanswered == 0
+        agent.cfg["reply_timeout_s"] = 30.0             # only the grace timer is under test from here
+        agent.on_driver_voice(False)                    # no transcript follows: it counts after the grace
+        await asyncio.sleep(0.15)
+        assert agent.ep.unanswered == 0
+        await asyncio.sleep(0.4)
+        assert agent.ep.unanswered == 1 and len(llm.calls) == 2
+        await close(agent, db)
+    asyncio.run(go())
+
+
+def test_a_nudge_not_yet_heard_is_dropped_when_the_driver_starts_talking(env):
+    async def go():
+        agent, llm, arb, db, decisions, bus = await env([{"say": "Talk to me."}], reply_timeout=30.0)
+        agent.cfg["reply_hold_max_s"], agent.cfg["reply_grace_s"] = 5.0, 5.0
+        await agent.on_event(dict(type="episode_started", episode_id="h2", cls="severe_drowsy"), 0.0)
+        await agent.turn
+        await asyncio.sleep(0.05)
+        agent.ep.unanswered += 1
+        agent._start_turn(driver=None, reason="no_reply")      # the nudge is being generated
+        agent.on_driver_voice(True)
+        await asyncio.sleep(0.2)
+        assert agent.turn.cancelled() and arb.cancelled >= 1
+        assert agent.ep.unanswered == 0
+        assert [t for t, _ in arb.said] == ["Talk to me."]     # the nudge was never spoken
+        assert agent._timer is not None and not agent._timer.done()
         await close(agent, db)
     asyncio.run(go())

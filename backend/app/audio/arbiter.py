@@ -1,134 +1,97 @@
-"""Audio arbiter: single speaker, priority queue, hard preemption for safety warnings."""
+"""Audio arbiter: the one voice. Agents stream text into it; it speaks through StreamingTTS
+(push_text / flush / cancel) and reports speaking on/off and per-turn TTS metrics on the bus.
+
+Safety warnings preempt: they cancel whatever is being said and mute chat for a while.
+"""
 from __future__ import annotations
 
 import asyncio
-import itertools
 import time
-from dataclasses import dataclass
 
 from ..bus import Bus
 from ..state import Session
-from .tts import TTS
-
-SAFETY, CHAT = 0, 5
-
-
-@dataclass(order=True)
-class _Item:
-    priority: int
-    seq: int
-    text: str = ""
-    lang: str = "en"
-    gain: float = 1.0
+from .tts import StreamingTTS
 
 
 class AudioArbiter:
-    def __init__(self, bus: Bus, session: Session, tts: TTS, enabled: bool = True,
-                 chat_mute_seconds: float = 10.0):
-        self.bus, self.session, self.tts, self.enabled = bus, session, tts, enabled
+    def __init__(self, bus: Bus, session: Session, tts: StreamingTTS, chat_mute_seconds: float = 10.0):
+        self.bus, self.session, self.tts = bus, session, tts
         self.chat_mute = chat_mute_seconds
-        self.q: asyncio.PriorityQueue = asyncio.PriorityQueue()
-        self.seq = itertools.count()
-        self.cache: dict[tuple, tuple] = {}
-        self.speaking = False
-        self._cur_priority = CHAT
-        self._task: asyncio.Task | None = None
-        try:
-            import sounddevice as sd  # noqa: F401
-            self.have_audio = enabled
-        except Exception:  # noqa: BLE001
-            self.have_audio = False
+        self.loop: asyncio.AbstractEventLoop | None = None
+        self.last_turn: dict | None = None
 
     async def start(self) -> None:
-        self._task = asyncio.create_task(self._worker(), name="audio-arbiter")
+        self.loop = asyncio.get_running_loop()
+        self.tts.on_event = self._from_tts_thread
+        self.tts.start()                  # loads the voice model on its own thread
 
     async def stop(self) -> None:
-        if self._task:
-            self._task.cancel()
+        await asyncio.get_running_loop().run_in_executor(None, self.tts.close)
 
-    async def prerender(self, lines: list[tuple[str, str]]) -> None:
-        """Cache safety lines (text, lang) as PCM at startup so alerts need no TTS at alert time."""
-        if not self.have_audio:
-            return
-        loop = asyncio.get_running_loop()
-        for text, lang in lines:
-            res = await loop.run_in_executor(None, self.tts.synth, text, lang)
-            if res:
-                self.cache[(text, lang)] = res
+    # ---- the interface the agents use ----
+    def push_text(self, text: str, gain: float = 1.0) -> None:
+        """Streamed reply text, any granularity (LLM tokens). Muted during a safety hold."""
+        if not self.session.safety_active:
+            self.tts.push_text(text, gain)
 
-    # ---- public API ----
+    def flush(self) -> None:
+        """The reply is complete: speak what is left."""
+        self.tts.flush()
+
+    def drop_partial(self) -> None:
+        """The reply was cut off: keep what is already being spoken, drop its unfinished end."""
+        self.tts.drop_partial()
+
     async def say(self, text: str, lang: str = "en", gain: float = 1.0) -> None:
-        if self.session.safety_active:
-            return  # chat is muted
-        self.q.put_nowait(_Item(CHAT, next(self.seq), text, lang, gain))
+        """A whole line (English; `lang` is kept for the callers' signature)."""
+        self.push_text(text, gain)
+        self.flush()
+
+    def cancel(self) -> None:
+        """Barge-in or a new turn: stop speaking now and drop anything queued."""
+        self.tts.cancel()
+
+    async def preempt(self, text: str, lang: str = "en") -> None:
+        """Stop everything, mute chat for chat_mute_seconds, speak the warning."""
+        self.session.safety_hold_until = time.time() + self.chat_mute
+        self.tts.cancel()
+        self.tts.say(text)
+
+    @property
+    def speaking(self) -> bool:
+        return self.tts.speaking
 
     @property
     def idle(self) -> bool:
-        """Nothing playing and nothing queued."""
-        return not self.speaking and self.q.empty()
+        """Nothing playing, being synthesized or waiting to be said."""
+        return self.tts.idle
 
-    async def preempt(self, text: str, lang: str = "en") -> None:
-        """Mute all chat, stop current playback immediately, speak the warning first."""
-        self.session.safety_hold_until = time.time() + self.chat_mute
-        self._drain(keep_safety=True)
-        if self.speaking and self._cur_priority > SAFETY:
-            self._stop_playback()
-        self.q.put_nowait(_Item(SAFETY, next(self.seq), text, lang))
+    @property
+    def engine_name(self) -> str:
+        return self.tts.engine.name
 
-    def flush_chat(self) -> None:
-        self._drain(keep_safety=True)
-        if self.speaking and self._cur_priority > SAFETY:
-            self._stop_playback()
+    # ---- events from the TTS threads ----
+    def _from_tts_thread(self, kind: str, data: dict) -> None:
+        if self.loop is None:
+            return
+        try:
+            self.loop.call_soon_threadsafe(self._on_tts, kind, data)
+        except RuntimeError:              # loop closed during shutdown
+            pass
 
-    # ---- internals ----
-    def _drain(self, keep_safety: bool) -> None:
-        keep = []
-        while not self.q.empty():
-            it = self.q.get_nowait()
-            if keep_safety and it.priority == SAFETY:
-                keep.append(it)
-        for it in keep:
-            self.q.put_nowait(it)
-
-    def _stop_playback(self) -> None:
-        if self.have_audio:
-            import sounddevice as sd
-            sd.stop()
-        self._interrupted = True
-
-    async def _worker(self) -> None:
-        loop = asyncio.get_running_loop()
-        while True:
-            it: _Item = await self.q.get()
-            if it.priority > SAFETY and self.session.safety_active:
-                continue
-            self._cur_priority, self.speaking, self._interrupted = it.priority, True, False
-            self.bus.publish("audio", dict(speaking=True, text=it.text, priority=it.priority))
-            try:
-                pcm = self.cache.get((it.text, it.lang))
-                if pcm is None and self.have_audio:
-                    pcm = await loop.run_in_executor(None, self.tts.synth, it.text, it.lang)
-                if pcm is not None and self.have_audio:
-                    data, sr = pcm
-                    if it.gain != 1.0:
-                        import numpy as np
-                        data = np.clip(np.asarray(data, np.float32) * it.gain, -1.0, 1.0)
-                    await loop.run_in_executor(None, self._play, data, sr)
-                else:  # no audio device/TTS: emulate speaking time so state machine stays honest
-                    await self._sleep_interruptible(min(len(it.text) * 0.055, 6.0))
-            except Exception as e:  # noqa: BLE001
-                print(f"[audio] playback error: {e}")
-            finally:
-                self.speaking = False
-                self.bus.publish("audio", dict(speaking=False, text="", priority=it.priority))
-
-    async def _sleep_interruptible(self, secs: float) -> None:
-        end = time.time() + secs
-        while time.time() < end and not self._interrupted:
-            await asyncio.sleep(0.05)
-
-    @staticmethod
-    def _play(data, sr) -> None:
-        import sounddevice as sd
-        sd.play(data, sr)
-        sd.wait()
+    def _on_tts(self, kind: str, data: dict) -> None:
+        if kind == "speaking":
+            self.bus.publish("audio", dict(speaking=data["speaking"], text=data.get("text", "")))
+        elif kind == "turn":
+            self.last_turn = {k: v for k, v in data.items() if k != "piece_detail"}
+            self.bus.publish("tts", dict(kind="turn", **self.last_turn))
+            if data.get("pieces"):
+                print(f"[tts] turn {data['turn']}: ttfa {data['ttfa_s']} s, rtf {data['rtf']}, "
+                      f"{data['pieces']} piece(s), underruns {data['underruns']} ({data['underrun_s']} s)"
+                      + (" (cancelled)" if data["cancelled"] else ""), flush=True)
+        elif kind == "ready":
+            print(f"[tts] {data['engine']} ready ({data['sample_rate']} Hz)", flush=True)
+            self.bus.publish("tts", dict(kind="ready", **data))
+        elif kind == "error":
+            print(f"[tts] unavailable: {data['error']}", flush=True)
+            self.bus.publish("tts", dict(kind="error", **data))

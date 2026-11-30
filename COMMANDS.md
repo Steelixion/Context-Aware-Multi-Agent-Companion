@@ -19,13 +19,14 @@ From the repository root:
 python scripts/download_models.py --test-assets
 ```
 
-This downloads about 460 MB compressed (~630 MB extracted) into `models/` (git-ignored). Every download is checked against a pinned SHA-256; run it again to resume or repair. `--test-assets` adds the three sample photos the vision tests use.
+This downloads about 700 MB (~900 MB on disk) into `models/` (git-ignored). Every download is checked against a pinned SHA-256; run it again to resume or repair. `--test-assets` adds the three sample photos the vision tests use.
 
 | Folder | Contents |
 |---|---|
 | `models/stt/` | Parakeet TDT 0.6B v2 int8 (speech-to-text, English) |
 | `models/vad/` | Silero VAD v5 |
 | `models/vision/` | MediaPipe Face Landmarker and Pose Landmarker (lite) |
+| `models/tts/pocket-tts/` | Kyutai Pocket TTS, English: weights, tokenizer, the `alba` voice (public weights, pinned revisions) |
 | `models/test-assets/` | sample photos for the tests |
 | `models/tcn/` | the drowsiness TCN (`driver_3s_tcn.onnx` + `.json`); no public download, install it from a local copy (below) |
 
@@ -41,10 +42,13 @@ Backend:
 cd backend
 python -m venv .venv
 .\.venv\Scripts\python -m pip install --upgrade pip
-.\.venv\Scripts\pip install -r requirements-dev.txt
+.\.venv\Scripts\pip install torch --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\pip install --pre -r requirements-dev.txt
 cd ..
 ```
 
+The first `pip install` gets PyTorch's CPU-only build (for the text-to-speech; about 130 MB instead of
+the CUDA build's gigabytes). `--pre` is needed because the Slint Python package is a pre-release.
 Use `requirements.txt` instead of `requirements-dev.txt` if you don't need the tests.
 
 The UI is a native Slint window (the `slint` Python package, in the requirements); no browser or
@@ -108,8 +112,12 @@ $env:DC_VIDEO_FILE = "C:\path\to\drive.mp4"
 **Local LLM** (in a second window; the companion uses it automatically, and Settings shows "LLM: online" within 10 s):
 
 ```powershell
-llama-server -m C:\models\your-model-Q4.gguf --port 8080 -c 4096
+.\llama.cpp\b12856\llama-server.exe -m models\llm\gemma-4-E2B-it-Q4_0.gguf -t 4 -c 4096 -np 1 --port 8080 --no-mmproj --reasoning off -ngl 0 --device none
 ```
+
+Run it from the repository root. This is llama.cpp's official CPU build and Gemma 4 E2B
+(`DECISIONS.md`, Downloads); `-t 4` suits this laptop. The app also switches reasoning off on every
+request (`[llm]` in `config/companion.toml`).
 
 **Headless** (no window: load tests, servers), with the HTTP/WebSocket API the evaluation harness uses:
 
@@ -158,7 +166,14 @@ renderer (writes `docs/reports/phase2_ui.md`):
 .\.venv\Scripts\python ..\eval\ui_bench.py
 ```
 
-Download only one model group (`stt`, `vad`, `vision` or `test-assets`):
+Measure the text-to-speech (writes `docs/reports/phase3_tts.md`; about 25 minutes): the engine's speed
+and intelligibility, and the recorded Wake Agent turns streamed through it at 1, 2 and 4 cores:
+
+```powershell
+.\.venv\Scripts\python ..\eval\tts_bench.py
+```
+
+Download only one model group (`stt`, `vad`, `vision`, `tts` or `test-assets`):
 
 ```powershell
 python ..\scripts\download_models.py --only vision
@@ -182,7 +197,7 @@ There are about 280 tests, taking roughly 70 s. Tests that need a model or the s
 
 ## 6. Configuration
 
-Drowsiness, enrollment, the driver-position check, the gate and the wake-up agent are configured in **`config/companion.toml`** (every value is commented with its source). Use `DC_CONFIG` to point to another file. The model's own values (feature order, normalization, thresholds, classes) are read from `models/tcn/driver_3s_tcn.json` only.
+Drowsiness, enrollment, the driver-position check, the gate, the wake-up agent, the UI and the text-to-speech (`[tts]`: model files, int8, threads, prebuffer, chunking) are configured in **`config/companion.toml`** (every value is commented with its source). Use `DC_CONFIG` to point to another file. The model's own values (feature order, normalization, thresholds, classes) are read from `models/tcn/driver_3s_tcn.json` only.
 
 Everything else is an environment variable named `DC_<NAME>`.
 
@@ -198,14 +213,13 @@ Everything else is an environment variable named `DC_<NAME>`.
 | `DC_FACE_MODEL`, `DC_POSE_MODEL` | `models/vision/...` | MediaPipe model files |
 | `DC_ENABLE_MIC` | `0` | `1` turns on voice input |
 | `DC_MIC_SOURCE` | `device` | `device` = default microphone; `stream` = 16 kHz mono int16 PCM sent in real time to the `/ws/audio` WebSocket (used by the evaluation harness in `eval/`) |
-| `DC_ENABLE_SPEAKER` | `1` | `0` disables audio output |
+| `DC_ENABLE_SPEAKER` | `1` | `0`: no sound and no TTS model; replies keep their speaking time (timed silence through the same streaming path) |
 | `DC_ASR_MODEL_DIR` | `models/stt/...` | speech-to-text model folder |
 | `DC_ASR_THREADS` | `2` | CPU threads for Parakeet; raise to `4` when the LLM is idle |
 | `DC_VAD_MODEL` | `models/vad/silero_vad_v5.onnx` | VAD model |
 | `DC_VAD_THRESHOLD` | `0.5` | speech probability threshold, 0-1 (higher = stricter) |
 | `DC_LLM_URL` | `http://127.0.0.1:8080/v1` | OpenAI-compatible LLM server |
 | `DC_LLM_MODEL` | `local` | model name sent to the server |
-| `DC_PIPER_MODELS` | auto | `en=C:/voices/en.onnx,ur=...`; auto-detected in `models/tts/` or `tts/voices/` |
 | `DC_SER_MODEL` | | Hugging Face speech-emotion model id (needs `transformers torch`) |
 | `DC_EMBED_MODEL` | multilingual MiniLM | embedding model (needs `fastembed`) |
 | `DC_DATA_DIR` | `data/` | SQLite database, vector memory, episode logs |
@@ -238,6 +252,7 @@ One command replays the golden clips listed in `eval/config/golden_pipeline.yaml
 | TCN unavailable in the log | install the model: `python scripts/download_models.py --tcn-from <folder>` |
 | Posture shows "shoulders not visible" | move the camera so both shoulders are in frame; posture is then monitored too |
 | "LLM offline" | start `llama-server` on port 8080 (or set `DC_LLM_URL`) |
+| `[tts] unavailable: ... files missing` and no voice | `python scripts/download_models.py --only tts`; the app keeps running silently until then |
 | The window is blank or the GPU renderer fails | delete `data/ui_renderer.json` to probe again, or `$env:SLINT_BACKEND = "winit-software"` |
 | Port 8000 in use | `$env:DC_PORT = "8001"` |
 
