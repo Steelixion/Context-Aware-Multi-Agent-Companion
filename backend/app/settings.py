@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PATH = ROOT / "config" / "companion.toml"
-REQUIRED = ("tcn", "vision", "ui", "calibration", "readiness", "gate", "agent", "safety_layer", "tts", "llm")
+REQUIRED = ("tcn", "vision", "ui", "calibration", "readiness", "gate", "agent", "safety_layer", "tts", "llm", "budget")
 
 
 def resolve(path: str | Path) -> Path:

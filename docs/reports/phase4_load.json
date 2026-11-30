@@ -1,0 +1,1583 @@
+{
+ "runs": {
+  "budget": {
+   "2 cores | winit-skia": {
+    "set": "2 cores",
+    "cpus": [
+     0,
+     2
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 12,
+    "load_s": 126,
+    "plan": {
+     "tier": "2",
+     "threads": {
+      "llm": 1,
+      "stt": 1,
+      "tts": 1,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 2
+     },
+     "affinity": {
+      "vision": [
+       0,
+       2
+      ],
+      "llm": [
+       0,
+       2
+      ],
+      "main": [
+       0,
+       2
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 5.13,
+    "reply_s_max": 6.4,
+    "vision_fps_p50": 14.74,
+    "vision_fps_min": 14.43,
+    "vision_p95_ms": 25.9,
+    "vision_p95_ms_worst": 47.4,
+    "stt_s_p50": 0.99,
+    "stt_s_max": 1.01,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.36,
+    "tts_rtf_max": 0.38,
+    "ttfa_s_p50": 1.18,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 6.0,
+    "llm_ttft_s_p50": 2.4,
+    "cpu_pct_mean": {
+     "app": 26,
+     "vision": 34,
+     "llm": 30
+    },
+    "ram_mb_max": {
+     "app": 2105,
+     "vision": 259,
+     "llm": 2838
+    },
+    "clock_pct_p50": 177.0,
+    "loop_lag_ms_max": 239.6,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "2 cores | winit-software": {
+    "set": "2 cores",
+    "cpus": [
+     0,
+     2
+    ],
+    "renderer": "winit-software",
+    "startup_s": 11,
+    "load_s": 123,
+    "plan": {
+     "tier": "2",
+     "threads": {
+      "llm": 1,
+      "stt": 1,
+      "tts": 1,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 2
+     },
+     "affinity": {
+      "vision": [
+       0,
+       2
+      ],
+      "llm": [
+       0,
+       2
+      ],
+      "main": [
+       0,
+       2
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 4.97,
+    "reply_s_max": 5.96,
+    "vision_fps_p50": 14.73,
+    "vision_fps_min": 14.53,
+    "vision_p95_ms": 21.7,
+    "vision_p95_ms_worst": 33.4,
+    "stt_s_p50": 0.99,
+    "stt_s_max": 1.02,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.33,
+    "tts_rtf_max": 0.37,
+    "ttfa_s_p50": 1.14,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 6.1,
+    "llm_ttft_s_p50": 2.34,
+    "cpu_pct_mean": {
+     "app": 24,
+     "vision": 33,
+     "llm": 28
+    },
+    "ram_mb_max": {
+     "app": 1967,
+     "vision": 259,
+     "llm": 2867
+    },
+    "clock_pct_p50": 168.0,
+    "loop_lag_ms_max": 326.4,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "4 threads (2 cores) | winit-skia": {
+    "set": "4 threads (2 cores)",
+    "cpus": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 12,
+    "load_s": 120,
+    "plan": {
+     "tier": "4",
+     "threads": {
+      "llm": 2,
+      "stt": 1,
+      "tts": 1,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 2
+     },
+     "affinity": {
+      "vision": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "llm": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "main": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 4.3,
+    "reply_s_max": 5.41,
+    "vision_fps_p50": 14.77,
+    "vision_fps_min": 14.41,
+    "vision_p95_ms": 30.4,
+    "vision_p95_ms_worst": 42.0,
+    "stt_s_p50": 1.01,
+    "stt_s_max": 1.06,
+    "spoken_turns": 7,
+    "tts_rtf_p50": 0.41,
+    "tts_rtf_max": 0.43,
+    "ttfa_s_p50": 1.07,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 7.6,
+    "llm_ttft_s_p50": 1.73,
+    "cpu_pct_mean": {
+     "app": 37,
+     "vision": 40,
+     "llm": 52
+    },
+    "ram_mb_max": {
+     "app": 2062,
+     "vision": 259,
+     "llm": 2900
+    },
+    "clock_pct_p50": 182.0,
+    "loop_lag_ms_max": 210.3,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "4 threads (2 cores) | winit-software": {
+    "set": "4 threads (2 cores)",
+    "cpus": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "renderer": "winit-software",
+    "startup_s": 11,
+    "load_s": 123,
+    "plan": {
+     "tier": "4",
+     "threads": {
+      "llm": 2,
+      "stt": 1,
+      "tts": 1,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 2
+     },
+     "affinity": {
+      "vision": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "llm": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "main": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 4.65,
+    "reply_s_max": 5.47,
+    "vision_fps_p50": 14.78,
+    "vision_fps_min": 14.28,
+    "vision_p95_ms": 21.9,
+    "vision_p95_ms_worst": 34.1,
+    "stt_s_p50": 0.98,
+    "stt_s_max": 1.02,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.37,
+    "tts_rtf_max": 0.41,
+    "ttfa_s_p50": 1.09,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 7.4,
+    "llm_ttft_s_p50": 2.07,
+    "cpu_pct_mean": {
+     "app": 31,
+     "vision": 37,
+     "llm": 42
+    },
+    "ram_mb_max": {
+     "app": 1962,
+     "vision": 259,
+     "llm": 2856
+    },
+    "clock_pct_p50": 164.0,
+    "loop_lag_ms_max": 208.4,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "4 cores | winit-skia": {
+    "set": "4 cores",
+    "cpus": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 12,
+    "load_s": 122,
+    "plan": {
+     "tier": "4",
+     "threads": {
+      "llm": 2,
+      "stt": 1,
+      "tts": 1,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 3
+     },
+     "affinity": {
+      "vision": [
+       6
+      ],
+      "llm": [
+       0,
+       2,
+       4
+      ],
+      "main": [
+       0,
+       2,
+       4
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.91,
+    "reply_s_max": 7.98,
+    "vision_fps_p50": 14.77,
+    "vision_fps_min": 14.52,
+    "vision_p95_ms": 26.1,
+    "vision_p95_ms_worst": 35.5,
+    "stt_s_p50": 1.01,
+    "stt_s_max": 1.01,
+    "spoken_turns": 7,
+    "tts_rtf_p50": 0.34,
+    "tts_rtf_max": 0.37,
+    "ttfa_s_p50": 1.07,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 8.0,
+    "llm_ttft_s_p50": 1.31,
+    "cpu_pct_mean": {
+     "app": 30,
+     "vision": 37,
+     "llm": 56
+    },
+    "ram_mb_max": {
+     "app": 2059,
+     "vision": 258,
+     "llm": 2907
+    },
+    "clock_pct_p50": 172.0,
+    "loop_lag_ms_max": 141.9,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "4 cores | winit-software": {
+    "set": "4 cores",
+    "cpus": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "renderer": "winit-software",
+    "startup_s": 11,
+    "load_s": 117,
+    "plan": {
+     "tier": "4",
+     "threads": {
+      "llm": 2,
+      "stt": 1,
+      "tts": 1,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 3
+     },
+     "affinity": {
+      "vision": [
+       6
+      ],
+      "llm": [
+       0,
+       2,
+       4
+      ],
+      "main": [
+       0,
+       2,
+       4
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.69,
+    "reply_s_max": 4.47,
+    "vision_fps_p50": 14.8,
+    "vision_fps_min": 14.56,
+    "vision_p95_ms": 26.2,
+    "vision_p95_ms_worst": 48.8,
+    "stt_s_p50": 0.96,
+    "stt_s_max": 0.98,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.33,
+    "tts_rtf_max": 0.45,
+    "ttfa_s_p50": 1.08,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 7.7,
+    "llm_ttft_s_p50": 1.06,
+    "cpu_pct_mean": {
+     "app": 29,
+     "vision": 39,
+     "llm": 40
+    },
+    "ram_mb_max": {
+     "app": 1952,
+     "vision": 259,
+     "llm": 2856
+    },
+    "clock_pct_p50": 163.0,
+    "loop_lag_ms_max": 167.0,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "6 cores (4P+2E) | winit-skia": {
+    "set": "6 cores (4P+2E)",
+    "cpus": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     9
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 13,
+    "load_s": 116,
+    "plan": {
+     "tier": "6-8",
+     "threads": {
+      "llm": 3,
+      "stt": 1,
+      "tts": 1,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 4
+     },
+     "affinity": {
+      "vision": [
+       6
+      ],
+      "llm": [
+       0,
+       2,
+       4,
+       8,
+       9
+      ],
+      "main": [
+       0,
+       2,
+       4
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.99,
+    "reply_s_max": 4.67,
+    "vision_fps_p50": 14.75,
+    "vision_fps_min": 14.42,
+    "vision_p95_ms": 27.9,
+    "vision_p95_ms_worst": 35.3,
+    "stt_s_p50": 0.97,
+    "stt_s_max": 0.99,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.42,
+    "tts_rtf_max": 0.49,
+    "ttfa_s_p50": 1.08,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 9.6,
+    "llm_ttft_s_p50": 0.95,
+    "cpu_pct_mean": {
+     "app": 34,
+     "vision": 37,
+     "llm": 97
+    },
+    "ram_mb_max": {
+     "app": 2111,
+     "vision": 258,
+     "llm": 2843
+    },
+    "clock_pct_p50": 180.0,
+    "loop_lag_ms_max": 134.7,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "6 cores (4P+2E) | winit-software": {
+    "set": "6 cores (4P+2E)",
+    "cpus": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     9
+    ],
+    "renderer": "winit-software",
+    "startup_s": 11,
+    "load_s": 120,
+    "plan": {
+     "tier": "6-8",
+     "threads": {
+      "llm": 3,
+      "stt": 1,
+      "tts": 1,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 4
+     },
+     "affinity": {
+      "vision": [
+       6
+      ],
+      "llm": [
+       0,
+       2,
+       4,
+       8,
+       9
+      ],
+      "main": [
+       0,
+       2,
+       4
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.99,
+    "reply_s_max": 4.6,
+    "vision_fps_p50": 14.77,
+    "vision_fps_min": 14.53,
+    "vision_p95_ms": 25.3,
+    "vision_p95_ms_worst": 27.9,
+    "stt_s_p50": 0.95,
+    "stt_s_max": 0.96,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.41,
+    "tts_rtf_max": 0.43,
+    "ttfa_s_p50": 1.06,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 8.9,
+    "llm_ttft_s_p50": 0.94,
+    "cpu_pct_mean": {
+     "app": 31,
+     "vision": 35,
+     "llm": 103
+    },
+    "ram_mb_max": {
+     "app": 1958,
+     "vision": 258,
+     "llm": 2847
+    },
+    "clock_pct_p50": 176.0,
+    "loop_lag_ms_max": 137.8,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "8 cores (4P+4E) | winit-skia": {
+    "set": "8 cores (4P+4E)",
+    "cpus": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     9,
+     10,
+     11
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 12,
+    "load_s": 116,
+    "plan": {
+     "tier": "6-8",
+     "threads": {
+      "llm": 4,
+      "stt": 2,
+      "tts": 2,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 4
+     },
+     "affinity": {
+      "vision": [
+       6
+      ],
+      "llm": [
+       0,
+       2,
+       4,
+       8,
+       9,
+       10,
+       11
+      ],
+      "main": [
+       0,
+       2,
+       4
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.9,
+    "reply_s_max": 4.76,
+    "vision_fps_p50": 14.77,
+    "vision_fps_min": 13.68,
+    "vision_p95_ms": 29.4,
+    "vision_p95_ms_worst": 84.8,
+    "stt_s_p50": 0.6,
+    "stt_s_max": 0.73,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.39,
+    "tts_rtf_max": 0.68,
+    "ttfa_s_p50": 1.1,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 9.3,
+    "llm_ttft_s_p50": 1.61,
+    "cpu_pct_mean": {
+     "app": 39,
+     "vision": 41,
+     "llm": 100
+    },
+    "ram_mb_max": {
+     "app": 2107,
+     "vision": 258,
+     "llm": 2851
+    },
+    "clock_pct_p50": 174.0,
+    "loop_lag_ms_max": 163.0,
+    "load_level_max": 3,
+    "shed": [
+     "background_llm",
+     "previews",
+     "ui_rate"
+    ],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "8 cores (4P+4E) | winit-software": {
+    "set": "8 cores (4P+4E)",
+    "cpus": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     9,
+     10,
+     11
+    ],
+    "renderer": "winit-software",
+    "startup_s": 11,
+    "load_s": 121,
+    "plan": {
+     "tier": "6-8",
+     "threads": {
+      "llm": 4,
+      "stt": 2,
+      "tts": 2,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 4
+     },
+     "affinity": {
+      "vision": [
+       6
+      ],
+      "llm": [
+       0,
+       2,
+       4,
+       8,
+       9,
+       10,
+       11
+      ],
+      "main": [
+       0,
+       2,
+       4
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.87,
+    "reply_s_max": 4.45,
+    "vision_fps_p50": 14.78,
+    "vision_fps_min": 14.56,
+    "vision_p95_ms": 27.8,
+    "vision_p95_ms_worst": 31.0,
+    "stt_s_p50": 0.58,
+    "stt_s_max": 0.61,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.43,
+    "tts_rtf_max": 0.49,
+    "ttfa_s_p50": 1.07,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 10.0,
+    "llm_ttft_s_p50": 1.04,
+    "cpu_pct_mean": {
+     "app": 40,
+     "vision": 36,
+     "llm": 114
+    },
+    "ram_mb_max": {
+     "app": 1970,
+     "vision": 259,
+     "llm": 2848
+    },
+    "clock_pct_p50": 177.0,
+    "loop_lag_ms_max": 152.1,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "all 12 threads | winit-skia": {
+    "set": "all 12 threads",
+    "cpus": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 12,
+    "load_s": 118,
+    "plan": {
+     "tier": "12+",
+     "threads": {
+      "llm": 4,
+      "stt": 2,
+      "tts": 2,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 4
+     },
+     "affinity": {
+      "vision": [
+       6,
+       7
+      ],
+      "llm": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       8,
+       9,
+       10,
+       11
+      ],
+      "main": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.85,
+    "reply_s_max": 4.65,
+    "vision_fps_p50": 14.77,
+    "vision_fps_min": 14.62,
+    "vision_p95_ms": 27.8,
+    "vision_p95_ms_worst": 37.1,
+    "stt_s_p50": 0.58,
+    "stt_s_max": 0.61,
+    "spoken_turns": 7,
+    "tts_rtf_p50": 0.51,
+    "tts_rtf_max": 0.57,
+    "ttfa_s_p50": 1.12,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 9.7,
+    "llm_ttft_s_p50": 1.56,
+    "cpu_pct_mean": {
+     "app": 51,
+     "vision": 39,
+     "llm": 115
+    },
+    "ram_mb_max": {
+     "app": 2061,
+     "vision": 260,
+     "llm": 2907
+    },
+    "clock_pct_p50": 175.0,
+    "loop_lag_ms_max": 203.5,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "all 12 threads | winit-software": {
+    "set": "all 12 threads",
+    "cpus": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "renderer": "winit-software",
+    "startup_s": 11,
+    "load_s": 112,
+    "plan": {
+     "tier": "12+",
+     "threads": {
+      "llm": 4,
+      "stt": 2,
+      "tts": 2,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 4
+     },
+     "affinity": {
+      "vision": [
+       6,
+       7
+      ],
+      "llm": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       8,
+       9,
+       10,
+       11
+      ],
+      "main": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.45,
+    "reply_s_max": 3.94,
+    "vision_fps_p50": 14.76,
+    "vision_fps_min": 14.58,
+    "vision_p95_ms": 48.2,
+    "vision_p95_ms_worst": 54.6,
+    "stt_s_p50": 0.58,
+    "stt_s_max": 0.73,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.37,
+    "tts_rtf_max": 0.43,
+    "ttfa_s_p50": 1.06,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 11.0,
+    "llm_ttft_s_p50": 0.97,
+    "cpu_pct_mean": {
+     "app": 40,
+     "vision": 49,
+     "llm": 108
+    },
+    "ram_mb_max": {
+     "app": 1956,
+     "vision": 260,
+     "llm": 2846
+    },
+    "clock_pct_p50": 142.0,
+    "loop_lag_ms_max": 181.5,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   }
+  },
+  "Rejected: vision on an efficiency core": {
+   "all 12 threads | winit-skia": {
+    "set": "all 12 threads",
+    "cpus": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 14,
+    "load_s": 116,
+    "plan": {
+     "tier": "12+",
+     "threads": {
+      "llm": 4,
+      "stt": 2,
+      "tts": 2,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 4
+     },
+     "affinity": {
+      "vision": [
+       6,
+       7
+      ],
+      "llm": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       8,
+       9,
+       10,
+       11
+      ],
+      "main": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.4,
+    "reply_s_max": 3.89,
+    "vision_fps_p50": 14.78,
+    "vision_fps_min": 14.46,
+    "vision_p95_ms": 55.9,
+    "vision_p95_ms_worst": 66.1,
+    "stt_s_p50": 0.56,
+    "stt_s_max": 0.76,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.41,
+    "tts_rtf_max": 0.46,
+    "ttfa_s_p50": 1.1,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 10.4,
+    "llm_ttft_s_p50": 1.21,
+    "cpu_pct_mean": {
+     "app": 43,
+     "vision": 75,
+     "llm": 90
+    },
+    "ram_mb_max": {
+     "app": 2111,
+     "vision": 258,
+     "llm": 2853
+    },
+    "clock_pct_p50": 165.0,
+    "loop_lag_ms_max": 172.4,
+    "load_level_max": 4,
+    "shed": [
+     "background_llm",
+     "previews",
+     "ui_rate",
+     "vision_boost"
+    ],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   }
+  },
+  "Budget off (DC_BUDGET=0)": {
+   "4 cores | winit-skia": {
+    "set": "4 cores",
+    "cpus": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 11,
+    "load_s": 112,
+    "plan": {
+     "tier": "4",
+     "threads": {
+      "llm": 2,
+      "stt": 1,
+      "tts": 1,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 3
+     },
+     "affinity": {
+      "vision": [
+       6
+      ],
+      "llm": [
+       0,
+       2,
+       4
+      ],
+      "main": [
+       0,
+       2,
+       4
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.79,
+    "reply_s_max": 4.4,
+    "vision_fps_p50": 14.7,
+    "vision_fps_min": 13.33,
+    "vision_p95_ms": 24.8,
+    "vision_p95_ms_worst": 64.3,
+    "stt_s_p50": 0.58,
+    "stt_s_max": 0.59,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.34,
+    "tts_rtf_max": 0.4,
+    "ttfa_s_p50": 1.06,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 8.4,
+    "llm_ttft_s_p50": 1.2,
+    "cpu_pct_mean": {
+     "app": 42,
+     "vision": 37,
+     "llm": 63
+    },
+    "ram_mb_max": {
+     "app": 2120,
+     "vision": 261,
+     "llm": 2850
+    },
+    "clock_pct_p50": 173.0,
+    "loop_lag_ms_max": 127.1,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "8 cores (4P+4E) | winit-skia": {
+    "set": "8 cores (4P+4E)",
+    "cpus": [
+     0,
+     2,
+     4,
+     6,
+     8,
+     9,
+     10,
+     11
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 11,
+    "load_s": 120,
+    "plan": {
+     "tier": "6-8",
+     "threads": {
+      "llm": 4,
+      "stt": 2,
+      "tts": 2,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 4
+     },
+     "affinity": {
+      "vision": [
+       6
+      ],
+      "llm": [
+       0,
+       2,
+       4,
+       8,
+       9,
+       10,
+       11
+      ],
+      "main": [
+       0,
+       2,
+       4
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.6,
+    "reply_s_max": 4.36,
+    "vision_fps_p50": 14.71,
+    "vision_fps_min": 14.06,
+    "vision_p95_ms": 37.2,
+    "vision_p95_ms_worst": 53.2,
+    "stt_s_p50": 0.58,
+    "stt_s_max": 0.65,
+    "spoken_turns": 7,
+    "tts_rtf_p50": 0.53,
+    "tts_rtf_max": 0.63,
+    "ttfa_s_p50": 1.07,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 10.3,
+    "llm_ttft_s_p50": 1.35,
+    "cpu_pct_mean": {
+     "app": 59,
+     "vision": 44,
+     "llm": 104
+    },
+    "ram_mb_max": {
+     "app": 2093,
+     "vision": 262,
+     "llm": 2921
+    },
+    "clock_pct_p50": 175.0,
+    "loop_lag_ms_max": 156.3,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "all 12 threads | winit-skia": {
+    "set": "all 12 threads",
+    "cpus": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 11,
+    "load_s": 116,
+    "plan": {
+     "tier": "12+",
+     "threads": {
+      "llm": 4,
+      "stt": 2,
+      "tts": 2,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 4
+     },
+     "affinity": {
+      "vision": [
+       6,
+       7
+      ],
+      "llm": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       8,
+       9,
+       10,
+       11
+      ],
+      "main": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 3.46,
+    "reply_s_max": 4.03,
+    "vision_fps_p50": 14.79,
+    "vision_fps_min": 14.69,
+    "vision_p95_ms": 40.7,
+    "vision_p95_ms_worst": 49.9,
+    "stt_s_p50": 0.59,
+    "stt_s_max": 0.61,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.44,
+    "tts_rtf_max": 0.55,
+    "ttfa_s_p50": 1.07,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 10.1,
+    "llm_ttft_s_p50": 0.84,
+    "cpu_pct_mean": {
+     "app": 47,
+     "vision": 47,
+     "llm": 115
+    },
+    "ram_mb_max": {
+     "app": 2115,
+     "vision": 262,
+     "llm": 2845
+    },
+    "clock_pct_p50": 181.0,
+    "loop_lag_ms_max": 229.5,
+    "load_level_max": 0,
+    "shed": [],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   },
+   "2 cores | winit-skia": {
+    "set": "2 cores",
+    "cpus": [
+     0,
+     2
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 11,
+    "load_s": 123,
+    "plan": {
+     "tier": "2",
+     "threads": {
+      "llm": 1,
+      "stt": 1,
+      "tts": 1,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 2
+     },
+     "affinity": {
+      "vision": [
+       0,
+       2
+      ],
+      "llm": [
+       0,
+       2
+      ],
+      "main": [
+       0,
+       2
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 5.36,
+    "reply_s_max": 6.32,
+    "vision_fps_p50": 13.77,
+    "vision_fps_min": 10.31,
+    "vision_p95_ms": 25.5,
+    "vision_p95_ms_worst": 160.5,
+    "stt_s_p50": 0.59,
+    "stt_s_max": 0.83,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.3,
+    "tts_rtf_max": 0.32,
+    "ttfa_s_p50": 1.21,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 5.9,
+    "llm_ttft_s_p50": 2.94,
+    "cpu_pct_mean": {
+     "app": 31,
+     "vision": 30,
+     "llm": 29
+    },
+    "ram_mb_max": {
+     "app": 2119,
+     "vision": 259,
+     "llm": 2863
+    },
+    "clock_pct_p50": 172.0,
+    "loop_lag_ms_max": 168.9,
+    "load_level_max": 3,
+    "shed": [
+     "background_llm",
+     "previews",
+     "ui_rate"
+    ],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": [
+     "vision_fps_p50 13.77 (< 14.0)"
+    ]
+   },
+   "4 threads (2 cores) | winit-skia": {
+    "set": "4 threads (2 cores)",
+    "cpus": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "renderer": "winit-skia",
+    "startup_s": 12,
+    "load_s": 120,
+    "plan": {
+     "tier": "4",
+     "threads": {
+      "llm": 2,
+      "stt": 1,
+      "tts": 1,
+      "vision": 1,
+      "tcn": 1,
+      "embed": 1,
+      "llm_batch": 2
+     },
+     "affinity": {
+      "vision": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "llm": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "main": [
+       0,
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    "asked": 6,
+    "answered": 6,
+    "answered_share": 1.0,
+    "reply_s_p50": 4.57,
+    "reply_s_max": 5.04,
+    "vision_fps_p50": 14.51,
+    "vision_fps_min": 13.32,
+    "vision_p95_ms": 32.4,
+    "vision_p95_ms_worst": 99.6,
+    "stt_s_p50": 0.66,
+    "stt_s_max": 0.71,
+    "spoken_turns": 6,
+    "tts_rtf_p50": 0.36,
+    "tts_rtf_max": 0.39,
+    "ttfa_s_p50": 1.06,
+    "underrun_turns": 0,
+    "underrun_s": 0,
+    "underrun_turn_share": 0.0,
+    "llm_tok_s_p50": 7.5,
+    "llm_ttft_s_p50": 1.76,
+    "cpu_pct_mean": {
+     "app": 45,
+     "vision": 38,
+     "llm": 56
+    },
+    "ram_mb_max": {
+     "app": 2131,
+     "vision": 255,
+     "llm": 2824
+    },
+    "clock_pct_p50": 174.0,
+    "loop_lag_ms_max": 237.5,
+    "load_level_max": 2,
+    "shed": [
+     "previews",
+     "ui_rate"
+    ],
+    "vision_restarts": 0,
+    "llm_restarts": 0,
+    "audio_dropped_s": 0.0,
+    "episodes": 0,
+    "clean_shutdown": true,
+    "tracebacks": 0,
+    "failed": []
+   }
+  }
+ },
+ "hardware": "Windows 11 AMD64: 13th Gen Intel(R) Core(TM) i5-13420H, 12/12 usable logical CPUs, 8 physical cores, SMT on, 8 P + 4 E logical CPUs; RAM 8316/16013 MB free; GPU: NVIDIA GeForce RTX 4050 Laptop GPU (discrete); Intel(R) UHD Graphics (integrated); power: AC (100 %)"
+}

@@ -54,6 +54,23 @@ Numbers come from the golden dataset (`eval/golden`) unless stated; reports are 
 | 3.6 | A review before benchmarking fixed five faults the first tests missed: "speaking" stuck on after a queued turn with nothing to say (microphone stays muted); pending-piece count wrong after a cancel; the 0.6 s stalled-LLM flush taking up to 2 s; an audio device that fails or stops pulling killing or hanging the speech thread; a cut-off reply glued onto the next. | Each has a regression test (`tests/test_tts_stream.py`). |
 | 3.7 | Checked in the running app (Slint UI, simulator, llama-server, real audio device with the samples zeroed). | A chat reply, a wake-up turn and replies during the episode were spoken; time to first audio 0.87-1.23 s in the last run (1.60 s for the first reply of an earlier one), no underruns; device latency 95 ms, inside the 300 ms echo tail; the UI shows the voice; clean shutdown, no errors. |
 
+## Phase 4: CPU budget
+
+How it works: `docs/threading.md`. Numbers: `phase4_profile.md`, `phase4_load.md`.
+
+| # | Decision | Why / evidence |
+|---|---|---|
+| 4.1 | Placement is per process (main, vision, llama-server) by affinity and priority; thread counts per library from weighted shares with min/max and a cap for the LLM; four tiers (2, 4, 6-8, 12+). No real-time classes. | MediaPipe has no thread setting and speech libraries own their pools, so a process is the unit the OS can place. |
+| 4.2 | Speech-to-text and the voice get at most 2 threads, the LLM at most 4. | Profile: speech-to-text 0.56 s on 2 threads, 1.6 s on 4; LLM 8 threads slower than 4. |
+| 4.3 | Vision gets a whole **performance** core. | The profile alone favoured an E-core (36 ms/frame). Under full load on real video it ran at 49 ms p95 idle and 57 ms with the LLM busy (limit 66.7) and every shed step fired; on a P-core 24 / 29 ms, nothing shed, reply time unchanged (3.40 vs 3.43 s). |
+| 4.4 | No core is given to vision below 3 physical cores. | 2 cores / 4 threads: half the machine went to vision; median reply 5.9-6.2 s (one run over the 6.0 s limit), 4.3-4.7 s after the change. |
+| 4.5 | The app starts and supervises llama-server (budget's `-t`, `-tb`, placement, `--prio -1`, `--poll 0`); a server already listening is used as it is; `DC_LLM_AUTOSTART=0` never starts one. Affinity instead of `-C`. | The thread count has to come from the budget, so something has to launch the server with it. Affinity covers all threads and is portable. |
+| 4.6 | Load shedding: previews, then the orb's rate, then background LLM work. The model's 15 Hz input, the gate and the wake agent are never degraded. A fourth step (move vision to a P-core) was removed with 4.3: it had nothing left to do. | Order by what the driver notices least. |
+| 4.7 | Memory extraction is cancelled when the driver speaks or an episode starts, and waits for quiet. | llama-server has one slot: an extraction could hold up a wake-up reply for the length of a 300-token generation. |
+| 4.8 | Fixed (Phase 1 bug, found by the load test): an answer to the driver is finished even if the drowsiness episode clears while it is being written. | Ending an episode cancelled the reply in progress; a question got no answer for over 60 s in 2 of 3 budget-off runs on 12 CPUs (traced in the second: the episode cleared while the reply was written). |
+| 4.9 | Fixed (found by the Linux check): the CPU quota of a nested cgroup was missed; the quota now also caps prompt threads. The monitor stops first at shutdown. | `systemd-run -p CPUQuota=200%` showed no quota. At shutdown the bridge to vision closed first, so the monitor read a falling frame rate and could have restarted vision. |
+| 4.10 | What the budget is for, stated plainly. | On 2 cores it matters: without it vision missed 14 fps in both runs (13.9, 13.8) and every shed step fired; with it 14.7-14.8 fps and none. On 4 cores and more, on mains power, it does **not** make replies faster (without it they were 0.1-0.4 s shorter); it adds bounded thread pools, the supervised llama-server, the watchdog and settings that follow the machine. Not measured on battery, where Windows' own placement was slow in Phases 2-3. Minimum tested and passing: 2 performance cores (simulated by affinity, so an upper bound); recommended: 4 physical cores. |
+
 ## Scope
 
 | # | Decision | Why |
@@ -86,3 +103,4 @@ Numbers come from the golden dataset (`eval/golden`) unless stated; reports are 
 | Pocket TTS English weights | https://huggingface.co/kyutai/pocket-tts-without-voice-cloning, `languages/english/model.safetensors` @ `a7056f50` | 219,029,196 | `4c56cbd171c63e8a26ea61f5d48b8a0cd8f3c51f4652c0ab9a19bfcced8c931d` | `models/tts/pocket-tts/` |
 | Pocket TTS tokenizer | same repository, `languages/english/tokenizer.json` @ `00eac05e` | 245,020 | `f498428e1eafee50492f7be13dc9bfafcfc12e508cd0eb1b01c92ecd5d8c6687` | `models/tts/pocket-tts/` |
 | Pocket TTS voice "alba" | same repository, `languages/english/embeddings/alba.safetensors` @ `a7056f50` | 6,244,152 | `5850f417028fb2bf6de31e5e395e56ee7a21ac0e52ef31aebd4a6a2847d72e9c` | `models/tts/pocket-tts/` |
+| psutil 7.2.2 for Linux (only for the WSL check; unpacked in the session's temp folder, not installed) | https://pypi.org/project/psutil/7.2.2/ — `psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl` | 155,560 | `076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9` | temp folder |

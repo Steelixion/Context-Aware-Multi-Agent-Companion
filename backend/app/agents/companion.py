@@ -47,6 +47,8 @@ class CompanionAgent:
                 self.wake.on_driver_speech(msg)
                 continue
             if msg.get("source") != "safety":
+                if self.wake is not None:
+                    self.wake.abandon_reply()
                 self.cancel()  # barge-in: new utterance replaces any running reply
             self.task = asyncio.create_task(self._turn(msg), name="companion-turn")
 

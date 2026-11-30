@@ -180,6 +180,12 @@ def run_slint(cfg) -> None:
 
 
 def main() -> None:
+    from . import settings as app_settings
+    from .system import budget
+    if os.getenv("DC_BUDGET", "1") != "0":          # before numpy or torch are imported
+        done = budget.apply_env(app_settings.load()["budget"])
+        if done:
+            _log(f"[budget] thread pools: {', '.join(done)}")
     from .config import Config
     cfg = Config()
     mode = os.getenv("DC_UI", "slint").strip().lower()

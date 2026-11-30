@@ -136,3 +136,99 @@ turn_timeout_s = 10.0               # a turn that is never flushed ends after th
 # thinking_budget_tokens = 0 ends a reasoning block at once. Without it, Gemma 4 E2B "thinks" on
 # follow-up turns (even with --reasoning off), spends the whole token limit on it and says nothing.
 request_extra = { thinking_budget_tokens = 0 }
+
+# ---------------------------------------------------------------------------------------------
+# CPU budget (docs/threading.md; measurements in docs/reports/phase4_profile.md). DC_BUDGET=0
+# turns it off: libraries then use their own defaults.
+[budget]
+enabled = true
+recheck_s = 30                  # look at the machine again this often (affinity, cgroup quota)
+llm_max_share = 0.5             # the LLM never gets more than this share of the CPUs as threads
+vision_prefers = "performance"  # hybrid CPUs: the kind of core vision gets to itself. On an efficiency core
+                                # it ran at 49-57 ms p95 under load (limit 67), on a performance core 24-29 ms
+vision_exclusive_min_cores = 3  # vision only gets a core to itself with this many physical cores: on 2 cores
+                                # (4 threads) it took half the machine and replies slowed (phase4_load.md)
+blas_threads = 1                # OMP / MKL / OpenBLAS pools (the models bring their own pools)
+audio_queue_s = 30.0            # microphone audio waiting for speech-to-text; older audio is dropped
+background_quiet_s = 10.0       # background LLM work (memory) waits for this long without conversation
+
+# threads = round(CPUs * weight / sum of weights), clamped to [min, max]
+[budget.shares]
+llm = { weight = 4, min = 1, max = 4 }      # generation: 14.3 tok/s on 2 threads, 16.1 on 4, slower on 8
+stt = { weight = 2, min = 1, max = 2 }      # 4 threads were slower than 2
+tts = { weight = 2, min = 1, max = 2 }      # 4 threads were slower than 2
+vision = { weight = 1, min = 1, max = 1 }   # MediaPipe + TCN use one core
+
+[budget.priority]               # no real-time classes; raising a priority on Linux needs root
+vision = "above_normal"
+main = "normal"
+llm = "below_normal"
+
+# the tier with the highest min_cpus that fits
+[[budget.tiers]]
+name = "2"
+min_cpus = 1
+vision_exclusive = false        # too few CPUs to give one away; priorities only
+preview_every = 4
+animation_hz = 15
+background_llm = false
+
+[[budget.tiers]]
+name = "4"
+min_cpus = 4
+vision_exclusive = true
+preview_every = 3
+animation_hz = 24
+background_llm = false
+
+[[budget.tiers]]
+name = "6-8"
+min_cpus = 6
+vision_exclusive = true
+preview_every = 2
+animation_hz = 30
+background_llm = true
+
+[[budget.tiers]]
+name = "12+"
+min_cpus = 12
+vision_exclusive = true
+preview_every = 2
+animation_hz = 30
+background_llm = true
+
+[budget.governor]
+sample_s = 1.0
+window_s = 6.0
+high = 0.9                      # overloaded: vision p95 above 0.9 of the frame time (66.7 ms at 15 Hz)...
+low = 0.7                       # ...healthy again below 0.7
+min_fps = 13.5                  # ...or fewer frames than this
+loop_lag_high_s = 0.25          # ...or the agents' event loop this late
+up_after_s = 3.0                # sustained overload before the next step
+down_after_s = 20.0             # sustained health before a step is given back
+# degradation order; never touched: the model's 15 Hz input, the gate, the wake agent
+steps = ["previews", "ui_rate", "background_llm"]
+preview_scale = 3               # step "previews": camera previews this many times less often
+animation_hz_low = 10           # step "ui_rate"
+
+[budget.watchdog]
+vision_start_grace_s = 90.0     # first telemetry (model loading)
+vision_timeout_s = 8.0          # then: silence this long restarts the vision process
+max_restarts = 3
+
+[llm.server]
+# The app starts llama-server itself with the budget's threads (-t, -tb), CPUs and priority, and
+# restarts it if it dies. A server already listening at DC_LLM_URL is used instead.
+# DC_LLM_AUTOSTART=0 never starts one.
+autostart = true
+binary = "llama.cpp/b12856/llama-server.exe"
+model = "models/llm/gemma-4-E2B-it-Q4_0.gguf"
+ctx = 4096
+parallel = 1
+prio = -1                       # llama.cpp --prio: low (the budget also sets the process priority)
+poll = 0                        # no busy-waiting between tokens: the other components need the cores
+extra_args = ["--no-mmproj", "--reasoning", "off", "-ngl", "0", "--device", "none"]
+start_timeout_s = 180.0
+health_interval_s = 5.0
+health_failures = 3
+restart_backoff_s = [2, 5, 15, 30]

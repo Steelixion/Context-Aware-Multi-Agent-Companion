@@ -1,0 +1,394 @@
+{
+ "hardware": "Windows 11 AMD64: 13th Gen Intel(R) Core(TM) i5-13420H, 12/12 usable logical CPUs, 8 physical cores, SMT on, 8 P + 4 E logical CPUs; RAM 7914/16013 MB free; GPU: NVIDIA GeForce RTX 4050 Laptop GPU (discrete); Intel(R) UHD Graphics (integrated); power: AC (100 %)",
+ "placements": {
+  "1P": [
+   0
+  ],
+  "2P": [
+   0,
+   2
+  ],
+  "4P": [
+   0,
+   2,
+   4,
+   6
+  ],
+  "2P+SMT": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "4P+SMT": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "1E": [
+   8
+  ],
+  "2E": [
+   8,
+   9
+  ],
+  "4E": [
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ "results": {
+  "vision": [
+   {
+    "place": "1P",
+    "cpus": [
+     0
+    ],
+    "threads": 1,
+    "result": {
+     "ms_mean": 17.1,
+     "ms_p95": 19.3,
+     "cores_busy": 0.98,
+     "cpu_ms_per_frame": 16.7
+    }
+   },
+   {
+    "place": "2P",
+    "cpus": [
+     0,
+     2
+    ],
+    "threads": 1,
+    "result": {
+     "ms_mean": 17.0,
+     "ms_p95": 21.8,
+     "cores_busy": 0.86,
+     "cpu_ms_per_frame": 14.7
+    }
+   },
+   {
+    "place": "1E",
+    "cpus": [
+     8
+    ],
+    "threads": 1,
+    "result": {
+     "ms_mean": 36.4,
+     "ms_p95": 38.5,
+     "cores_busy": 0.98,
+     "cpu_ms_per_frame": 35.7
+    }
+   },
+   {
+    "place": "2E",
+    "cpus": [
+     8,
+     9
+    ],
+    "threads": 1,
+    "result": {
+     "ms_mean": 36.0,
+     "ms_p95": 37.4,
+     "cores_busy": 0.99,
+     "cpu_ms_per_frame": 35.8
+    }
+   },
+   {
+    "place": "4E",
+    "cpus": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "threads": 1,
+    "result": {
+     "ms_mean": 37.1,
+     "ms_p95": 41.2,
+     "cores_busy": 1.01,
+     "cpu_ms_per_frame": 37.6
+    }
+   }
+  ],
+  "stt": [
+   {
+    "place": "1P",
+    "cpus": [
+     0
+    ],
+    "threads": 1,
+    "result": {
+     "audio_s": 7.43,
+     "seconds": 1.08,
+     "rtf": 0.145
+    }
+   },
+   {
+    "place": "2P",
+    "cpus": [
+     0,
+     2
+    ],
+    "threads": 2,
+    "result": {
+     "audio_s": 7.43,
+     "seconds": 1.21,
+     "rtf": 0.163
+    }
+   },
+   {
+    "place": "4P",
+    "cpus": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "threads": 2,
+    "result": {
+     "audio_s": 7.43,
+     "seconds": 0.556,
+     "rtf": 0.075
+    }
+   },
+   {
+    "place": "4P",
+    "cpus": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "threads": 4,
+    "result": {
+     "audio_s": 7.43,
+     "seconds": 1.6,
+     "rtf": 0.215
+    }
+   },
+   {
+    "place": "2E",
+    "cpus": [
+     8,
+     9
+    ],
+    "threads": 2,
+    "result": {
+     "audio_s": 7.43,
+     "seconds": 2.411,
+     "rtf": 0.324
+    }
+   },
+   {
+    "place": "4E",
+    "cpus": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "threads": 4,
+    "result": {
+     "audio_s": 7.43,
+     "seconds": 1.968,
+     "rtf": 0.265
+    }
+   }
+  ],
+  "tts": [
+   {
+    "place": "1P",
+    "cpus": [
+     0
+    ],
+    "threads": 1,
+    "result": {
+     "rtf": 0.305,
+     "first_frame_s": 0.059,
+     "quantized": true
+    }
+   },
+   {
+    "place": "2P",
+    "cpus": [
+     0,
+     2
+    ],
+    "threads": 2,
+    "result": {
+     "rtf": 0.232,
+     "first_frame_s": 0.056,
+     "quantized": true
+    }
+   },
+   {
+    "place": "4P",
+    "cpus": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "threads": 2,
+    "result": {
+     "rtf": 0.215,
+     "first_frame_s": 0.059,
+     "quantized": true
+    }
+   },
+   {
+    "place": "4P",
+    "cpus": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "threads": 4,
+    "result": {
+     "rtf": 0.246,
+     "first_frame_s": 0.059,
+     "quantized": true
+    }
+   },
+   {
+    "place": "2E",
+    "cpus": [
+     8,
+     9
+    ],
+    "threads": 2,
+    "result": {
+     "rtf": 0.557,
+     "first_frame_s": 0.119,
+     "quantized": true
+    }
+   },
+   {
+    "place": "4E",
+    "cpus": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "threads": 2,
+    "result": {
+     "rtf": 0.5,
+     "first_frame_s": 0.126,
+     "quantized": true
+    }
+   }
+  ],
+  "llm": [
+   {
+    "place": "1P",
+    "cpus": [
+     0
+    ],
+    "threads": 1,
+    "result": {
+     "pp_tok_s": 111.34,
+     "tg_tok_s": 10.56
+    }
+   },
+   {
+    "place": "2P",
+    "cpus": [
+     0,
+     2
+    ],
+    "threads": 2,
+    "result": {
+     "pp_tok_s": 211.32,
+     "tg_tok_s": 14.26
+    }
+   },
+   {
+    "place": "4P",
+    "cpus": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "threads": 3,
+    "result": {
+     "pp_tok_s": 275.92,
+     "tg_tok_s": 15.33
+    }
+   },
+   {
+    "place": "4P",
+    "cpus": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "threads": 4,
+    "result": {
+     "pp_tok_s": 347.3,
+     "tg_tok_s": 16.08
+    }
+   },
+   {
+    "place": "4P+SMT",
+    "cpus": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "threads": 4,
+    "result": {
+     "pp_tok_s": 328.03,
+     "tg_tok_s": 16.01
+    }
+   },
+   {
+    "place": "4P+SMT",
+    "cpus": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "threads": 8,
+    "result": {
+     "pp_tok_s": 333.75,
+     "tg_tok_s": 15.45
+    }
+   },
+   {
+    "place": "4E",
+    "cpus": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "threads": 4,
+    "result": {
+     "pp_tok_s": 122.89,
+     "tg_tok_s": 12.99
+    }
+   }
+  ]
+ }
+}

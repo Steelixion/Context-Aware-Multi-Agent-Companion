@@ -32,6 +32,7 @@ env:
   DC_VISION_FPS: "15"
   DC_ENABLE_SPEAKER: "1"
   DC_CALIBRATION_SECONDS: "10"
+  DC_LLM_AUTOSTART: "0"      # the harness points the app at its own recording proxy: never start llama-server
 
 video:
   source: virtualcam           # only virtualcam is implemented (wall clock). The app's DC_VIDEO_FILE mode is

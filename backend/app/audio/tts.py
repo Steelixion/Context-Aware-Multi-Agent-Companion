@@ -239,6 +239,10 @@ class PocketEngine:
         import torch
         threads = int(self.cfg["threads"])
         torch.set_num_threads(threads)
+        try:
+            torch.set_num_interop_threads(1)          # only settable before torch's first parallel work
+        except RuntimeError:
+            pass
         logging.getLogger("pocket_tts").setLevel(logging.WARNING)
         from pocket_tts import TTSModel
         temp = self.cfg.get("temperature")

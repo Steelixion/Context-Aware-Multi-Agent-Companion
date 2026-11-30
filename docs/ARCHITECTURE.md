@@ -64,7 +64,8 @@ flowchart LR
 
 | Risk | Mitigation |
 |---|---|
-| LLM or speech work starves vision | Vision is its own process; the LLM is a separate server. |
+| LLM or speech work starves vision | Vision is its own process, on its own core where there are enough, above the LLM in priority ([threading.md](threading.md)). |
+| A process dies or stalls | A watchdog restarts vision; the app supervises the llama-server it starts. |
 | Blocking work in the event loop | ASR, TTS, embeddings, LanceDB and the episode JSONL log run in threads/executors. |
 | Telemetry flooding | Bounded queues drop the oldest item; only the latest frame matters. |
 | One drowsy episode spamming the agent | The 2-of-3 gate feeds an episode tracker: one start event per episode, escalation and 2 s updates inside it, a cooldown after it ends. |
@@ -223,7 +224,7 @@ backend/app/
   main.py, config.py, runtime.py, bus.py, contracts.py, state.py
   api/server.py                FastAPI routes + WebSocket (DC_HTTP_API; the previous dashboard with DC_UI=web)
   ui/                          presenter.py, view.py, frames.py, renderer.py, slint/ (the window)
-  system/hardware.py           CPUs (P/E cores, SMT, affinity, cgroups), RAM, GPUs, power source
+  system/                      hardware.py (CPUs, cgroups, RAM, GPUs, clock), budget.py (threads, CPUs, load steps), monitor.py (metrics, watchdog)
   settings.py                  loads config/companion.toml
   agents/                      wake.py, companion.py, memory.py, tone_policy.py, safety.py (disabled)
   drowsiness/                  features, landmarks, enrollment, viewpoint, readiness, window, tcn, gate, pipeline
@@ -231,12 +232,16 @@ backend/app/
   audio/                       stt.py, vad.py, language.py, emotion.py, tts.py, arbiter.py
   vision/worker.py             the vision process
   db/                          schema.sql, relational.py, vector_store.py
-  llm/client.py  memory/embeddings.py
+  llm/client.py, server.py     the OpenAI-style client; the supervised llama-server
+  memory/embeddings.py
 backend/tests/                 pytest suite
 config/companion.toml          all settings (thresholds come from the model's meta file)
 eval/golden_pipeline.py        golden-dataset evaluation of the drowsiness pipeline (one command)
 eval/ui_bench.py               UI cost per renderer and screen, and the whole app driven through Slint's MCP server
 eval/tts_bench.py              Pocket TTS speed and intelligibility; recorded LLM turns streamed through StreamingTTS
+eval/profile_components.py     each heavy component alone, by core type and thread count
+eval/load_test.py              the whole app under load on fewer CPUs
+eval/linux_budget_check.py     detection and placement on Linux
 dashboard/src/                 the previous React dashboard (DC_UI=web), kept until its removal is confirmed
 scripts/download_models.py     fetches and verifies all model files into models/
 ```

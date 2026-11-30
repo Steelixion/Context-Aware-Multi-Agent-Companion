@@ -32,23 +32,41 @@ class MemoryAgent:
         self.cfg, self.bus, self.s, self.llm, self.store = cfg, bus, session, llm, store
         self.cursor = 0  # index into the turn queue snapshot we've processed
         self.processed = 0
+        self.allowed = lambda: True          # the runtime: only while nothing else needs the LLM
+        self._job: asyncio.Task | None = None
+        self.preempted = 0
 
     async def run(self) -> None:
         last = time.time()
         while True:
             await asyncio.sleep(2.0)
             pending = len(self.s.turn_queue) - self.cursor if self.cursor <= len(self.s.turn_queue) else 0
-            if pending <= 0:
+            if pending <= 0 or not self.allowed():
                 continue
             idle = time.time() - last > self.cfg.memory_idle_seconds
             if pending >= self.cfg.memory_extract_every or idle:
                 turns = list(self.s.turn_queue)[-pending:]
+                start = self.cursor
                 self.cursor = len(self.s.turn_queue)
                 last = time.time()
+                self._job = asyncio.create_task(self._extract(turns), name="memory-extract")
                 try:
-                    await self._extract(turns)
-                except Exception as e:  # noqa: BLE001
-                    print(f"[memory] extraction failed: {e}")
+                    await asyncio.wait([self._job])
+                finally:
+                    if not self._job.done():             # this agent is being stopped
+                        self._job.cancel()
+                if self._job.cancelled():
+                    self.cursor = start                  # preempted: do these turns later
+                elif self._job.exception() is not None:
+                    print(f"[memory] extraction failed: {self._job.exception()}")
+
+    def preempt(self) -> bool:
+        """Drop a running extraction (closing the request frees llama-server's slot at once)."""
+        if self._job is None or self._job.done():
+            return False
+        self._job.cancel()
+        self.preempted += 1
+        return True
 
     async def flush(self) -> None:
         turns = list(self.s.turn_queue)[self.cursor:]

@@ -247,13 +247,15 @@ class CameraSource:
         from ..drowsiness.landmarks import fit_frame
         frame, ts_ms = self.reader.read()
         if frame is None:
-            self.last = None
+            self.last, self.process_ms = None, 0.0
             return RawFrame(width=self.size[0], height=self.size[1]), None
+        started = time.perf_counter()
         frame = fit_frame(frame, *self.size)
         if ts_ms is None:
             ts_ms = int((time.monotonic() - self.t0) * 1000)
         lm = self.runner.process(self.cv2.cvtColor(frame, self.cv2.COLOR_BGR2RGB), ts_ms)
         self.last = raw_frame(lm.face_pts, lm.face_matrix, lm.pose_pts, *self.size)
+        self.process_ms = (time.perf_counter() - started) * 1000.0      # the landmark models
         return self.last, frame
 
     def _encode(self, img) -> str | None:
@@ -386,6 +388,12 @@ def main(out_q, prev_q, ctrl_q, evt_q, cfg: dict, raw_q=None) -> None:
     enrollment: Enrollment | None = None
     fps = float(pipe.meta.fps) if pipe else 15.0
     period, n = 1.0 / fps, 0
+    preview_scale = 1                                  # raised by the CPU budget under load
+    try:
+        import cv2
+        cv2.setNumThreads(1)                           # vision has one CPU: no OpenCV thread pool
+    except ImportError:
+        pass
     preview_every = int(settings["vision"]["preview_every"])
     http_previews = bool(cfg.get("http_previews", True))
     channel = None
@@ -431,10 +439,13 @@ def main(out_q, prev_q, ctrl_q, evt_q, cfg: dict, raw_q=None) -> None:
                     e = pipe.episodes.dismiss(now) if cmd.get("action") == "dismiss" else pipe.episodes.confirm(now)
                     if e:
                         evt_q.put(dict(type="drowsiness", event=e, wall_ts=time.time()))
+            elif kind == "load":
+                preview_scale = max(1, int(cmd.get("preview_scale", 1)))
             elif kind == "sim" and isinstance(source, SimSource) and mode == "sim":
                 source.set_mode(cmd.get("mode", "normal"))
         raw, frame = source.read()
         now = time.monotonic()
+        processing = time.perf_counter()
         r = None
         if enrollment is not None:
             p = enrollment.add(raw, now)
@@ -454,16 +465,22 @@ def main(out_q, prev_q, ctrl_q, evt_q, cfg: dict, raw_q=None) -> None:
             r = pipe.step(raw, now)
             for e in r.events:
                 evt_q.put(dict(type="drowsiness", event=e, wall_ts=time.time()))
-        put_latest(out_q, telemetry(r, raw, pipe, time.time(), source.name,
-                                    note or getattr(source, "note", ""), cal_state()))
         n += 1
-        if frame is not None and channel is not None and n % ui_every == 0:
+        message = telemetry(r, raw, pipe, time.time(), source.name,
+                            note or getattr(source, "note", ""), cal_state())
+        # for the CPU budget: frames produced, and the time from this frame to its result
+        # (a camera source runs the landmark models inside read(), so that time is in read_ms)
+        message["frame_n"] = n
+        message["proc_ms"] = round(getattr(source, "process_ms", 0.0)
+                                   + (time.perf_counter() - processing) * 1000.0, 2)
+        put_latest(out_q, message)
+        if frame is not None and channel is not None and n % (ui_every * preview_scale) == 0:
             mode = channel.wanted()                 # nothing to do while the UI shows no camera
             if mode:
                 rgb = source.preview_rgb(frame, annotated=mode == 2, size=(channel.width, channel.height))
                 if rgb is not None:
                     channel.write(rgb)
-        if frame is not None and http_previews and n % preview_every == 0:
+        if frame is not None and http_previews and n % (preview_every * preview_scale) == 0:
             jpg = source.preview(frame)
             if jpg:
                 put_latest(prev_q, jpg)

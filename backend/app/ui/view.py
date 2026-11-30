@@ -84,6 +84,9 @@ class SlintView:
         self.applies += 1
         for f in fields(vm):
             v = getattr(vm, f.name)
+            if f.name == "animation_hz":                       # not a Slint property: the clock's rate
+                self._animation_rate(v)
+                continue
             if f.name == "camera_live" or self._applied.get(f.name, object()) == v:
                 continue
             self._applied[f.name] = v
@@ -97,6 +100,14 @@ class SlintView:
                 setattr(self.state, f.name, v)
         self._camera_mode(self.p.camera_mode())
         self._animation(vm.screen == "cockpit" and vm.orb_state != "idle")
+
+    def _animation_rate(self, hz: float) -> None:
+        period = timedelta(seconds=1.0 / (hz or float(self.cfg["animation_hz"])))
+        if period != self._anim_period:
+            self._anim_period = period
+            if self._animating:                       # restart the timer at the new rate
+                self._animating = False
+                self._anim_timer.stop()
 
     # ---- the orb's animation clock: ticks only while something on screen moves ----
     def _animation(self, on: bool) -> None:

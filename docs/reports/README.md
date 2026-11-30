@@ -11,6 +11,8 @@ NTHU-DDD testing set); later phases replay golden clips through their own script
 | `phase1_wake_llm.json` | `eval\golden_pipeline.py --llm-turns` | The Wake Agent on every episode of the test replay, with Gemma 4 E2B on llama-server and scripted replies: dismiss / confirm behaviour, spoken and empty turns (must be 0), time to first token, tokens/s |
 | `phase1_wake_turns.jsonl` | same | Every token of every spoken turn with its arrival time (input for the Phase 3 TTS tests) |
 | `phase3_tts.md` / `.json` | `eval\tts_bench.py` | **Phase 3.** A: Pocket TTS alone, float32 vs int8: speed, time to first frame, word error rate. B: the recorded wake-agent token streams replayed into the streaming service at 4, 2 and 1 cores and with several prebuffers: time to first audio, underruns |
+| `phase4_profile.md` / `.json` | `eval\profile_components.py` | **Phase 4.** Vision, speech-to-text, the voice and the LLM alone, on P-cores and E-cores at several thread counts |
+| `phase4_load.md` / `.json`, `phase4_overlay.png` | `eval\load_test.py` | **Phase 4.** The whole app on a golden clip with spoken questions on 2-12 CPUs, GPU and CPU drawing; the rejected E-core placement; the budget switched off |
 | `phase2_ui.md` / `.json`, `phase2_ui/*.png` | `eval\ui_bench.py` | **Phase 2.** A: each Slint renderer (Skia/FemtoVG on the GPU, the CPU renderer) on each screen: frames drawn when idle and animated, CPU, RAM, full-speed frame time. B: the whole app on golden clip 027_glasses with streamed speech and the local LLM, driven and checked through Slint's MCP server, with screenshots |
 
 Clip lists, scoring rules and gate variants: `eval/config/golden_pipeline.yaml`. Event matching uses

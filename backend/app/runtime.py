@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import multiprocessing as mp
+import os
 import queue
+import sys
 import threading
 import time
 from dataclasses import dataclass, field
@@ -26,9 +28,13 @@ from .db.relational import Database
 from .db.vector_store import MemoryStore
 from .drowsiness.window import Baseline
 from .llm.client import LLMClient
+from .llm.server import LlamaServer
 from .memory.embeddings import Embedder
 from .safety.extension import make_safety_layer
 from .state import Session
+from .system import budget as cpu_budget
+from .system import hardware
+from .system.monitor import ResourceMonitor
 from .vision import worker as vision_worker
 
 
@@ -48,6 +54,7 @@ class Runtime:
         self.settings["_data_dir"] = str(cfg.data_dir)
         loop = asyncio.get_running_loop()
         self.loop = loop
+        await loop.run_in_executor(None, self._make_budget)
 
         self.db = Database(cfg.sqlite_path)
         await self.db.open()
@@ -62,10 +69,18 @@ class Runtime:
                                       progress=1.0 if baseline else 0.0, stored=baseline is not None,
                                       source=baseline.source if baseline else {})
 
-        self.embedder = await loop.run_in_executor(None, Embedder, cfg.embed_model)
+        self.embedder = await loop.run_in_executor(None, Embedder, cfg.embed_model,
+                                                   self.plan.threads["embed"] if self.plan else None)
         self.store = await loop.run_in_executor(None, MemoryStore, str(cfg.lance_path), self.embedder)
         self.llm = LLMClient(cfg.llm_url, cfg.llm_model, self.settings["llm"]["request_extra"])
         self.llm_online = False
+        # the app's own llama-server, with the budget's threads and CPUs (or the one already running)
+        self.llm_server = LlamaServer(self.settings["llm"]["server"], cfg.llm_url, self.plan,
+                                      app_settings.ROOT, cfg.data_dir / "llama_server.log",
+                                      apply_budget=self.budget_on)
+        await self.llm_server.start()
+        if self.plan and self.budget_on:
+            self.settings["tts"]["threads"] = self.plan.threads["tts"]
         # Pocket TTS to the speaker; with the speaker off, the same streaming path on silence
         self.tts = make_tts(self.settings["tts"], app_settings.ROOT, speaker=cfg.enable_speaker)
         self.arbiter = AudioArbiter(self.bus, self.session, self.tts, cfg.chat_mute_seconds)
@@ -79,48 +94,178 @@ class Runtime:
                               decide=self.episode_decision, cancel_companion=self.companion.cancel)
         self.companion.wake = self.wake                        # driver speech goes to it during episodes
         self.memory = MemoryAgent(cfg, self.bus, self.session, self.llm, self.store)
+        self._last_talk = 0.0
+        self.memory.allowed = self._background_llm_allowed
+        self.monitor = ResourceMonitor(self, self.settings["budget"],
+                                       frame_budget_ms=1000.0 / self._model_fps())
         for coro, name in [(self.wake.run(), "wake"), (self.companion.run(), "companion"),
                            (self.memory.run(), "memory"),
                            (self._telemetry(), "telemetry"),
                            # (self.safety.run(), "safety"),       # Safety Agent disabled
                            (self._vision_events(), "vision-events"), (self._llm_watch(), "llm-watch"),
-                           (self._driver_voice(), "driver-voice")]:
+                           (self._driver_voice(), "driver-voice"),
+                           (self.monitor.watch_telemetry(), "monitor-telemetry"),
+                           (self.monitor.watch_speech(), "monitor-speech"),
+                           (self.monitor.watch_replies(), "monitor-replies"),
+                           (self.monitor.watch_turns(), "monitor-turns"),
+                           (self.monitor.watch_chat(), "monitor-chat"),
+                           (self.monitor.run(), "monitor")]:
             self.tasks.append(asyncio.create_task(coro, name=name))
 
-        # vision runs in a separate process; daemon threads bridge its queues to the bus
-        ctx = mp.get_context("spawn")
-        self.vq, self.pq, self.rq, self.cq, self.eq = (ctx.Queue(maxsize=8), ctx.Queue(maxsize=2),
-                                                      ctx.Queue(maxsize=2), ctx.Queue(), ctx.Queue())
         self.frames = None
         if self.ui_frames:
             from .ui.frames import FrameChannel
             u = self.settings["ui"]
             self.frames = FrameChannel(u["preview_width"], u["preview_height"], create=True)
-        vcfg = cfg.vision_dict() | dict(settings=self.settings,
-                                        baseline=baseline.to_dict() if baseline else None,
-                                        http_previews=self.http_previews,
-                                        frame_channel=None if self.frames is None else dict(
-                                            name=self.frames.name, width=self.frames.width,
-                                            height=self.frames.height))
-        self.vproc = ctx.Process(target=vision_worker.main,
-                                 args=(self.vq, self.pq, self.cq, self.eq, vcfg, self.rq),
-                                 daemon=True, name="vision")
-        self.vproc.start()
         self._stop = threading.Event()
-        for q, topic in ((self.vq, "telemetry"), (self.pq, "frame"), (self.rq, "frame_raw"),
-                         (self.eq, "vision_event")):
-            threading.Thread(target=self._bridge, args=(q, topic), daemon=True).start()
+        self._start_vision()
 
         self.listener = None
         if cfg.enable_mic:
             self.listener = SpeechListener(self.bus, loop, self.arbiter, self.session,
                                            cfg.asr_model_dir, EmotionClassifier(cfg.ser_model),
-                                           cfg.asr_threads, cfg.vad_model, cfg.vad_threshold,
-                                           cfg.mic_source)
+                                           self._asr_threads(), cfg.vad_model, cfg.vad_threshold,
+                                           cfg.mic_source, self.settings["budget"]["audio_queue_s"])
             self.listener.start()
+        if self.plan:
+            self._place_main()
+        self.apply_load([])
 
-    def _bridge(self, q, topic: str) -> None:
-        while not self._stop.is_set():
+    # ---- the CPU budget (app/system/budget.py) ----
+    def _make_budget(self) -> None:
+        b = self.settings["budget"]
+        self.budget_on = bool(b["enabled"]) and os.getenv("DC_BUDGET", "1") != "0"
+        self._base_cpus = hardware.usable_cpus()
+        self._applied_main: list | None = None
+        self.hw = hardware.detect()
+        # with the budget off there is still a plan (llama-server needs thread counts), but
+        # no placement and no library thread settings
+        self.plan = cpu_budget.plan(self.hw, b)
+        if self.budget_on:
+            tier = self.plan.settings
+            self.settings["ui"]["preview_every"] = tier["preview_every"]
+            self.settings["ui"]["animation_hz"] = tier["animation_hz"]
+        print(f"[budget] {self.plan.summary()}" + ("" if self.budget_on else " (OFF: not applied)"), flush=True)
+        for note in self.plan.notes:
+            print(f"[budget] note: {note}", flush=True)
+
+    def detect_hardware(self):
+        """The machine now. The app's affinity shows its own placement, so the CPUs it was given
+        are remembered; if someone else changed the affinity since, that is the new set."""
+        current = hardware.usable_cpus()
+        if self._applied_main is None or current != self._applied_main:
+            if self._applied_main is not None:
+                self._base_cpus = current
+        self.hw = hardware.detect(usable=self._base_cpus)
+        return self.hw
+
+    def _model_fps(self) -> float:
+        from .drowsiness.tcn import TcnMeta
+        try:
+            return float(TcnMeta.load(app_settings.resolve(self.settings["tcn"]["meta"])).fps)
+        except Exception:  # noqa: BLE001 - no model installed: vision reports that itself
+            return 15.0
+
+    def _asr_threads(self) -> int:
+        if os.getenv("DC_ASR_THREADS") or not (self.plan and self.budget_on):
+            return self.cfg.asr_threads
+        return self.plan.threads["stt"]
+
+    def _place_main(self) -> None:
+        if not self.budget_on:
+            return
+        problems = cpu_budget.apply_process(os.getpid(), self.plan.affinity["main"], self.plan.priority["main"])
+        self._applied_main = hardware.usable_cpus()
+        for p in problems:
+            print(f"[budget] {p}", flush=True)
+
+    def _place_vision(self) -> None:
+        if self.budget_on and self.vision_pid:
+            for p in cpu_budget.apply_process(self.vision_pid, self.plan.affinity["vision"],
+                                              self.plan.priority["vision"]):
+                print(f"[budget] {p}", flush=True)
+
+    def apply_plan(self, plan) -> None:
+        """A new plan while running: placement and torch's threads apply now."""
+        self.plan = plan
+        if not self.budget_on:
+            return
+        self._place_main()
+        self._place_vision()
+        for p in self.llm_server.replace_plan(plan):
+            print(f"[budget] {p}", flush=True)
+        if "torch" in sys.modules:
+            sys.modules["torch"].set_num_threads(plan.threads["tts"])
+
+    def apply_load(self, steps: list[str]) -> None:
+        """The governor's active degradation steps (and the tier's own settings)."""
+        g = self.settings["budget"]["governor"]
+        scale = int(g["preview_scale"]) if "previews" in steps else 1
+        self.cq.put({"type": "load", "preview_scale": scale})
+        animation = float(g["animation_hz_low"]) if "ui_rate" in steps else float(self.settings["ui"]["animation_hz"])
+        self.bus.publish("load", dict(steps=list(steps), animation_hz=animation))
+
+    def _background_llm_allowed(self) -> bool:
+        """Memory extraction shares llama-server's one slot: only when nothing needs the LLM."""
+        if self.budget_on and not self.plan.settings.get("background_llm", True):
+            return False
+        if "background_llm" in self.monitor.governor.active or self.wake.active or not self.arbiter.idle:
+            return False
+        if self.companion.task is not None and not self.companion.task.done():
+            return False
+        return time.monotonic() - self._last_talk >= float(self.settings["budget"]["background_quiet_s"])
+
+    def _conversation(self) -> None:
+        """The driver or an episode needs the LLM now."""
+        self._last_talk = time.monotonic()
+        if self.memory.preempt():
+            print("[budget] background LLM work set aside for the conversation", flush=True)
+
+    # ---- the vision process ----
+    def _start_vision(self) -> None:
+        """Vision runs in a separate process; daemon threads bridge its queues to the bus."""
+        ctx = mp.get_context("spawn")
+        self.vq, self.pq, self.rq, self.cq, self.eq = (ctx.Queue(maxsize=8), ctx.Queue(maxsize=2),
+                                                      ctx.Queue(maxsize=2), ctx.Queue(), ctx.Queue())
+        baseline = Baseline.from_dict(self.profile)
+        vcfg = self.cfg.vision_dict() | dict(settings=self.settings,
+                                             baseline=baseline.to_dict() if baseline else None,
+                                             http_previews=self.http_previews,
+                                             frame_channel=None if self.frames is None else dict(
+                                                 name=self.frames.name, width=self.frames.width,
+                                                 height=self.frames.height))
+        self.vproc = ctx.Process(target=vision_worker.main,
+                                 args=(self.vq, self.pq, self.cq, self.eq, vcfg, self.rq),
+                                 daemon=True, name="vision")
+        self.vproc.start()
+        self._vision_gen = threading.Event()          # set when this process is replaced
+        for q, topic in ((self.vq, "telemetry"), (self.pq, "frame"), (self.rq, "frame_raw"),
+                         (self.eq, "vision_event")):
+            threading.Thread(target=self._bridge, args=(q, topic, self._vision_gen), daemon=True).start()
+        self._place_vision()
+
+    @property
+    def vision_pid(self) -> int | None:
+        return self.vproc.pid if self.vproc is not None and self.vproc.is_alive() else None
+
+    def vision_alive(self) -> bool:
+        return self.vproc.is_alive()
+
+    def restart_vision(self) -> None:
+        """The watchdog's restart. An open episode ends: the new process knows nothing of it."""
+        self._vision_gen.set()
+        if self.vproc.is_alive():
+            self.vproc.kill()
+        self.vproc.join(2)
+        if self.wake.ep is not None:
+            self.bus.publish("drowsiness", dict(event=dict(type="episode_ended", reason="vision_restart",
+                                                           episode_id=self.wake.ep.episode_id),
+                                                wall_ts=time.time()))
+        self._start_vision()
+        self.apply_load(self.monitor.governor.active)
+
+    def _bridge(self, q, topic: str, replaced: threading.Event) -> None:
+        while not (self._stop.is_set() or replaced.is_set()):
             try:
                 item = q.get(timeout=0.5)
             except queue.Empty:
@@ -141,6 +286,8 @@ class Runtime:
             kind = ev.get("type")
             try:
                 if kind == "drowsiness":
+                    if ev["event"].get("type") in ("episode_started", "episode_escalated"):
+                        self._conversation()
                     await self.safety_layer.on_drowsiness(ev["event"])
                     self.bus.publish("drowsiness", ev)
                 elif kind == "enrollment_progress":
@@ -186,6 +333,8 @@ class Runtime:
         q = self.bus.subscribe("vad", maxsize=64)
         while True:
             msg = await q.get()
+            if msg.get("speaking"):
+                self._conversation()
             self.wake.on_driver_voice(bool(msg.get("speaking")))
 
     async def _llm_watch(self, every: float = 10.0) -> None:
@@ -240,6 +389,11 @@ class Runtime:
         self.cq.put({"type": "episode", "action": action, "episode_id": episode_id})
 
     async def stop(self) -> None:
+        # the monitor first: shutting down must not look like overload, or get vision "restarted"
+        watching = [t for t in self.tasks if t.get_name().startswith("monitor")]
+        for t in watching:
+            t.cancel()
+        await asyncio.gather(*watching, return_exceptions=True)
         self._stop.set()
         if self.listener:
             self.listener.stop()
@@ -265,6 +419,7 @@ class Runtime:
             await asyncio.get_running_loop().run_in_executor(None, self.vproc.join, 5)
         await self.db.end_record(self.session.record_id)
         await self.llm.close()
+        await self.llm_server.stop()          # after the last request (the memory flush above)
         await self.db.close()
         if self.frames is not None:
             self.frames.close()

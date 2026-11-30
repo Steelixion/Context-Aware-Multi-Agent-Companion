@@ -85,6 +85,7 @@ class ViewModel:
     features_left: tuple = ()
     features_right: tuple = ()
     log: tuple = ()
+    animation_hz: float = 0.0              # 0: the configured rate (the CPU budget sets it)
     debug_visible: bool = False
     debug_lines: tuple = ()
 
@@ -276,6 +277,9 @@ class Presenter:
             self._add_log("No voice: " + str(m.get("error", ""))[:120])
 
     def _on_agent_error(self, m: dict) -> None:
+        if m.get("error") == "vision_failed":
+            self._add_log("The camera process keeps stopping")
+            self._set(agent_error="Driver monitoring keeps stopping: please restart the app")
         if m.get("error") == "llm_unavailable":
             if not self.vm.agent_error:          # once, not on every retry
                 self._add_log("LLM unavailable during an episode")
@@ -317,6 +321,9 @@ class Presenter:
         if ep.decision:
             text += f" {ep.decision[0].upper()}{ep.decision[1:]}."
         self._set(episode_active=True, episode_text=text)
+
+    def _on_load(self, m: dict) -> None:
+        self._set(animation_hz=float(m.get("animation_hz") or 0.0))
 
     def _on_metrics(self, m: dict) -> None:
         self._set(debug_lines=tuple(m.get("lines") or ()))

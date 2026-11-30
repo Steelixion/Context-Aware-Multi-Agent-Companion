@@ -156,9 +156,9 @@ export component MonitoringScreen inherits Rectangle {
 
 // Performance overlay (CPU budget, queues, latencies): plain monospace lines from the host.
 export component DebugOverlay inherits Rectangle {
-    width: 420px;
+    width: lines.preferred-width;                // as wide as its longest line
     height: lines.preferred-height;
-    background: #000000c7;
+    background: #000000f2;                       // nearly opaque: it sits over text
     border-radius: 10px;
     border-width: 1px;
     border-color: Theme.card-border;

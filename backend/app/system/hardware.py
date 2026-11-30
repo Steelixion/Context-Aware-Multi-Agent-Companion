@@ -54,6 +54,7 @@ class Hardware:
     on_battery: bool | None = None        # None: no battery (desktop) or unknown
     battery_percent: float | None = None
     notes: list[str] = field(default_factory=list)
+    cores: list[list[int]] = field(default_factory=list)   # usable logical CPUs grouped by physical core
 
     @property
     def effective_cpus(self) -> float:
@@ -111,25 +112,42 @@ def _parse_cpu_list(text: str) -> list[int]:
     return out
 
 
-def cgroup_quota() -> float | None:
-    """CPU quota of the cgroup (v2 cpu.max or v1 cfs), in CPUs; None if unlimited/unknown."""
+def _v2_quota(f: Path) -> float | None:
+    quota, period = f.read_text().split()[:2]
+    return None if quota == "max" else int(quota) / int(period)
+
+
+def cgroup_quota(root: Path = Path("/sys/fs/cgroup"), membership: Path = Path("/proc/self/cgroup")) -> float | None:
+    """CPU quota of this process's cgroup, in CPUs; None if unlimited or unknown.
+
+    A limit can sit on the process's own cgroup (systemd scopes and services) or on any parent,
+    so the whole chain up to the mount root is read and the tightest one wins. Inside a container
+    the container's cgroup is usually the mount root itself."""
+    found = []
     try:
-        v2 = Path("/sys/fs/cgroup/cpu.max")
-        if v2.is_file():
-            quota, period = v2.read_text().split()[:2]
-            return None if quota == "max" else int(quota) / int(period)
-        q = Path("/sys/fs/cgroup/cpu/cpu.cfs_quota_us")
-        p = Path("/sys/fs/cgroup/cpu/cpu.cfs_period_us")
-        if q.is_file() and p.is_file():
-            quota = int(q.read_text())
-            return None if quota <= 0 else quota / int(p.read_text())
+        v2 = ""
+        if membership.is_file():
+            v2 = next((line[3:] for line in membership.read_text().splitlines() if line.startswith("0::")), "")
+        here = root / v2.strip().lstrip("/")
+        for d in (here, *here.parents):
+            f = d / "cpu.max"
+            if f.is_file():
+                q = _v2_quota(f)
+                if q:
+                    found.append(q)
+            if d == root:
+                break
+        q = root / "cpu" / "cpu.cfs_quota_us"
+        period = root / "cpu" / "cpu.cfs_period_us"
+        if q.is_file() and period.is_file() and int(q.read_text()) > 0:       # cgroup v1
+            found.append(int(q.read_text()) / int(period.read_text()))
     except (OSError, ValueError):
         pass
-    return None
+    return min(found) if found else None
 
 
-def _windows_core_classes() -> tuple[list[int], list[int], int | None, bool | None]:
-    """(perf logical CPUs, efficiency logical CPUs, physical cores, SMT) from
+def _windows_core_classes() -> tuple[list[int], list[int], int | None, bool | None, list[list[int]]]:
+    """(perf logical CPUs, efficiency logical CPUs, physical cores, SMT, CPUs per core) from
     GetLogicalProcessorInformationEx(RelationProcessorCore): EfficiencyClass per core (higher =
     faster core; hybrid parts report two classes)."""
     class GROUP_AFFINITY(ctypes.Structure):
@@ -144,7 +162,7 @@ def _windows_core_classes() -> tuple[list[int], list[int], int | None, bool | No
     k32.GetLogicalProcessorInformationEx(0, None, ctypes.byref(size))      # RelationProcessorCore = 0
     buf = (ctypes.c_ubyte * size.value)()
     if not k32.GetLogicalProcessorInformationEx(0, buf, ctypes.byref(size)):
-        return [], [], None, None
+        return [], [], None, None, []
     cores, off = [], 0
     while off < size.value:
         rel, rec_size = ctypes.cast(ctypes.byref(buf, off), ctypes.POINTER(ctypes.c_uint32 * 2)).contents
@@ -155,15 +173,16 @@ def _windows_core_classes() -> tuple[list[int], list[int], int | None, bool | No
         off += rec_size
     classes = sorted({c[0] for c in cores})
     smt = any(c[1] for c in cores)
+    groups = [c[2] for c in cores]
     if len(classes) < 2:
-        return [], [], len(cores), smt
+        return [], [], len(cores), smt, groups
     top = classes[-1]
     perf = sorted(i for c in cores if c[0] == top for i in c[2])
     eff = sorted(i for c in cores if c[0] != top for i in c[2])
-    return perf, eff, len(cores), smt
+    return perf, eff, len(cores), smt, groups
 
 
-def _linux_core_classes() -> tuple[list[int], list[int], int | None, bool | None]:
+def _linux_core_classes() -> tuple[list[int], list[int], int | None, bool | None, list[list[int]]]:
     """Intel hybrid exposes /sys/devices/cpu_core/cpus and cpu_atom/cpus; ARM big.LITTLE exposes
     cpu_capacity per CPU. Physical cores from the core_id/package topology."""
     perf, eff = [], []
@@ -180,16 +199,17 @@ def _linux_core_classes() -> tuple[list[int], list[int], int | None, bool | None
             top = max(caps.values())
             perf = sorted(c for c, v in caps.items() if v == top)
             eff = sorted(c for c, v in caps.items() if v != top)
-    ids = set()
+    ids: dict = {}
     siblings = False
     for d in Path("/sys/devices/system/cpu").glob("cpu[0-9]*/topology"):
         try:
-            ids.add(((d / "physical_package_id").read_text().strip(), (d / "core_id").read_text().strip()))
+            key = ((d / "physical_package_id").read_text().strip(), (d / "core_id").read_text().strip())
+            ids.setdefault(key, []).append(int(d.parent.name[3:]))
             if len(_parse_cpu_list((d / "thread_siblings_list").read_text())) > 1:
                 siblings = True
         except OSError:
             continue
-    return perf, eff, (len(ids) or None), (siblings if ids else None)
+    return perf, eff, (len(ids) or None), (siblings if ids else None), sorted(sorted(v) for v in ids.values())
 
 
 def cpu_model() -> str:
@@ -297,21 +317,71 @@ def temperature() -> float | None:
         return None
 
 
+# --------------------------------------------------------------------------- throttling
+class ClockProbe:
+    """How fast the CPUs are really running, to notice thermal or power throttling; readable
+    without admin rights.
+      Windows: the "% Processor Performance" counter (100 = the nominal clock; above is turbo)
+      Linux:   kernel thermal-throttle event counters and the temperature sensors
+    """
+
+    def __init__(self):
+        self._pdh = self._query = None
+        self._counter = None
+        self._throttle0 = self._linux_throttle_count()
+        if sys.platform == "win32":
+            try:
+                pdh = ctypes.windll.pdh
+                query, counter = ctypes.c_void_p(), ctypes.c_void_p()
+                if pdh.PdhOpenQueryW(None, 0, ctypes.byref(query)) == 0 and pdh.PdhAddEnglishCounterW(
+                        query, r"\Processor Information(_Total)\% Processor Performance", 0,
+                        ctypes.byref(counter)) == 0:
+                    pdh.PdhCollectQueryData(query)
+                    self._pdh, self._query, self._counter = pdh, query, counter
+            except OSError:
+                pass
+
+    @staticmethod
+    def _linux_throttle_count() -> int | None:
+        total, seen = 0, False
+        for f in Path("/sys/devices/system/cpu").glob("cpu[0-9]*/thermal_throttle/core_throttle_count"):
+            try:
+                total, seen = total + int(f.read_text()), True
+            except (OSError, ValueError):
+                continue
+        return total if seen else None
+
+    def sample(self) -> dict:
+        out: dict = dict(clock_pct=None, throttle_events=None, temp_c=temperature())
+        if self._pdh is not None and self._pdh.PdhCollectQueryData(self._query) == 0:
+            class Value(ctypes.Structure):
+                _fields_ = [("status", ctypes.c_ulong), ("value", ctypes.c_double)]
+            v = Value()
+            if self._pdh.PdhGetFormattedCounterValue(self._counter, 0x200, None, ctypes.byref(v)) == 0:
+                out["clock_pct"] = round(v.value, 1)
+        n = self._linux_throttle_count()
+        if n is not None and self._throttle0 is not None:
+            out["throttle_events"] = n - self._throttle0
+        return out
+
+
 # --------------------------------------------------------------------------- all together
 _GPU_CACHE: list[Gpu] | None = None
 
 
-def detect(refresh_gpus: bool = False) -> Hardware:
+def detect(refresh_gpus: bool = False, usable: list[int] | None = None) -> Hardware:
+    """`usable`: the CPUs the app may use, when its own affinity no longer says (the budget
+    narrows the app's affinity after the first detection)."""
     global _GPU_CACHE
     import psutil
     notes = []
     if sys.platform == "win32":
-        perf, eff, phys, smt = _windows_core_classes()
+        perf, eff, phys, smt, groups = _windows_core_classes()
     else:
-        perf, eff, phys, smt = _linux_core_classes()
+        perf, eff, phys, smt, groups = _linux_core_classes()
     if phys is None:
         phys = psutil.cpu_count(logical=False)
-    usable = usable_cpus()
+    usable = sorted(usable) if usable else usable_cpus()
     quota = cgroup_quota() if sys.platform != "win32" else None
     if sys.platform == "win32":
         notes.append("Windows: no cgroup quota; CPU temperature needs admin rights (not read)")
@@ -327,7 +397,7 @@ def detect(refresh_gpus: bool = False) -> Hardware:
         eff_cpus=[c for c in eff if c in usable], cpu_model=cpu_model(),
         ram_total_mb=vm.total // 2**20, ram_available_mb=vm.available // 2**20, gpus=list(_GPU_CACHE),
         freq_mhz=freq, freq_max_mhz=fmax, temperature_c=temperature(), on_battery=batt, battery_percent=pct,
-        notes=notes)
+        notes=notes, cores=[g for g in ([c for c in g if c in usable] for g in groups) if g])
 
 
 if __name__ == "__main__":

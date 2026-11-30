@@ -242,10 +242,19 @@ class WakeAgent:
         self.ep = None
         self._cancel_timer()
         if self.turn and not self.turn.done():
-            self.turn.cancel()
+            # An answer to the driver is still finished: the episode can clear on its own while it
+            # is being written, and dropping it would leave the driver talking to silence.
+            if self._turn_reason != "reply" or e.get("reason") == "replaced":
+                self.turn.cancel()
+                self.arbiter.drop_partial()
         await self.db.episode_update(ep.episode_id, ended_at=wall, end_reason=e.get("reason"))
         await self._log("end", data=e, ts=wall, episode=ep)
         self.bus.publish("episode", dict(active=False, episode_id=ep.episode_id, reason=e.get("reason")))
+
+    def abandon_reply(self) -> None:
+        """The conversation moved on: drop an answer still being written after its episode ended."""
+        if self.ep is None and self.turn is not None and not self.turn.done():
+            self.turn.cancel()
 
     # ---- driver speech (routed here by the CompanionAgent while an episode is open) ----
     def on_driver_speech(self, msg: dict) -> None:
@@ -291,10 +300,10 @@ class WakeAgent:
             self.turn.cancel()
             self.arbiter.drop_partial()           # don't glue the new turn onto half a sentence
         self._turn_reason = reason
-        self.turn = asyncio.create_task(self._turn(driver, reason), name="wake-turn")
+        # the turn keeps its episode: it may outlive it (see _end)
+        self.turn = asyncio.create_task(self._turn(self.ep, driver, reason), name="wake-turn")
 
-    def _context(self, driver: dict | None, reason: str, now: float) -> str:
-        ep = self.ep
+    def _context(self, ep: EpisodeContext, driver: dict | None, reason: str, now: float) -> str:
         upd = ep.last_update or {}
         monitor = dict(
             flagged=ep.cls, most_severe_so_far=ep.peak, seconds_since_start=round(now - ep.started_wall, 1),
@@ -307,16 +316,15 @@ class WakeAgent:
         )
         return "[monitor] " + json.dumps(dict(monitor=monitor, driver_reply=driver))
 
-    async def _turn(self, driver: dict | None, reason: str) -> None:
-        ep = self.ep
+    async def _turn(self, ep: EpisodeContext | None, driver: dict | None, reason: str) -> None:
         if ep is None:
             return
         now = self.clock()
         if driver is not None:
-            await self._log("driver", text=driver["text"], reply_latency_s=driver["latency_s"], data=driver)
+            await self._log("driver", text=driver["text"], reply_latency_s=driver["latency_s"], data=driver, episode=ep)
         elif reason == "no_reply":
-            await self._log("no_reply", data=dict(unanswered=ep.unanswered))
-        ctx = self._context(driver, reason, now)
+            await self._log("no_reply", data=dict(unanswered=ep.unanswered), episode=ep)
+        ctx = self._context(ep, driver, reason, now)
         question = ep.last_said                     # what the driver was answering (or ignoring)
         msgs = [{"role": "system", "content": system_prompt(self.s.name, ep.peak, ep.urgency(now))},
                 *ep.history[-10:], {"role": "user", "content": ctx}]
@@ -335,17 +343,18 @@ class WakeAgent:
             self._emit(mid, say, final=True)
             ep.last_said = say
             ep.history += [{"role": "user", "content": ctx}, {"role": "assistant", "content": parser.raw}]
-            await self._log("companion", text=say, data=dict(reason=reason, raw=parser.raw))
+            await self._log("companion", text=say, data=dict(reason=reason, raw=parser.raw), episode=ep)
             if driver is not None or reason == "no_reply":       # evidence to judge
-                await self._apply(await self._judge(question, driver))
+                await self._apply(await self._judge(ep, question, driver))
         except LLMUnavailable as e:
             # No scripted fallback by design (the LLM is the only responder): report it loudly.
             print(f"[wake] LLM unavailable during an episode: {e}", flush=True)
             self.arbiter.flush()                       # speak whatever had arrived before the drop
             self.bus.publish("agent_error", dict(error="llm_unavailable", episode_id=ep.episode_id))
-            await self._log("error", text=str(e))
+            await self._log("error", text=str(e), episode=ep)
             self._emit(mid, "", final=True, interrupted=True)
-            self._arm_timer()
+            if self.ep is ep:
+                self._arm_timer()
             return
         if self.ep is ep:
             await self._wait_until_spoken()
@@ -353,7 +362,7 @@ class WakeAgent:
             if not ep.closing:
                 self._arm_timer()
 
-    async def _judge(self, question: str, driver: dict | None) -> str:
+    async def _judge(self, ep: EpisodeContext, question: str, driver: dict | None) -> str:
         """The focused judgement call: is this reply (or the lack of one) an alert driver's?"""
         msg = json.dumps(dict(question=question or None, driver_reply=driver))
         raw = "".join([t async for t in self.llm.stream(
@@ -364,7 +373,8 @@ class WakeAgent:
         except (ValueError, AttributeError):
             verdict = "unsure"
         assessment = JUDGEMENT.get(verdict, "unsure")
-        await self._log("assessment", assessment=assessment, text=verdict, data=dict(question=question, reply=driver))
+        await self._log("assessment", assessment=assessment, text=verdict, data=dict(question=question, reply=driver),
+                        episode=ep)
         return assessment
 
     async def _apply(self, assessment: str) -> None:

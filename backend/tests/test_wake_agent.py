@@ -321,3 +321,36 @@ def test_a_nudge_not_yet_heard_is_dropped_when_the_driver_starts_talking(env):
         assert agent._timer is not None and not agent._timer.done()
         await close(agent, db)
     asyncio.run(go())
+
+
+def test_the_answer_to_the_driver_survives_the_episode_ending_while_it_is_written(env):
+    async def go():
+        agent, llm, arb, db, decisions, bus = await env([{"say": "Talk to me."}, {"say": "Good, which town is next?"}])
+        await agent.on_event(dict(type="episode_started", episode_id="x1", cls="yawn"), 0.0)
+        await agent.turn
+        agent.on_driver_speech(dict(text="I am heading home", speech_start_ts=None))
+        await agent.on_event(dict(type="episode_ended", episode_id="x1", reason="cleared"), 1.0)
+        assert not agent.active
+        await agent.turn
+        assert [t for t, _ in arb.said] == ["Talk to me.", "Good, which town is next?"]
+        assert agent._timer is None or agent._timer.done()          # no "no reply" for an ended episode
+        await close(agent, db)
+    asyncio.run(go())
+
+
+def test_ending_an_episode_still_drops_an_unprompted_turn_and_a_stale_answer_can_be_abandoned(env):
+    async def go():
+        agent, llm, arb, db, decisions, bus = await env([{"say": "Talk to me."}, {"say": "Still there?"}])
+        await agent.on_event(dict(type="episode_started", episode_id="x2", cls="yawn"), 0.0)
+        await agent.on_event(dict(type="episode_ended", episode_id="x2", reason="cleared"), 1.0)
+        await asyncio.sleep(0.05)
+        assert agent.turn.cancelled() and arb.said == []
+        await agent.on_event(dict(type="episode_started", episode_id="x3", cls="yawn"), 2.0)
+        await agent.turn
+        agent.on_driver_speech(dict(text="yes", speech_start_ts=None))
+        await agent.on_event(dict(type="episode_ended", episode_id="x3", reason="cleared"), 3.0)
+        agent.abandon_reply()                                       # the driver spoke again
+        await asyncio.sleep(0.05)
+        assert agent.turn.cancelled()
+        await close(agent, db)
+    asyncio.run(go())

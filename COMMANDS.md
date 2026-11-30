@@ -109,15 +109,29 @@ $env:DC_VIDEO_FILE = "C:\path\to\drive.mp4"
 .\.venv\Scripts\python -m app.main
 ```
 
-**Local LLM** (in a second window; the companion uses it automatically, and Settings shows "LLM: online" within 10 s):
+**Local LLM:** nothing to start. The app launches llama.cpp's `llama-server` (official CPU build,
+Gemma 4 E2B; `DECISIONS.md`, Downloads) with the CPU budget's threads and CPUs, restarts it if it
+dies, and stops it when the app closes. Its log is `data/llama_server.log`; Settings shows
+"LLM: online" once the model has loaded. The command, paths and flags are `[llm.server]` in
+`config/companion.toml`.
+
+If a server is already listening at `DC_LLM_URL`, the app uses that one instead. To run it yourself,
+from the repository root (`-t 4` suits this laptop):
 
 ```powershell
 .\llama.cpp\b12856\llama-server.exe -m models\llm\gemma-4-E2B-it-Q4_0.gguf -t 4 -c 4096 -np 1 --port 8080 --no-mmproj --reasoning off -ngl 0 --device none
 ```
 
-Run it from the repository root. This is llama.cpp's official CPU build and Gemma 4 E2B
-(`DECISIONS.md`, Downloads); `-t 4` suits this laptop. The app also switches reasoning off on every
-request (`[llm]` in `config/companion.toml`).
+**CPU budget** (`docs/threading.md`): on by default. Switch it off, or watch it on the monitoring
+screen (chart button) or in a JSON-lines file:
+
+```powershell
+$env:DC_BUDGET = "0"
+```
+
+```powershell
+$env:DC_METRICS_LOG = "metrics.jsonl"
+```
 
 **Headless** (no window: load tests, servers), with the HTTP/WebSocket API the evaluation harness uses:
 
@@ -173,6 +187,17 @@ and intelligibility, and the recorded Wake Agent turns streamed through it at 1,
 .\.venv\Scripts\python ..\eval\tts_bench.py
 ```
 
+Measure each component alone (about 20 minutes), then the whole app on 2-12 CPUs with GPU and CPU
+drawing (about 50 minutes). Close other heavy programs and keep the laptop plugged in:
+
+```powershell
+.\.venv\Scripts\python ..\eval\profile_components.py
+```
+
+```powershell
+.\.venv\Scripts\python ..\eval\load_test.py
+```
+
 Download only one model group (`stt`, `vad`, `vision`, `tts` or `test-assets`):
 
 ```powershell
@@ -215,10 +240,13 @@ Everything else is an environment variable named `DC_<NAME>`.
 | `DC_MIC_SOURCE` | `device` | `device` = default microphone; `stream` = 16 kHz mono int16 PCM sent in real time to the `/ws/audio` WebSocket (used by the evaluation harness in `eval/`) |
 | `DC_ENABLE_SPEAKER` | `1` | `0`: no sound and no TTS model; replies keep their speaking time (timed silence through the same streaming path) |
 | `DC_ASR_MODEL_DIR` | `models/stt/...` | speech-to-text model folder |
-| `DC_ASR_THREADS` | `2` | CPU threads for Parakeet; raise to `4` when the LLM is idle |
+| `DC_ASR_THREADS` | budget | CPU threads for Parakeet; set it to override the budget. More than 2 was slower (`docs/threading.md`) |
 | `DC_VAD_MODEL` | `models/vad/silero_vad_v5.onnx` | VAD model |
 | `DC_VAD_THRESHOLD` | `0.5` | speech probability threshold, 0-1 (higher = stricter) |
 | `DC_LLM_URL` | `http://127.0.0.1:8080/v1` | OpenAI-compatible LLM server |
+| `DC_LLM_AUTOSTART` | `1` | `0`: never start llama-server |
+| `DC_BUDGET` | `1` | `0`: no CPU placement, priorities or tier settings |
+| `DC_METRICS_LOG` | | append the budget's measurements to this file, one JSON object per line |
 | `DC_LLM_MODEL` | `local` | model name sent to the server |
 | `DC_SER_MODEL` | | Hugging Face speech-emotion model id (needs `transformers torch`) |
 | `DC_EMBED_MODEL` | multilingual MiniLM | embedding model (needs `fastembed`) |
@@ -251,7 +279,7 @@ One command replays the golden clips listed in `eval/config/golden_pipeline.yaml
 | `position.state` stays `not_in_position` | the telemetry's `position.reasons` say why (shoulders not visible, too far, standing...); the ranges are in `[readiness]` of `config/companion.toml` |
 | TCN unavailable in the log | install the model: `python scripts/download_models.py --tcn-from <folder>` |
 | Posture shows "shoulders not visible" | move the camera so both shoulders are in frame; posture is then monitored too |
-| "LLM offline" | start `llama-server` on port 8080 (or set `DC_LLM_URL`) |
+| "LLM offline" | the model is still loading, or `data/llama_server.log` says why the app's llama-server stopped; `[llm] cannot start` in the log names a missing file |
 | `[tts] unavailable: ... files missing` and no voice | `python scripts/download_models.py --only tts`; the app keeps running silently until then |
 | The window is blank or the GPU renderer fails | delete `data/ui_renderer.json` to probe again, or `$env:SLINT_BACKEND = "winit-software"` |
 | Port 8000 in use | `$env:DC_PORT = "8001"` |

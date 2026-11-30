@@ -84,7 +84,7 @@ backend/
     agents/      Wake, Companion, Memory agents, tone policy (Safety Agent kept but disabled)
     drowsiness/  TCN pipeline: features, enrollment, viewpoint transform, position check, gate
     ui/          the Slint UI: presenter (state), view (Slint adapter), renderer choice, camera frames
-    system/      hardware detection (CPUs, P/E cores, RAM, GPUs, power)
+    system/      hardware detection, the CPU budget, load shedding and the watchdog
     api/         FastAPI routes and WebSocket (evaluation harness; the previous dashboard)
     audio/       VAD, speech-to-text, language ID, emotion, TTS, audio arbiter
     vision/      the vision process (worker.py)
@@ -123,6 +123,8 @@ Measured on an Intel i5-13420H laptop CPU, no GPU:
 | VAD (Silero v5) | about 0.7 % of one core |
 | Speech-to-text (4 threads) | about 1.3 s for a 4 s utterance (RTF 0.35) |
 | Event-loop delay while transcribing | none measurable (decoding releases the GIL) |
+
+How threads and CPUs are shared among these, and the whole app under load on 2 to 12 CPUs: [docs/threading.md](docs/threading.md).
 
 ## Limitations
 
