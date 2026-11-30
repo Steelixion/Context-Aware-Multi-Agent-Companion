@@ -18,7 +18,7 @@ Numbers come from the golden dataset (`eval/golden`) unless stated; reports are 
 | 1.1 | The visual state is the TCN's thresholded output; no EMA / state machine. | User decision. |
 | 1.2 | The 2-of-3 gate runs on every 5th model output (`[tcn] inference_stride = 5`), so its last 3 outputs span 1 s. | User decision ("use 5"), based on the dev gate study: at 15 Hz consecutive windows share 44 of 45 frames and 2-of-3 is nearly a no-op. Dev clips, 10 episodes: stride 1 → 10/10 detected, 22.0 false alarms/h; stride 5 → 10/10, 7.3/h (`phase1_gate_study_dev.json`). |
 | 1.3 | The deterministic Safety Agent is commented out in `runtime.py`, not deleted; `app/safety/extension.py` is the extension point (`[safety_layer] enabled = false`). | User decision. Its tests are skipped with that reason (module kept, not wired). |
-| 1.4 | Calibration = enrollment: the driver stands in front of the camera (45 frames), and the baseline is moved to the in-car view by rotating the driver's own 3-D landmarks to the mount angles before storing. | User decision. The mount ([-23.6, -0.2, -1.2] in the TCN's angle convention) is the chordal mean head rotation of the 5 dev drivers. On the test clips, enrollment + transform: 18/20 episodes, window F1 62.4 %; without the transform: 11/20, F1 31.3 % (`phase1_golden.md`). |
+| 1.4 | Calibration = enrollment: the driver stands in front of the camera (45 frames), and the baseline is moved to the in-car view by rotating the driver's own 3-D landmarks to the mount angles before storing. | User decision. The mount ([-23.6, -0.2, -1.2] in the TCN's angle convention) is the chordal mean head rotation of the 5 dev drivers. On the test clips (final run), enrollment + transform: 20/20 episodes, window F1 62.5 %; without the transform: 12/20, F1 31.3 % (`phase1_golden.md`). |
 | 1.5 | Driver-position check, torso-based. Staying in position needs only visible shoulders, no fast movement and shoulders not raised; the other checks gate entering only; entering needs a calmer torso (0.3 vs 0.6 shoulder widths/s); episode logic sees outputs 0.6 s late and drops those from just before leaving the position. | User request (standing / sitting down read as "drowsy"). Head drops and slumping must never stop monitoring. Seated golden drivers: 96.5-100 % in position; the 0.6 w/s limit is exceeded 0.21 % of the time by seated dev drivers. Standing up is recognised after ~0.53 s, hence the 0.6 s delay. |
 | 1.6 | The wake agent uses two LLM calls per turn: a speaking call (streamed to speech) and a focused judgement call on the question and the driver's reply. | One combined call dismissed coherent replies only 3-4 of 9 times (it decided before writing, then contradicted itself). Current check, Gemma 4 E2B on llama-server, 10 golden episodes at stride 5: coherent replies dismissed 4/4, slow ones confirmed 3/3, no reply confirmed 3/3, no dismissal without a reply; 23 spoken turns, none empty (`phase1_wake_llm.json`). The first version of this check ran on another local model (through Ollama, before the instruction not to use it); its files are replaced. |
 | 1.7 | A dismissal needs at least one driver reply; after a dismissal the agent stops prompting until the episode ends. | A judgement of "alert" with no reply is not evidence. Found in the golden LLM check (the agent kept prompting after a dismissal). |
@@ -70,6 +70,23 @@ How it works: `docs/threading.md`. Numbers: `phase4_profile.md`, `phase4_load.md
 | 4.8 | Fixed (Phase 1 bug, found by the load test): an answer to the driver is finished even if the drowsiness episode clears while it is being written. | Ending an episode cancelled the reply in progress; a question got no answer for over 60 s in 2 of 3 budget-off runs on 12 CPUs (traced in the second: the episode cleared while the reply was written). |
 | 4.9 | Fixed (found by the Linux check): the CPU quota of a nested cgroup was missed; the quota now also caps prompt threads. The monitor stops first at shutdown. | `systemd-run -p CPUQuota=200%` showed no quota. At shutdown the bridge to vision closed first, so the monitor read a falling frame rate and could have restarted vision. |
 | 4.10 | What the budget is for, stated plainly. | On 2 cores it matters: without it vision missed 14 fps in both runs (13.9, 13.8) and every shed step fired; with it 14.7-14.8 fps and none. On 4 cores and more, on mains power, it does **not** make replies faster (without it they were 0.1-0.4 s shorter); it adds bounded thread pools, the supervised llama-server, the watchdog and settings that follow the machine. Not measured on battery, where Windows' own placement was slow in Phases 2-3. Minimum tested and passing: 2 performance cores (simulated by affinity, so an upper bound); recommended: 4 physical cores. |
+
+## Final golden evaluation (2026-12-01)
+
+On the final code (gate stride 5), 8 test clips; golden files verified against their checksums, videos included.
+
+| Check | Result |
+|---|---|
+| Golden pipeline, drowsy episodes detected | 19/20 (first Phase 1 run, stride 1: 17/20). 14 of the 19 were already open at onset: without the LLM an episode only ends by clearing. 5 fresh detections, delay p50 1.50 s / p95 2.74 s. |
+| Release gate `event_recall_high` >= 80 % (severe-level episodes) | **pass**: 19/20, 95 % |
+| Release gate `false_alarms_per_hour` <= 2 | **fail**: 15.5 /h (4 in 15.5 min of non-drowsy footage; Phase 1 run: 38.7 /h). With this much footage one false alarm is already 3.9 /h. With enrollment + transform baseline: 11.6 /h; the lowest mode, 7.7 /h, detects only 12/20. |
+| Window level (3 s) | drowsy F1 57.6 %, severe F1 52.1 % (enrolled + transform: 62.5 / 56.4 %, 20/20 episodes) |
+| Wake agent with Gemma, 10 golden episodes | coherent dismissed 4/4, slow confirmed 3/3, no reply confirmed 3/3, 23 spoken turns none empty (`phase1_wake_llm.json`). It can dismiss a false alarm once the driver answers; it cannot stop the first prompt. |
+
+The release gates are in `eval/config/thresholds.yaml`, marked there as starting values to review. Not run: the
+black-box harness (`eval/run_eval.py`; needs a virtual camera, hours of real time per repeat and an online judge,
+and many of its cases test the Safety Agent that is disabled by decision), so its other gates are not measured
+here. The merge into `main` was held because a gate fails (instruction: stop and report instead of merging).
 
 ## Scope
 
