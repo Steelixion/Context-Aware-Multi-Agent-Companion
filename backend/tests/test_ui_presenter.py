@@ -168,3 +168,13 @@ def test_frame_channel_publishes_and_detects_overwrites():
     finally:
         r.close()
         w.close()
+
+
+def test_list_models_are_updated_in_place():
+    """Replacing a model lets Slint release it on the backend thread; the same object is reused."""
+    slint = pytest.importorskip("slint")
+    from app.ui.view import fill_model
+    model = slint.ListModel([])
+    for rows in (["a", "b", "c"], ["a", "x"], [], ["q", "r", "s", "t"]):
+        fill_model(model, rows)
+        assert [model[i] for i in range(len(model))] == rows

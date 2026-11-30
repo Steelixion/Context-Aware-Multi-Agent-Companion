@@ -24,6 +24,22 @@ PAIR_FIELDS = {"features_left": ("feature_names_left", "feature_values_left"),
                "log": ("log_times", "log_texts")}
 
 
+def fill_model(model, rows: list) -> None:
+    """Update a Slint list model in place (only changed rows are redrawn).
+
+    The app's list models live as long as the window and are never replaced: when Slint releases a
+    replaced model, the release can run on whichever thread next calls into Slint (the backend
+    thread), which raises "PyModelBase is unsendable, but is being dropped on another thread" and
+    leaks the model."""
+    for i, value in enumerate(rows):
+        if i >= len(model):
+            model.append(value)
+        elif model[i] != value:
+            model[i] = value
+    while len(model) > len(rows):
+        del model[len(model) - 1]
+
+
 class SlintView:
     def __init__(self, presenter: Presenter, frames: FrameChannel | None, ui_cfg: dict):
         import slint
@@ -33,6 +49,11 @@ class SlintView:
         for name in ("navigate", "start_enrollment", "cancel_enrollment", "cancel_speech", "clear_memory",
                      "toggle_debug"):
             setattr(actions, name, self._action(getattr(presenter, name)))
+        # one model per list property, for the life of the window (see fill_model)
+        names = [n for pair in PAIR_FIELDS.values() for n in pair] + sorted(LIST_FIELDS - set(PAIR_FIELDS))
+        self._models = {n: slint.ListModel([]) for n in names}
+        for n, m in self._models.items():
+            setattr(self.state, n, m)
         self._applied: dict = {}
         self._mode = None
         self._seq = 0
@@ -68,10 +89,10 @@ class SlintView:
             self._applied[f.name] = v
             if f.name in PAIR_FIELDS:
                 left, right = PAIR_FIELDS[f.name]
-                setattr(self.state, left, self.slint.ListModel([a for a, _ in v]))
-                setattr(self.state, right, self.slint.ListModel([b for _, b in v]))
+                fill_model(self._models[left], [a for a, _ in v])
+                fill_model(self._models[right], [b for _, b in v])
             elif f.name in LIST_FIELDS:
-                setattr(self.state, f.name, self.slint.ListModel([str(x) for x in v]))
+                fill_model(self._models[f.name], [str(x) for x in v])
             else:
                 setattr(self.state, f.name, v)
         self._camera_mode(self.p.camera_mode())
