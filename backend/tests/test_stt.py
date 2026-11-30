@@ -121,15 +121,15 @@ def _blocks(audio: np.ndarray, muted=False):
 
 
 def _listener(lang="en", segmenter=None):
-    published, statuses = [], []
+    published, statuses, vad = [], [], []
 
     def call_soon_threadsafe(fn, topic, msg):
-        (published if topic == "speech" else statuses).append((topic, msg))
+        {"speech": published, "stt": statuses, "vad": vad}[topic].append((topic, msg))
     lst = SpeechListener(Bus(), SimpleNamespace(call_soon_threadsafe=call_soon_threadsafe),
                          SimpleNamespace(speaking=False), SimpleNamespace(lang=lang), MODEL_DIR or "",
                          EmotionClassifier(), vad_model=VAD_MODEL)
     lst.segmenter = segmenter
-    lst.statuses = statuses
+    lst.statuses, lst.vad_events = statuses, vad
     return lst, published
 
 
@@ -252,6 +252,8 @@ def test_run_with_fake_microphone(fake_mic):
     assert lst.status == "listening" and lst.engine == "parakeet + silero VAD"
     assert [m["status"] for _, m in lst.statuses] == ["loading", "listening"]
     assert lst.statuses[-1][1]["engine"] == "parakeet + silero VAD"
+    # the cockpit's "listening" state: speech start, then end, before the transcript
+    assert [m["speaking"] for _, m in lst.vad_events][:2] == [True, False]
     assert len(published) == 1, published
     msg = published[0][1]
     assert msg["lang"] == "en" and cer(msg["text"], REFERENCES["en"]) < 0.15, msg
