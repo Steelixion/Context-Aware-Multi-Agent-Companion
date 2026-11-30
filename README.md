@@ -128,6 +128,7 @@ How threads and CPUs are shared among these, and the whole app under load on 2 t
 
 ## Limitations
 
+- **False alarms:** on the golden test clips the drowsiness pipeline opens 15.5 false episodes per hour of alert driving (release limit 2; `docs/reports/phase1_golden.md`). The wake agent can dismiss one once the driver answers, but it speaks first.
 - The TCN checkpoint is not in the repository (models are never committed); install it with `scripts/download_models.py --tcn-from <folder>`.
 - If the LLM server is down, nobody speaks to a drowsy driver: by design there is no scripted fallback (see `app/safety/extension.py`).
 - The golden test labels drowsiness only, so the yawn class cannot be scored on it; results are in `docs/reports/`.

@@ -87,6 +87,8 @@ The release gates are in `eval/config/thresholds.yaml`, marked there as starting
 black-box harness (`eval/run_eval.py`; needs a virtual camera, hours of real time per repeat and an online judge,
 and many of its cases test the Safety Agent that is disabled by decision), so its other gates are not measured
 here. The merge into `main` was held because a gate fails (instruction: stop and report instead of merging).
+**The owner then decided to merge anyway** (2026-12-01), with the false-alarm rate as a known limitation
+of the current model; the gate itself is unchanged and still fails. Nothing was tuned on the test clips.
 
 ## Scope
 
