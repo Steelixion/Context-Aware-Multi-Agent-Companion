@@ -37,15 +37,20 @@ class MemoryIn(BaseModel):
     topic: str = ""
 
 
-def create_app(cfg: Config | None = None) -> FastAPI:
+def create_app(cfg: Config | None = None, rt: Runtime | None = None) -> FastAPI:
+    """The HTTP/WebSocket API (evaluation harness, the old web dashboard). With `rt`, it serves an
+    already running runtime (the Slint app owns its lifecycle); without, it runs its own."""
     cfg = cfg or Config()
-    rt = Runtime(cfg)
+    owns = rt is None
+    rt = rt or Runtime(cfg)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        await rt.start()
+        if owns:
+            await rt.start()
         yield
-        await rt.stop()
+        if owns:
+            await rt.stop()
 
     app = FastAPI(title="Driver Companion", lifespan=lifespan)
 

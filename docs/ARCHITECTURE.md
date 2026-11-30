@@ -28,24 +28,24 @@ flowchart LR
     WAKE[Wake Agent<br/>LLM wakes the driver]
     COMP[Companion Agent<br/>LangGraph]
     MEM[Memory Agent]
-    API[FastAPI + WebSocket]
+    API[FastAPI + WebSocket<br/>optional: DC_HTTP_API]
   end
 
   LLM[[llama.cpp server<br/>separate process]]
   SQL[(SQLite)]
   VEC[(LanceDB)]
-  UI[Dashboard]
+  UI[Slint window<br/>main thread]
 
   GATE -- episode events --> EXT --> BUS
   TCN -- telemetry --> BUS
   ENR -- baseline --> SQL
-  BUS --> WAKE & COMP & API
+  BUS --> WAKE & COMP & API & UI
+  TCN -- camera frames<br/>shared memory --> UI
   WAKE <--> LLM
   COMP <--> LLM
   WAKE & COMP -- speech --> ARB
   WAKE -- episodes, replies, decisions --> SQL
   COMP --> MEM --> VEC
-  API <--> UI
 ```
 
 | Component | Where it runs | Code |
@@ -53,7 +53,8 @@ flowchart LR
 | Vision pipeline | separate OS process (`multiprocessing`, spawn) | `app/vision/worker.py`, `app/drowsiness/` |
 | Speech-to-text, VAD | background thread | `app/audio/stt.py`, `vad.py` |
 | Text-to-speech, playback | executor threads behind the audio arbiter | `app/audio/tts.py`, `arbiter.py` |
-| Agents, API, bus | asyncio event loop | `app/agents/`, `app/api/`, `app/bus.py` |
+| Agents, API, bus | asyncio event loop on the "backend" thread | `app/agents/`, `app/api/`, `app/bus.py` |
+| UI | main thread (Slint event loop) | `app/ui/`, `app/main.py` |
 | LLM | llama.cpp server (OpenAI-compatible HTTP) | `app/llm/client.py` |
 | Settings | `config/companion.toml` (override: `DC_CONFIG`) | `app/settings.py` |
 
@@ -68,6 +69,29 @@ flowchart LR
 | Telemetry flooding | Bounded queues drop the oldest item; only the latest frame matters. |
 | One drowsy episode spamming the agent | The 2-of-3 gate feeds an episode tracker: one start event per episode, escalation and 2 s updates inside it, a cooldown after it ends. |
 | The companion hearing itself | Audio captured while the companion speaks (and 0.3 s after) is discarded; the decision is made in the audio callback, at capture time. |
+
+## 2a. The UI (`app/ui/`)
+
+The window is a Slint UI driven from Python (the `slint` package, 1.19). The Python binding was
+checked first and does everything needed (window, renderers, timers, images from NumPy, globals and
+callbacks, the MCP server for automated checks), so the app stayed in one language and process.
+
+| Piece | Role |
+|---|---|
+| `presenter.py` | All UI state and logic, no Slint import. In: bus messages (`handle(topic, msg)`). Out: one frozen `ViewModel` and the `BackendPort` commands (start/cancel enrollment, stop talking, forget me). Unit-tested without a window. |
+| `view.py` | The only module that imports slint. Copies changed `ViewModel` fields into the `UiState` global at `ui.refresh_hz` (unchanged values are never written, so nothing redraws for them) and forwards `UiActions` callbacks. |
+| `frames.py` | Camera previews from the vision process through shared memory: a double buffer with a sequence number; the UI says which image it wants (none / raw / annotated), so the vision process does no preview work while the cockpit is shown. |
+| `renderer.py` | Picks the renderer: probes the GPU candidates (`ui.gpu_renderers`) in a subprocess, falls back to `ui.cpu_renderer`, logs and caches the choice. |
+| `slint/*.slint` | Theme, widgets, the orb, the four screens. Screens that are not shown do not exist. |
+
+Threads: the Slint event loop owns the main thread; the asyncio runtime runs on a "backend" thread.
+They only exchange plain Python values through `call_soon_threadsafe` in both directions (Slint
+values cannot cross threads). Closing the window stops the runtime on its own loop.
+
+Cost rules: idle screens draw nothing (0 fps measured); the orb's animations exist only while it is
+in an active state and move with a host clock ticked at `ui.animation_hz` (30 Hz), not at the
+display's refresh rate; the camera timer runs only on screens that show the camera and makes one
+copy per frame into Slint. Measurements: `docs/reports/phase2_ui.md`.
 
 ## 3. Drowsiness pipeline (`app/drowsiness/`)
 
@@ -162,18 +186,21 @@ VAD choice, measured on speech mixed into synthetic cabin, pink and white noise 
 ```
 backend/app/
   main.py, config.py, runtime.py, bus.py, contracts.py, state.py
-  api/server.py                FastAPI routes + WebSocket, serves the built dashboard
+  api/server.py                FastAPI routes + WebSocket (DC_HTTP_API; the previous dashboard with DC_UI=web)
+  ui/                          presenter.py, view.py, frames.py, renderer.py, slint/ (the window)
+  system/hardware.py           CPUs (P/E cores, SMT, affinity, cgroups), RAM, GPUs, power source
   settings.py                  loads config/companion.toml
   agents/                      wake.py, companion.py, memory.py, tone_policy.py, safety.py (disabled)
   drowsiness/                  features, landmarks, enrollment, viewpoint, readiness, window, tcn, gate, pipeline
   safety/extension.py          extension point for a deterministic safety layer (off)
   audio/                       stt.py, vad.py, language.py, emotion.py, tts.py, arbiter.py
-  vision/worker.py             the vision process (the other vision/ modules are the unused pre-TCN pipeline)
+  vision/worker.py             the vision process
   db/                          schema.sql, relational.py, vector_store.py
   llm/client.py  memory/embeddings.py
 backend/tests/                 pytest suite
 config/companion.toml          all settings (thresholds come from the model's meta file)
 eval/golden_pipeline.py        golden-dataset evaluation of the drowsiness pipeline (one command)
-dashboard/src/                 React + Tailwind (Vite)
+eval/ui_bench.py               UI cost per renderer and screen, and the whole app driven through Slint's MCP server
+dashboard/src/                 the previous React dashboard (DC_UI=web), kept until its removal is confirmed
 scripts/download_models.py     fetches and verifies all model files into models/
 ```

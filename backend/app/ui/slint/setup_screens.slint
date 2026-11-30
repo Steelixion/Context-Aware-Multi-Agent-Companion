@@ -1,0 +1,133 @@
+import { Theme } from "theme.slint";
+import { UiState, UiActions } from "globals.slint";
+import { CameraView } from "camera.slint";
+import { PillButton, Chip } from "widgets.slint";
+
+// Sit in driving position: live camera + plain-language guidance until the driver is in place.
+export component AlignmentScreen inherits Rectangle {
+    background: Theme.bg;
+    property <bool> placed: UiState.position-state == "in_position";
+
+    VerticalLayout {
+        padding: 32px;
+        spacing: 20px;
+        alignment: center;
+
+        Text {
+            text: root.placed ? "You're all set" : "Get into your driving position";
+            color: Theme.ink;
+            font-size: Theme.font-title;
+            font-weight: 600;
+            horizontal-alignment: center;
+        }
+
+        HorizontalLayout {
+            alignment: center;
+            CameraView {
+                width: 560px;
+                height: 420px;
+                guide: true;
+                good: root.placed;
+            }
+        }
+
+        Text {
+            text: UiState.position-hint;
+            color: root.placed ? Theme.ok : Theme.ink;
+            font-size: Theme.font-body;
+            horizontal-alignment: center;
+            wrap: word-wrap;
+        }
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: Theme.gap-small;
+            Chip { text: "Face visible"; on: UiState.chip-face; }
+            Chip { text: "Shoulders visible"; on: UiState.chip-shoulders; }
+            Chip { text: "Sitting still"; on: UiState.chip-still; }
+        }
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: Theme.gap;
+            PillButton {
+                text: "Set up my profile";
+                clicked => { UiActions.start-enrollment(); }
+            }
+            PillButton {
+                text: root.placed ? "Start driving" : "Skip for now";
+                primary: root.placed;
+                clicked => { UiActions.navigate("cockpit"); }
+            }
+        }
+    }
+}
+
+// Enrollment: the driver stands in front of the camera while their baseline is measured.
+export component EnrollmentScreen inherits Rectangle {
+    background: Theme.bg;
+
+    VerticalLayout {
+        padding: 32px;
+        spacing: 20px;
+        alignment: center;
+
+        Text {
+            text: "Stand in front of the camera";
+            color: Theme.ink;
+            font-size: Theme.font-title;
+            font-weight: 600;
+            horizontal-alignment: center;
+        }
+        Text {
+            text: "Face the camera with your head and shoulders in view. This takes a few seconds and teaches the app what you look like when you are alert.";
+            color: Theme.dim;
+            font-size: Theme.font-small + 1px;
+            horizontal-alignment: center;
+            wrap: word-wrap;
+        }
+
+        HorizontalLayout {
+            alignment: center;
+            CameraView {
+                width: 520px;
+                height: 390px;
+                guide: true;
+                good: UiState.enroll-hint == "Hold still";
+            }
+        }
+
+        // progress bar
+        HorizontalLayout {
+            alignment: center;
+            Rectangle {
+                width: 520px;
+                height: 10px;
+                border-radius: 5px;
+                background: Theme.faint;
+                Rectangle {
+                    x: 0;
+                    width: parent.width * max(0, min(1, UiState.enroll-progress));
+                    border-radius: 5px;
+                    background: Theme.accent;
+                    animate width { duration: 150ms; }
+                }
+            }
+        }
+
+        Text {
+            text: UiState.enroll-hint;
+            color: Theme.ink;
+            font-size: Theme.font-body;
+            horizontal-alignment: center;
+        }
+
+        HorizontalLayout {
+            alignment: center;
+            PillButton {
+                text: "Cancel";
+                clicked => { UiActions.cancel-enrollment(); }
+            }
+        }
+    }
+}

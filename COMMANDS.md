@@ -5,7 +5,7 @@ How to set up, run and test the project. Commands are for Windows PowerShell; ma
 ## 1. Prerequisites
 
 - Python 3.10 or newer (tested on 3.14)
-- Node.js 18 or newer (for the dashboard)
+- Node.js 18 or newer: only for the previous web dashboard (`DC_UI=web`), which is kept until it is removed
 - Git
 - Optional: a [llama.cpp](https://github.com/ggml-org/llama.cpp) build and a GGUF model for the companion's replies
 - Optional: a webcam and a microphone (the simulator works without either)
@@ -47,7 +47,8 @@ cd ..
 
 Use `requirements.txt` instead of `requirements-dev.txt` if you don't need the tests.
 
-Dashboard:
+The UI is a native Slint window (the `slint` Python package, in the requirements); no browser or
+Node.js is needed. The previous web dashboard is optional and only used with `DC_UI=web`:
 
 ```powershell
 cd dashboard
@@ -56,19 +57,28 @@ npm run build
 cd ..
 ```
 
-After `npm run build`, the backend serves the dashboard itself at http://127.0.0.1:8000.
-
 ## 3. Run
 
 All run commands start in `backend/`. Settings are environment variables (section 6). Set them in the same PowerShell window before starting.
 
-**Simulator** (no camera or microphone needed; scenario buttons in the dashboard):
+**Simulator** (no camera or microphone needed):
 
 ```powershell
 .\.venv\Scripts\python -m app.main
 ```
 
-Open http://127.0.0.1:8000. Stop with `Ctrl+C`.
+The app window opens. Close it to stop the app (every process shuts down with it).
+
+The window has four screens: **enrollment** (first start, or Settings → Recalibrate), **alignment**
+(the live camera while you sit down; it hands over to the cockpit once you are in driving position),
+the **cockpit** (the orb; it shows what you said while it listens and thinks) and **monitoring** (the
+pulse button: live camera with landmarks, the model's state and inputs, the event log). The chart
+button on the monitoring screen shows a debug overlay.
+
+The renderer is chosen at start-up: the first GPU renderer that works (Skia on Direct3D/Vulkan, then
+FemtoVG on OpenGL), otherwise Slint's CPU renderer. The choice is logged (`[ui] renderer ...`) and cached
+in `data/ui_renderer.json` until the GPUs or the Slint version change. `[ui]` in `config/companion.toml`
+sets the candidates; `$env:SLINT_BACKEND = "winit-software"` forces one.
 
 **Live camera:**
 
@@ -77,7 +87,7 @@ $env:DC_VISION_MODE = "camera"
 .\.venv\Scripts\python -m app.main
 ```
 
-**Enrollment (once per driver).** Press **Recalibrate** (or `Invoke-RestMethod -Method Post http://127.0.0.1:8000/api/calibrate`), stand in front of the camera facing it, with your shoulders in view, and hold still for a few seconds. The app captures 45 frames, transforms the measurements to the in-car camera view and stores them as your baseline. Until then it uses the fallback baseline and says so (`calibration.face = "fallback"`). Nothing is inferred until you sit in driving position and hold still for 2 s.
+**Enrollment (once per driver).** The app opens on the enrollment screen until a driver is enrolled (later: Settings → **Recalibrate**). Stand in front of the camera facing it, with your shoulders in view, and hold still for a few seconds. The app captures 45 frames, transforms the measurements to the in-car camera view and stores them as your baseline. Until then it uses the fallback baseline and says so (`calibration.face = "fallback"`). Nothing is inferred until you sit in driving position and hold still for 2 s.
 
 **Live camera and voice:**
 
@@ -95,20 +105,23 @@ $env:DC_VIDEO_FILE = "C:\path\to\drive.mp4"
 .\.venv\Scripts\python -m app.main
 ```
 
-**Local LLM** (in a second window; the companion uses it automatically, and the dashboard's "LLM online" chip turns green within 10 s):
+**Local LLM** (in a second window; the companion uses it automatically, and Settings shows "LLM: online" within 10 s):
 
 ```powershell
 llama-server -m C:\models\your-model-Q4.gguf --port 8080 -c 4096
 ```
 
-**Dashboard with hot reload** (for UI work; keep the backend running, then in another window):
+**Headless** (no window: load tests, servers), with the HTTP/WebSocket API the evaluation harness uses:
 
 ```powershell
-cd dashboard
-npm run dev
+$env:DC_UI = "none"
+$env:DC_HTTP_API = "1"
+.\.venv\Scripts\python -m app.main
 ```
 
-Open http://localhost:5173. API and WebSocket calls are proxied to port 8000.
+`DC_HTTP_API=1` also works next to the window. **The previous web dashboard** (kept until its removal
+is confirmed): `$env:DC_UI = "web"`, then open http://127.0.0.1:8000 (`npm run dev` in `dashboard/`
+for hot reload on http://localhost:5173).
 
 **Clear the settings** in the current window:
 
@@ -128,10 +141,21 @@ Transcribe audio files (any sample rate), or the live microphone, without the fu
 .\.venv\Scripts\python -m app.audio.stt --mic
 ```
 
-Start a new calibration while the app runs (same as the dashboard button):
+Start a new enrollment while the app runs with `DC_HTTP_API=1` (same as Settings → Recalibrate):
 
 ```powershell
 Invoke-RestMethod -Method Post http://127.0.0.1:8000/api/calibrate
+```
+
+Check that the Slint files compile (`slint-viewer`, unpacked in `tools/`), and measure the UI on every
+renderer (writes `docs/reports/phase2_ui.md`):
+
+```powershell
+..\tools\slint-viewer-1.19.1\slint-viewer.exe --check app\ui\slint\
+```
+
+```powershell
+.\.venv\Scripts\python ..\eval\ui_bench.py
 ```
 
 Download only one model group (`stt`, `vad`, `vision` or `test-assets`):
@@ -149,7 +173,7 @@ python ..\scripts\download_models.py --only vision
 There are about 280 tests, taking roughly 70 s. Tests that need a model or the sample photos are skipped, with the reason, if those files are missing. Useful variants:
 
 ```powershell
-.\.venv\Scripts\python -m pytest tests/test_monitor.py -v
+.\.venv\Scripts\python -m pytest tests/test_drowsiness_pipeline.py -v
 ```
 
 ```powershell
@@ -164,6 +188,9 @@ Everything else is an environment variable named `DC_<NAME>`.
 
 | Variable | Default | Meaning |
 |---|---|---|
+| `DC_UI` | `slint` | `slint` (the window), `none` (headless) or `web` (the previous dashboard, via the HTTP API) |
+| `DC_HTTP_API` | `0` | `1` also serves the HTTP/WebSocket API on `DC_HOST:DC_PORT` (evaluation harness) |
+| `SLINT_BACKEND` | auto | force a Slint renderer, e.g. `winit-software` (CPU) or `winit-skia` |
 | `DC_VISION_MODE` | `sim` | `sim` (simulator) or `camera` |
 | `DC_CAMERA_INDEX` | `0` | webcam index |
 | `DC_VIDEO_FILE` | | in camera mode, read this video file instead of a webcam |
@@ -211,6 +238,7 @@ One command replays the golden clips listed in `eval/config/golden_pipeline.yaml
 | TCN unavailable in the log | install the model: `python scripts/download_models.py --tcn-from <folder>` |
 | Posture shows "shoulders not visible" | move the camera so both shoulders are in frame; posture is then monitored too |
 | "LLM offline" | start `llama-server` on port 8080 (or set `DC_LLM_URL`) |
+| The window is blank or the GPU renderer fails | delete `data/ui_renderer.json` to probe again, or `$env:SLINT_BACKEND = "winit-software"` |
 | Port 8000 in use | `$env:DC_PORT = "8001"` |
 
 DVC errors are listed in section 8.

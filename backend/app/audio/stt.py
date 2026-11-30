@@ -170,7 +170,7 @@ class SpeechListener:
 
     def _loop(self, q: queue.Queue) -> None:
         """Feed unmuted audio to the VAD; transcribe each utterance it completes."""
-        was_muted = False
+        was_muted, heard = False, False
         while not self._stop.is_set():
             try:
                 chunk, muted = q.get(timeout=0.2)
@@ -182,7 +182,12 @@ class SpeechListener:
                 was_muted = True
                 continue
             was_muted = False
-            for utterance in self.segmenter.accept(chunk):
+            utterances = self.segmenter.accept(chunk)
+            now_heard = bool(getattr(self.segmenter, "speaking", False))
+            if now_heard != heard:                 # the driver started / stopped talking
+                heard = now_heard
+                self._publish("vad", dict(speaking=heard, ts=time.time()))
+            for utterance in utterances:
                 self._handle(utterance)
 
     def _handle(self, audio: np.ndarray) -> None:

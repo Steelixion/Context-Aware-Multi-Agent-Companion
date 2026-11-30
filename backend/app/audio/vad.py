@@ -86,6 +86,11 @@ class SileroSegmenter:
         self._vad.flush()
         return self._drain()
 
+    @property
+    def speaking(self) -> bool:
+        """Speech is in progress right now (the UI shows the driver is being heard)."""
+        return bool(self._vad.is_speech_detected())
+
     def reset(self) -> None:
         """Drop everything, including speech in progress (used while the companion talks)."""
         self._vad.reset()
@@ -130,6 +135,10 @@ class EnergySegmenter:
             if utt is not None:
                 out.append(utt)
         return out
+
+    @property
+    def speaking(self) -> bool:
+        return bool(self._active)
 
     def flush(self) -> list[np.ndarray]:
         utt = self._finish() if self._active else None

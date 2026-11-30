@@ -26,10 +26,11 @@ Final year project. The design follows the Implementation chapter of the project
 - Long-term memory of the driver's facts and preferences (LanceDB)
 - Piper or OS text-to-speech, with safety warnings pre-rendered
 
-**Dashboard** (React)
-- Live risk gauge, eye and gaze metrics, head pose and posture; calibration status with a Recalibrate button
-- Camera preview with tracked points, a 30 s timeline, chat, memories and a monitoring log
-- A simulator with scenario buttons, so the whole system can be demonstrated without a camera
+**The app window** (Slint, native; GPU renderer when one works, otherwise the CPU renderer)
+- Cockpit: the companion's orb (idle is completely still; it shows what you said while it listens and thinks)
+- Monitoring: the live camera with landmarks, the model's state and probabilities, its inputs, the event log
+- Enrollment and alignment with the live camera and plain instructions
+- Redraws only what changed; the camera is only read while a screen shows it
 
 ## Architecture
 
@@ -47,7 +48,7 @@ flowchart LR
   WAKE -- speech --> ARB[Audio arbiter] --> TTS[TTS / speaker]
   COMP -- reply --> ARB
   WAKE --> DB[(SQLite: episodes, replies, decisions)]
-  BUS <--> UI[Dashboard]
+  BUS <--> UI[Slint window]
 ```
 
 Vision runs in its own process, so speech recognition and the LLM can never slow it down. The orchestrator is a single asyncio event loop: speech recognition, text-to-speech and the database run in threads, and the LLM is a separate server. The details, including every formula and threshold, are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -62,18 +63,17 @@ Vision runs in its own process, so speech recognition and the LLM can never slow
 | Text-to-speech | Piper, or pyttsx3 with OS voices |
 | LLM | llama.cpp server (OpenAI-compatible), LangGraph |
 | Storage | SQLite (aiosqlite), LanceDB |
-| Dashboard | React 18, Tailwind CSS 4, Vite |
+| UI | Slint 1.19 (Python binding), Skia/FemtoVG GPU or software renderer |
 
 ## Quick start
 
 ```powershell
 python scripts/download_models.py --test-assets
 cd backend; python -m venv .venv; .\.venv\Scripts\pip install -r requirements-dev.txt
-cd ..\dashboard; npm install; npm run build
-cd ..\backend; .\.venv\Scripts\python -m app.main
+.\.venv\Scripts\python -m app.main
 ```
 
-Then open http://127.0.0.1:8000. This starts the simulator. For the live camera, voice, a local LLM and the full configuration reference, see **[COMMANDS.md](COMMANDS.md)**.
+The app window opens on the simulator. For the live camera, voice, a local LLM and the full configuration reference, see **[COMMANDS.md](COMMANDS.md)**.
 
 ## Repository layout
 
@@ -82,13 +82,15 @@ backend/
   app/
     agents/      Wake, Companion, Memory agents, tone policy (Safety Agent kept but disabled)
     drowsiness/  TCN pipeline: features, enrollment, viewpoint transform, position check, gate
-    api/         FastAPI routes, WebSocket, dashboard hosting
+    ui/          the Slint UI: presenter (state), view (Slint adapter), renderer choice, camera frames
+    system/      hardware detection (CPUs, P/E cores, RAM, GPUs, power)
+    api/         FastAPI routes and WebSocket (evaluation harness; the previous dashboard)
     audio/       VAD, speech-to-text, language ID, emotion, TTS, audio arbiter
-    vision/      the vision process (worker.py); the other modules are the unused pre-TCN pipeline
+    vision/      the vision process (worker.py)
     db/          SQLite schema and repository, LanceDB memory store
     llm/ memory/
   tests/         pytest suite (unit, model and end-to-end tests)
-dashboard/       React + Tailwind dashboard (Vite)
+dashboard/       the previous React dashboard (DC_UI=web), kept until its removal is confirmed
 docs/            architecture, reports (golden-dataset results)
 config/          companion.toml (all settings)
 eval/            evaluation harness, golden dataset, golden_pipeline.py

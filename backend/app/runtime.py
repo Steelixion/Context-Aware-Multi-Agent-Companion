@@ -37,6 +37,8 @@ class Runtime:
     cfg: Config
     bus: Bus = field(default_factory=Bus)
     tasks: list = field(default_factory=list)
+    ui_frames: bool = False          # the Slint UI: camera previews through shared memory
+    http_previews: bool = True       # the web dashboard / evaluation API: JPEG previews on the bus
 
     async def start(self) -> None:
         cfg = self.cfg
@@ -87,8 +89,17 @@ class Runtime:
         ctx = mp.get_context("spawn")
         self.vq, self.pq, self.rq, self.cq, self.eq = (ctx.Queue(maxsize=8), ctx.Queue(maxsize=2),
                                                       ctx.Queue(maxsize=2), ctx.Queue(), ctx.Queue())
+        self.frames = None
+        if self.ui_frames:
+            from .ui.frames import FrameChannel
+            u = self.settings["ui"]
+            self.frames = FrameChannel(u["preview_width"], u["preview_height"], create=True)
         vcfg = cfg.vision_dict() | dict(settings=self.settings,
-                                        baseline=baseline.to_dict() if baseline else None)
+                                        baseline=baseline.to_dict() if baseline else None,
+                                        http_previews=self.http_previews,
+                                        frame_channel=None if self.frames is None else dict(
+                                            name=self.frames.name, width=self.frames.width,
+                                            height=self.frames.height))
         self.vproc = ctx.Process(target=vision_worker.main,
                                  args=(self.vq, self.pq, self.cq, self.eq, vcfg, self.rq),
                                  daemon=True, name="vision")
@@ -189,6 +200,32 @@ class Runtime:
         self.cq.put({"type": "enroll"})
         self.bus.publish("calibration", self.calibration)
 
+    # ---- commands from the UI (app/ui/presenter.py BackendPort) ----
+    def start_enrollment(self) -> None:
+        self.calibrate()
+
+    def cancel_enrollment(self) -> None:
+        self.cq.put({"type": "cancel_enroll"})
+        baseline = Baseline.from_dict(self.profile)
+        self.calibration = dict(state="calibrated" if baseline else "not_calibrated",
+                                progress=1.0 if baseline else 0.0, stored=baseline is not None,
+                                source=baseline.source if baseline else {})
+        self.bus.publish("calibration", self.calibration)
+
+    def cancel_speech(self) -> None:
+        """The driver pressed "stop talking": drop the reply in progress and anything queued."""
+        self.companion.cancel()
+        if self.wake.turn and not self.wake.turn.done():
+            self.wake.turn.cancel()
+        self.arbiter.flush_chat()
+
+    def clear_memory(self) -> None:
+        async def go():
+            for m in await self.store.list(self.session.user_id):
+                await self.store.delete(self.session.user_id, m["memory_id"])
+            self.bus.publish("memory", dict(cleared=True))
+        self.tasks.append(asyncio.create_task(go(), name="clear-memory"))
+
     def episode_decision(self, episode_id: str, action: str) -> None:
         """The Wake Agent's decision on a candidate: 'dismiss' (false positive) or 'confirm'."""
         self.cq.put({"type": "episode", "action": action, "episode_id": episode_id})
@@ -220,3 +257,5 @@ class Runtime:
         await self.db.end_record(self.session.record_id)
         await self.llm.close()
         await self.db.close()
+        if self.frames is not None:
+            self.frames.close()

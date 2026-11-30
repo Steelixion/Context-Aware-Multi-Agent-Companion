@@ -1,0 +1,39 @@
+import { Theme } from "theme.slint";
+import { UiState } from "globals.slint";
+
+// The live camera feed (mirrored, like a mirror) with an optional head-and-shoulders guide.
+export component CameraView inherits Rectangle {
+    in property <bool> guide;
+    in property <bool> good;              // the guide turns green when the driver is placed right
+    in property <string> placeholder: "Waiting for the camera…";
+
+    background: #000000;
+    border-radius: Theme.radius;
+    clip: true;
+    border-width: 2px;
+    border-color: root.good ? Theme.ok.transparentize(0.3) : Theme.card-border;
+    animate border-color { duration: 250ms; }
+
+    if UiState.camera-live: Image {
+        width: 100%;
+        height: 100%;
+        source: UiState.camera;
+        image-fit: cover;
+    }
+
+    if !UiState.camera-live: Text {
+        text: root.placeholder;
+        color: Theme.dim;
+        font-size: Theme.font-small;
+    }
+
+    if root.guide: Path {
+        viewbox-width: 400;
+        viewbox-height: 300;
+        commands: "M 200 36 C 250 36 262 86 262 116 C 262 162 236 196 200 196 C 164 196 138 162 138 116 C 138 86 150 36 200 36 Z M 50 300 C 60 236 125 210 200 210 C 275 210 340 236 350 300";
+        stroke: root.good ? Theme.ok : #ffffffb3;
+        stroke-width: 2px;
+        stroke-dash-array: [8px, 8px];
+        animate stroke { duration: 250ms; }
+    }
+}

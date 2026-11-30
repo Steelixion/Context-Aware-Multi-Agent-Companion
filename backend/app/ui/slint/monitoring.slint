@@ -1,0 +1,176 @@
+import { Theme } from "theme.slint";
+import { UiState, UiActions } from "globals.slint";
+import { CameraView } from "camera.slint";
+import { Card, IconButton, Icons, ProbBar } from "widgets.slint";
+import { ListView } from "std-widgets.slint";
+
+component FeatureColumn inherits VerticalLayout {
+    in property <[string]> names;
+    in property <[string]> values;
+    spacing: 6px;
+    for name[i] in root.names: HorizontalLayout {
+        spacing: 6px;
+        Text { text: name; color: Theme.dim; font-size: Theme.font-tiny + 1px; }
+        Text { text: root.values[i]; color: Theme.ink; font-size: Theme.font-tiny + 1px; horizontal-alignment: right; }
+    }
+}
+
+// What the driver monitor sees and decides, live. Its own screen (the old /monitoring route).
+export component MonitoringScreen inherits Rectangle {
+    background: Theme.bg;
+
+    VerticalLayout {
+        padding: 20px;
+        spacing: Theme.gap;
+
+        HorizontalLayout {
+            height: 56px;
+            spacing: Theme.gap;
+            IconButton {
+                icon: Icons.back;
+                label: "Back to the cockpit";
+                clicked => { UiActions.navigate("cockpit"); }
+            }
+            Text {
+                text: "Driver monitoring";
+                color: Theme.ink;
+                font-size: Theme.font-body + 4px;
+                font-weight: 600;
+                vertical-alignment: center;
+            }
+            Rectangle { }
+            IconButton {
+                icon: Icons.chart;
+                label: "Performance overlay";
+                clicked => { UiActions.toggle-debug(); }
+            }
+        }
+
+        HorizontalLayout {
+            spacing: Theme.gap;
+            vertical-stretch: 1;
+
+            // left: camera + model output
+            VerticalLayout {
+                spacing: Theme.gap;
+                width: 440px;
+                CameraView {
+                    height: 330px;
+                    placeholder: "No camera picture";
+                    good: UiState.position-state == "in_position";
+                }
+                Card {
+                    title: "MODEL (driver_3s_tcn)";
+                    Text {
+                        text: UiState.visual-state;
+                        color: UiState.visual-state == "severe_drowsy" ? Theme.danger
+                            : UiState.visual-state == "yawn" ? Theme.warn : Theme.ink;
+                        font-size: Theme.font-body + 2px;
+                        font-weight: 600;
+                    }
+                    ProbBar { label: "alert"; value: UiState.p-alert; tint: Theme.ok; }
+                    ProbBar { label: "yawn"; value: UiState.p-yawn; tint: Theme.warn; }
+                    ProbBar { label: "severe drowsy"; value: UiState.p-severe; tint: Theme.danger; }
+                    Rectangle { vertical-stretch: 1; }      // spare height goes below, not between
+                }
+            }
+
+            // middle: episode, calibration, inputs
+            VerticalLayout {
+                spacing: Theme.gap;
+                horizontal-stretch: 1;
+                Card {
+                    title: "EPISODE";
+                    Text {
+                        text: UiState.episode-text;
+                        color: UiState.episode-active ? Theme.warn : Theme.dim;
+                        font-size: Theme.font-small;
+                        wrap: word-wrap;
+                    }
+                }
+                Card {
+                    title: "POSITION AND CALIBRATION";
+                    Text {
+                        text: UiState.position-hint;
+                        color: UiState.position-state == "in_position" ? Theme.ok : Theme.warn;
+                        font-size: Theme.font-small;
+                        wrap: word-wrap;
+                    }
+                    Text {
+                        text: UiState.calibration-text;
+                        color: Theme.dim;
+                        font-size: Theme.font-small;
+                        wrap: word-wrap;
+                    }
+                }
+                Card {
+                    title: "MODEL INPUTS (relative to the baseline)";
+                    vertical-stretch: 1;
+                    HorizontalLayout {
+                        spacing: 28px;
+                        FeatureColumn { names: UiState.feature-names-left; values: UiState.feature-values-left; }
+                        FeatureColumn { names: UiState.feature-names-right; values: UiState.feature-values-right; }
+                    }
+                    Rectangle { }
+                }
+            }
+
+            // right: system + log
+            VerticalLayout {
+                spacing: Theme.gap;
+                width: 360px;
+                Card {
+                    title: "SYSTEM";
+                    Text {
+                        text: UiState.system-text;
+                        color: Theme.ink;
+                        font-size: Theme.font-small;
+                        wrap: word-wrap;
+                    }
+                }
+                Card {
+                    title: "EVENTS";
+                    vertical-stretch: 1;
+                    ListView {
+                        for text[i] in UiState.log-texts: HorizontalLayout {
+                            spacing: Theme.gap-small;
+                            Text {
+                                text: UiState.log-times[i];
+                                color: Theme.dim;
+                                font-size: Theme.font-tiny;
+                                width: 64px;
+                            }
+                            Text {
+                                text: text;
+                                color: Theme.ink;
+                                font-size: Theme.font-tiny;
+                                wrap: word-wrap;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Performance overlay (CPU budget, queues, latencies): plain monospace lines from the host.
+export component DebugOverlay inherits Rectangle {
+    width: 420px;
+    height: lines.preferred-height;
+    background: #000000c7;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: Theme.card-border;
+
+    lines := VerticalLayout {
+        padding: 12px;
+        spacing: 2px;
+        for line in UiState.debug-lines: Text {
+            text: line;
+            color: #c8ffd8;
+            font-family: "Consolas";
+            font-size: 12px;
+        }
+    }
+}

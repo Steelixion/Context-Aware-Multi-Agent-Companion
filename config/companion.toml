@@ -24,6 +24,21 @@ pose_min_tracking_confidence = 0.3
 preview_every = 3             # send a preview image every Nth frame
 preview_width = 320
 
+[ui]
+# Slint UI. renderer: "auto" (GPU if one is detected and works, else CPU), "gpu", "cpu", or an
+# explicit SLINT_BACKEND value. The probe result is cached in data/ui_renderer.json.
+renderer = "auto"
+gpu_renderers = ["winit-skia", "winit-femtovg"]   # tried in this order (see docs/reports/phase2_ui.md)
+cpu_renderer = "winit-software"
+probe_timeout_s = 20.0
+refresh_hz = 10               # UI state updates per second (only changed values are written)
+camera_hz = 15                # camera preview checks per second, only while a camera screen is shown
+animation_hz = 30             # orb animation frame rate (ticked only while the orb animates on screen)
+preview_width = 480           # shared-memory camera preview (4:3)
+preview_height = 360
+preview_every = 2             # the vision process writes a preview every Nth frame (15 Hz / 2), only when asked
+fullscreen = false
+
 [calibration]
 # Enrollment: the driver stands in front of the camera; the measured baseline is transformed to
 # the in-car camera view before it is stored (see app/drowsiness/viewpoint.py).

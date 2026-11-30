@@ -12,6 +12,8 @@ soundfile
 sounddevice
 pyttsx3
 piper-tts
+slint>=1.19.1b1        # the UI (Python binding; pre-release on PyPI: pip install --pre slint)
+psutil                 # hardware detection, CPU/RAM sampling
 sherpa-onnx>=2.0.0     # speech-to-text (Parakeet TDT int8) and VAD (Silero), CPU
 mediapipe>=1.2         # Face + Pose Landmarker; brings opencv-contrib-python
 onnxruntime            # driver_3s_tcn (models/tcn)

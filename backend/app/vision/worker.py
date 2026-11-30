@@ -123,6 +123,9 @@ class SimSource:
     def preview_raw(self, frame):
         return None
 
+    def preview_rgb(self, frame, annotated, size):
+        return None
+
     def close(self) -> None:
         pass
 
@@ -265,8 +268,18 @@ class CameraSource:
         """Small mirrored (selfie-view) JPEG of the camera frame."""
         return self._encode(frame)
 
+    def preview_rgb(self, frame, annotated: bool, size: tuple[int, int]):
+        """Mirrored RGB preview for the Slint UI's shared-memory channel (no JPEG)."""
+        cv2 = self.cv2
+        img = self._annotate(frame) if annotated else frame
+        img = cv2.resize(img, size, interpolation=cv2.INTER_AREA)
+        return cv2.cvtColor(cv2.flip(img, 1), cv2.COLOR_BGR2RGB)
+
     def preview(self, frame) -> str | None:
         """Small mirrored JPEG with the landmarks the TCN features use."""
+        return self._encode(self._annotate(frame))
+
+    def _annotate(self, frame):
         from ..drowsiness.features import L_EYE, L_IRIS, MOUTH, R_EYE, R_IRIS
         cv2, img, raw = self.cv2, frame.copy(), self.last
         h, w = img.shape[:2]
@@ -284,7 +297,7 @@ class CameraSource:
                 if pose[a, 3] >= 0.5 and pose[b, 3] >= 0.5:
                     cv2.line(img, (int(pose[a, 0] * w), int(pose[a, 1] * h)),
                              (int(pose[b, 0] * w), int(pose[b, 1] * h)), (240, 180, 60), 2)
-        return self._encode(img)
+        return img
 
     def close(self) -> None:
         self.reader.close()
@@ -374,6 +387,13 @@ def main(out_q, prev_q, ctrl_q, evt_q, cfg: dict, raw_q=None) -> None:
     fps = float(pipe.meta.fps) if pipe else 15.0
     period, n = 1.0 / fps, 0
     preview_every = int(settings["vision"]["preview_every"])
+    http_previews = bool(cfg.get("http_previews", True))
+    channel = None
+    if cfg.get("frame_channel"):
+        from ..ui.frames import FrameChannel
+        fc = cfg["frame_channel"]
+        channel = FrameChannel(fc["width"], fc["height"], name=fc["name"])
+        ui_every = int(settings["ui"]["preview_every"])
 
     def cal_state() -> dict:
         if enrollment is not None:
@@ -437,7 +457,13 @@ def main(out_q, prev_q, ctrl_q, evt_q, cfg: dict, raw_q=None) -> None:
         put_latest(out_q, telemetry(r, raw, pipe, time.time(), source.name,
                                     note or getattr(source, "note", ""), cal_state()))
         n += 1
-        if frame is not None and n % preview_every == 0:
+        if frame is not None and channel is not None and n % ui_every == 0:
+            mode = channel.wanted()                 # nothing to do while the UI shows no camera
+            if mode:
+                rgb = source.preview_rgb(frame, annotated=mode == 2, size=(channel.width, channel.height))
+                if rgb is not None:
+                    channel.write(rgb)
+        if frame is not None and http_previews and n % preview_every == 0:
             jpg = source.preview(frame)
             if jpg:
                 put_latest(prev_q, jpg)
