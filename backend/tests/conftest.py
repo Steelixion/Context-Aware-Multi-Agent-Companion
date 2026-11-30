@@ -1,3 +1,4 @@
+import os
 import sys
 import threading
 import time
@@ -8,6 +9,10 @@ import numpy as np
 import pytest
 
 from app.config import MODELS, Config
+
+# tests never start a real llama-server, and never move the test process to other CPUs
+os.environ.setdefault("DC_LLM_AUTOSTART", "0")
+os.environ.setdefault("DC_BUDGET", "0")
 
 CFG = Config()
 MODEL_DIR = CFG.asr_model_dir

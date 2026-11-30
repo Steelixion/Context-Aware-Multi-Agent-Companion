@@ -1,0 +1,127 @@
+{
+ "clips": [
+  {
+   "clip": "025_glasses",
+   "non_drowsy_face_frames": 2409,
+   "head_angles_tcn": [
+    -23.8,
+    2.6,
+    -0.4
+   ],
+   "pose_frames": 2526,
+   "pose_share_non_drowsy": 0.999,
+   "shoulder_line_deg": -1.1,
+   "torso_turn_deg": 47.4,
+   "head_h": 0.625
+  },
+  {
+   "clip": "014_nightglasses",
+   "non_drowsy_face_frames": 3928,
+   "head_angles_tcn": [
+    -20.6,
+    1.2,
+    -12.8
+   ],
+   "pose_frames": 3928,
+   "pose_share_non_drowsy": 1.0,
+   "shoulder_line_deg": 1.2,
+   "torso_turn_deg": 20.3,
+   "head_h": 0.77
+  },
+  {
+   "clip": "027_nightnoglasses",
+   "non_drowsy_face_frames": 4802,
+   "head_angles_tcn": [
+    -31.6,
+    -2.6,
+    0.8
+   ],
+   "pose_frames": 4849,
+   "pose_share_non_drowsy": 0.999,
+   "shoulder_line_deg": 1.5,
+   "torso_turn_deg": 41.8,
+   "head_h": 0.645
+  },
+  {
+   "clip": "016_sunglasses",
+   "non_drowsy_face_frames": 3327,
+   "head_angles_tcn": [
+    -20.9,
+    -1.4,
+    -1.4
+   ],
+   "pose_frames": 3342,
+   "pose_share_non_drowsy": 1.0,
+   "shoulder_line_deg": 2.8,
+   "torso_turn_deg": 27.6,
+   "head_h": 0.736
+  },
+  {
+   "clip": "021_glasses",
+   "non_drowsy_face_frames": 1038,
+   "head_angles_tcn": [
+    -20.8,
+    -1.2,
+    7.9
+   ],
+   "pose_frames": 1194,
+   "pose_share_non_drowsy": 1.0,
+   "shoulder_line_deg": 2.1,
+   "torso_turn_deg": 34.8,
+   "head_h": 0.701
+  }
+ ],
+ "mount_euler_deg": [
+  -23.6,
+  -0.2,
+  -1.2
+ ],
+ "torso": {
+  "shoulder_line_deg_median": 1.346,
+  "torso_turn_deg_median": 33.154,
+  "head_h_p01_p50_p99": [
+   0.541,
+   0.701,
+   0.855
+  ]
+ },
+ "position_ranges": {
+  "shoulder_width_frac_p0_5_p99_5": [
+   0.31,
+   0.569
+  ],
+  "shoulder_y_frac_p0_5_p99_5": [
+   0.657,
+   0.882
+  ],
+  "torso_speed_p50_p99_p99_9": [
+   0.062,
+   0.354,
+   2.812
+  ],
+  "shoulder_line_abs_p99": 7.814
+ },
+ "transform_validation": {
+  "pairs": 225,
+  "ear": {
+   "median_abs_error_transform": 0.0619,
+   "median_abs_error_no_transform": 0.0633,
+   "transform_better_share": 0.56
+  },
+  "mar": {
+   "median_abs_error_transform": 0.0366,
+   "median_abs_error_no_transform": 0.0367,
+   "transform_better_share": 0.471
+  },
+  "gaze_h": {
+   "median_abs_error_transform": 0.0208,
+   "median_abs_error_no_transform": 0.0214,
+   "transform_better_share": 0.6
+  },
+  "gaze_v": {
+   "median_abs_error_transform": 0.0433,
+   "median_abs_error_no_transform": 0.0445,
+   "transform_better_share": 0.533
+  }
+ }
+}

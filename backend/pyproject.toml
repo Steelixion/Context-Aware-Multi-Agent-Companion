@@ -11,12 +11,13 @@ dependencies = [
   "uvicorn[standard]>=0.30",
   "httpx>=0.27",
   "numpy",
-  "cryptography>=42",
   "langgraph>=0.2",
   "soundfile",
   "sounddevice",
-  "pyttsx3",
-  "piper-tts",
+  "pocket-tts>=4.0",
+  "pyyaml",
+  "slint>=1.19.1b1",
+  "psutil",
   "sherpa-onnx>=2.0.0",
   "mediapipe>=1.2",
   "onnxruntime",
@@ -25,8 +26,7 @@ dependencies = [
 [project.optional-dependencies]
 memory = ["fastembed"]
 emotion = ["transformers", "torch"]
-sync = ["keyring"]
-dev = ["pytest>=8", "onnx>=1.16"]
+dev = ["pytest>=8", "onnx>=1.16", "slint-dev>=1.19.1b1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

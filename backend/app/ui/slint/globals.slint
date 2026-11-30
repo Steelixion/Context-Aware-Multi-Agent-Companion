@@ -1,0 +1,62 @@
+// The UI's typed interface with the backend: UiState is written by the host only (state in),
+// UiActions is called by the UI only (events out). Screens read and call nothing else.
+// Lists are plain string arrays on purpose: Slint struct values crossing into Python are
+// single-thread objects, and the backend runs on another thread.
+
+export global UiState {
+    // navigation: cockpit | monitoring | alignment | enrollment (the UI changes it via UiActions)
+    in property <string> screen: "alignment";
+
+    // cockpit
+    in property <string> orb-state: "idle";          // idle | listening | thinking | speaking | alert
+    in property <float> anim-t;                       // animation clock in seconds, ticked by the host at
+                                                      // ui.animation_hz only while the orb animates
+    in property <string> transcript;                  // live transcription while listening / thinking
+    in property <bool> monitoring-active: true;
+    in property <string> position-state: "no_driver";
+    in property <string> position-hint;               // plain-language guidance
+    in property <string> agent-error;                 // e.g. the LLM is not running
+
+    // live camera (alignment, enrollment, monitoring)
+    in property <image> camera;
+    in property <bool> camera-live;
+
+    // alignment check-list
+    in property <bool> chip-face;
+    in property <bool> chip-shoulders;
+    in property <bool> chip-still;
+
+    // enrollment
+    in property <float> enroll-progress;
+    in property <string> enroll-hint;
+    in property <bool> enrolled;
+
+    // monitoring
+    in property <string> visual-state;
+    in property <float> p-alert;
+    in property <float> p-yawn;
+    in property <float> p-severe;
+    in property <bool> episode-active;
+    in property <string> episode-text;
+    in property <string> calibration-text;
+    in property <string> system-text;
+    in property <[string]> feature-names-left;        // the 12 TCN inputs, two columns of name / value
+    in property <[string]> feature-values-left;
+    in property <[string]> feature-names-right;
+    in property <[string]> feature-values-right;
+    in property <[string]> log-times;                 // event log, newest first
+    in property <[string]> log-texts;
+
+    // debug overlay (CPU budget and metrics)
+    in property <bool> debug-visible;
+    in property <[string]> debug-lines;
+}
+
+export global UiActions {
+    callback navigate(string);                        // to a screen
+    callback start-enrollment();
+    callback cancel-enrollment();
+    callback cancel-speech();
+    callback clear-memory();
+    callback toggle-debug();
+}

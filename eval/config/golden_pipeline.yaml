@@ -1,0 +1,36 @@
+# Golden-dataset evaluation of the drowsiness pipeline (eval/golden_pipeline.py).
+# The clips come from the frozen golden set (eval/golden); none of them were used to train the TCN
+# (training used the 18 NTHU-DDD training subjects; these are the 14 testing-set subjects).
+
+clips:
+  # Reported results. 8 subjects, all 5 recording conditions, 20 labelled drowsy episodes,
+  # two clips with no drowsiness (false alarms). Nothing is tuned on these.
+  test: [010_glasses, 028_nightglasses, 018_nightnoglasses, 029_noglasses, 025_sunglasses,
+         016_noglasses, 011_noglasses, 027_glasses]
+  # Used only to estimate installation values (camera viewpoint, position-check ranges).
+  dev: [025_glasses, 014_nightglasses, 027_nightnoglasses, 016_sunglasses, 021_glasses]
+
+workers: 4                     # clips extracted in parallel (each runs its own MediaPipe)
+cache_dir: results/golden_cache
+
+# Baselines compared on the test clips; the first is the main result:
+#   golden_span            seated calibration on the case's golden span (run_live_3s.py's rule)
+#   enrolled_transformed   enrollment + viewpoint transform: head angles = the configured mount angles
+#   enrolled_untransformed a frontal enrollment used as-is: head angles 0
+baseline_modes: [golden_span, enrolled_transformed, enrolled_untransformed]
+
+scoring:
+  window_drowsy_share: 0.25    # a 3 s window is "drowsy" if >= this share of its frames are labelled drowsy
+                               # (the training label rule, build_3s_dataset.py window_target)
+  # Event matching uses the `detection` section of eval/config/thresholds.yaml
+  # (event_early_s, event_late_s, min_event_s, merge_event_gap_s, false-alarm margins).
+
+# --gate-study (dev clips only): gate settings compared on the same model outputs.
+# stride = run the gate on every Nth inference (N model outputs span N/15 s).
+gate_study:
+  - {window: 3, agree: 2, stride: 1}            # the specified gate (3 outputs = 0.2 s at 15 Hz)
+  - {window: 3, agree: 2, stride: 5}            # 3 outputs spread over 1 s
+  - {window: 3, agree: 3, stride: 5}
+  - {window: 15, agree: 10, stride: 1}          # 2/3 of the last second
+  - {window: 45, agree: 30, stride: 1}          # 2/3 of the last 3 s
+  - {window: 3, agree: 2, stride: 1, clear_s: 5.0}

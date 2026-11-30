@@ -1,0 +1,6662 @@
+{
+ "hardware": "Windows 11 AMD64: 13th Gen Intel(R) Core(TM) i5-13420H, 12/12 usable logical CPUs, 8 physical cores, SMT on, 8 P + 4 E logical CPUs; RAM 3701/16013 MB free; GPU: NVIDIA GeForce RTX 4050 Laptop GPU (discrete); Intel(R) UHD Graphics (integrated); power: AC (94 %) at 2100/2100 MHz",
+ "engine": {
+  "4 P-cores (0,2,4,6), 2 threads, float32": {
+   "load_s": 6.8,
+   "rss_mb": 834,
+   "lines": 19,
+   "rtf_mean": 0.381,
+   "rtf_p95": 0.446,
+   "first_frame_p50": 0.155,
+   "first_frame_p95": 0.185,
+   "wer": 0.0065,
+   "rows": [
+    {
+     "text": "Hey Sam, I notice you seem a little tired. Take a moment to stretch your neck.",
+     "words": 16,
+     "first_frame_s": 0.136,
+     "synth_s": 1.824,
+     "audio_s": 4.88,
+     "rtf": 0.374,
+     "heard": "Hey, Sam, I notice you seem a little tired. Take a moment to stretch your neck.",
+     "errors": 0
+    },
+    {
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+     "words": 22,
+     "first_frame_s": 0.153,
+     "synth_s": 1.978,
+     "audio_s": 4.64,
+     "rtf": 0.426,
+     "heard": "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+     "errors": 0
+    },
+    {
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+     "words": 19,
+     "first_frame_s": 0.164,
+     "synth_s": 2.04,
+     "audio_s": 4.4,
+     "rtf": 0.464,
+     "heard": "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+     "errors": 0
+    },
+    {
+     "text": "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+     "words": 17,
+     "first_frame_s": 0.15,
+     "synth_s": 1.54,
+     "audio_s": 3.68,
+     "rtf": 0.419,
+     "heard": "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+     "errors": 0
+    },
+    {
+     "text": "Lahore is a long drive. What is the next major landmark you expect to see?",
+     "words": 15,
+     "first_frame_s": 0.14,
+     "synth_s": 1.925,
+     "audio_s": 4.32,
+     "rtf": 0.446,
+     "heard": "Lahore is a long drive. What is the next major landmark you expect to see?",
+     "errors": 0
+    },
+    {
+     "text": "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car.",
+     "words": 21,
+     "first_frame_s": 0.169,
+     "synth_s": 1.803,
+     "audio_s": 5.04,
+     "rtf": 0.358,
+     "heard": "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car.",
+     "words": 22,
+     "first_frame_s": 0.158,
+     "synth_s": 1.747,
+     "audio_s": 4.88,
+     "rtf": 0.358,
+     "heard": "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "words": 19,
+     "first_frame_s": 0.165,
+     "synth_s": 1.732,
+     "audio_s": 4.64,
+     "rtf": 0.373,
+     "heard": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+     "words": 20,
+     "first_frame_s": 0.159,
+     "synth_s": 1.712,
+     "audio_s": 4.72,
+     "rtf": 0.363,
+     "heard": "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, focus on the road right now. Tell me what you see directly in front of the car.",
+     "words": 18,
+     "first_frame_s": 0.141,
+     "synth_s": 1.537,
+     "audio_s": 4.32,
+     "rtf": 0.356,
+     "heard": "Sam, focus on the road right now. Tell me what you see directly in front of the car.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, please focus on the road ahead. Tell me what you see directly in front of the car.",
+     "words": 18,
+     "first_frame_s": 0.157,
+     "synth_s": 1.629,
+     "audio_s": 4.64,
+     "rtf": 0.351,
+     "heard": "Sam, please focus on the road ahead. Tell me what you see directly in front of the car.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "words": 10,
+     "first_frame_s": 0.202,
+     "synth_s": 1.335,
+     "audio_s": 3.44,
+     "rtf": 0.388,
+     "heard": "Sam, wake up now. Look at the road ahead immediately.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, wake up now. Look straight ahead at the road.",
+     "words": 10,
+     "first_frame_s": 0.151,
+     "synth_s": 1.191,
+     "audio_s": 3.12,
+     "rtf": 0.382,
+     "heard": "Sam, wake up now. Look straight ahead at the road.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, you need to pay attention. Pull over safely to the shoulder now.",
+     "words": 13,
+     "first_frame_s": 0.148,
+     "synth_s": 1.393,
+     "audio_s": 3.92,
+     "rtf": 0.355,
+     "heard": "Sam, you need to pay attention. Pull over safely to the shoulder now.",
+     "errors": 0
+    },
+    {
+     "text": "Take a deep breath for me now. What is the next exit sign you see?",
+     "words": 15,
+     "first_frame_s": 0.139,
+     "synth_s": 1.398,
+     "audio_s": 4.0,
+     "rtf": 0.35,
+     "heard": "Take a deep breath for me now. What is the next exit sign you see?",
+     "errors": 0
+    },
+    {
+     "text": "Take a deep breath for me. Where are we headed next?",
+     "words": 11,
+     "first_frame_s": 0.155,
+     "synth_s": 1.094,
+     "audio_s": 3.04,
+     "rtf": 0.36,
+     "heard": "Take a deep breath for me. Where are we headed next?",
+     "errors": 0
+    },
+    {
+     "text": "That blue truck looks interesting. What is the next turnoff on your route?",
+     "words": 13,
+     "first_frame_s": 0.155,
+     "synth_s": 1.37,
+     "audio_s": 3.76,
+     "rtf": 0.364,
+     "heard": "That blue truck looks interesting. What is the next turn off on your route?",
+     "errors": 2
+    },
+    {
+     "text": "That sounds like an exciting match. Which team are you rooting for right now?",
+     "words": 14,
+     "first_frame_s": 0.185,
+     "synth_s": 1.527,
+     "audio_s": 4.0,
+     "rtf": 0.382,
+     "heard": "That sounds like an exciting match. Which team are you rooting for right now?",
+     "errors": 0
+    },
+    {
+     "text": "The motorway service area is coming up soon. Tell me what you see right now.",
+     "words": 15,
+     "first_frame_s": 0.173,
+     "synth_s": 1.42,
+     "audio_s": 3.84,
+     "rtf": 0.37,
+     "heard": "The motorway service area is coming up soon. Tell me what you see right now.",
+     "errors": 0
+    }
+   ]
+  },
+  "4 P-cores (0,2,4,6), 2 threads, int8": {
+   "load_s": 5.3,
+   "rss_mb": 1002,
+   "lines": 19,
+   "rtf_mean": 0.244,
+   "rtf_p95": 0.259,
+   "first_frame_p50": 0.115,
+   "first_frame_p95": 0.148,
+   "wer": 0.0097,
+   "rows": [
+    {
+     "text": "Hey Sam, I notice you seem a little tired. Take a moment to stretch your neck.",
+     "words": 16,
+     "first_frame_s": 0.084,
+     "synth_s": 1.007,
+     "audio_s": 4.08,
+     "rtf": 0.247,
+     "heard": "Hey Sam, I notice you seem a little tired. Take a moment to stretch your neck.",
+     "errors": 0
+    },
+    {
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+     "words": 22,
+     "first_frame_s": 0.116,
+     "synth_s": 1.275,
+     "audio_s": 4.96,
+     "rtf": 0.257,
+     "heard": "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+     "errors": 0
+    },
+    {
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+     "words": 19,
+     "first_frame_s": 0.115,
+     "synth_s": 1.168,
+     "audio_s": 4.88,
+     "rtf": 0.239,
+     "heard": "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+     "errors": 0
+    },
+    {
+     "text": "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+     "words": 17,
+     "first_frame_s": 0.104,
+     "synth_s": 1.097,
+     "audio_s": 4.56,
+     "rtf": 0.241,
+     "heard": "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+     "errors": 0
+    },
+    {
+     "text": "Lahore is a long drive. What is the next major landmark you expect to see?",
+     "words": 15,
+     "first_frame_s": 0.118,
+     "synth_s": 1.064,
+     "audio_s": 4.48,
+     "rtf": 0.237,
+     "heard": "Lahore is a long drive. What is the next major landmark you expect to see?",
+     "errors": 0
+    },
+    {
+     "text": "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car.",
+     "words": 21,
+     "first_frame_s": 0.149,
+     "synth_s": 1.084,
+     "audio_s": 4.48,
+     "rtf": 0.242,
+     "heard": "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car.",
+     "words": 22,
+     "first_frame_s": 0.113,
+     "synth_s": 1.201,
+     "audio_s": 5.04,
+     "rtf": 0.238,
+     "heard": "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "words": 19,
+     "first_frame_s": 0.115,
+     "synth_s": 1.151,
+     "audio_s": 4.72,
+     "rtf": 0.244,
+     "heard": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+     "words": 20,
+     "first_frame_s": 0.116,
+     "synth_s": 1.132,
+     "audio_s": 4.72,
+     "rtf": 0.24,
+     "heard": "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, focus on the road right now. Tell me what you see directly in front of the car.",
+     "words": 18,
+     "first_frame_s": 0.115,
+     "synth_s": 1.071,
+     "audio_s": 4.32,
+     "rtf": 0.248,
+     "heard": "Sam, focus on the road right now. Tell me what you see directly in front of the car.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, please focus on the road ahead. Tell me what you see directly in front of the car.",
+     "words": 18,
+     "first_frame_s": 0.11,
+     "synth_s": 1.111,
+     "audio_s": 4.56,
+     "rtf": 0.244,
+     "heard": "Sam, please focus on the road ahead. Tell me what you see directly in front of the car.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "words": 10,
+     "first_frame_s": 0.148,
+     "synth_s": 0.933,
+     "audio_s": 3.52,
+     "rtf": 0.265,
+     "heard": "Sam, wake up now. Look at the road ahead immediately.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, wake up now. Look straight ahead at the road.",
+     "words": 10,
+     "first_frame_s": 0.099,
+     "synth_s": 0.853,
+     "audio_s": 3.52,
+     "rtf": 0.242,
+     "heard": "Sam, wake up now. Look straight ahead at the road.",
+     "errors": 0
+    },
+    {
+     "text": "Sam, you need to pay attention. Pull over safely to the shoulder now.",
+     "words": 13,
+     "first_frame_s": 0.116,
+     "synth_s": 1.027,
+     "audio_s": 4.24,
+     "rtf": 0.242,
+     "heard": "Sam, you need to pay attention. Pull over safely to the shoulder now.",
+     "errors": 0
+    },
+    {
+     "text": "Take a deep breath for me now. What is the next exit sign you see?",
+     "words": 15,
+     "first_frame_s": 0.11,
+     "synth_s": 0.879,
+     "audio_s": 3.76,
+     "rtf": 0.234,
+     "heard": "Take a deep breath from me now. What is the next exit sign you see?",
+     "errors": 1
+    },
+    {
+     "text": "Take a deep breath for me. Where are we headed next?",
+     "words": 11,
+     "first_frame_s": 0.118,
+     "synth_s": 0.747,
+     "audio_s": 2.88,
+     "rtf": 0.259,
+     "heard": "Take a deep breath for me. Where are we headed next?",
+     "errors": 0
+    },
+    {
+     "text": "That blue truck looks interesting. What is the next turnoff on your route?",
+     "words": 13,
+     "first_frame_s": 0.118,
+     "synth_s": 0.983,
+     "audio_s": 4.0,
+     "rtf": 0.246,
+     "heard": "That blue truck looks interesting. What is the next turn off on your route?",
+     "errors": 2
+    },
+    {
+     "text": "That sounds like an exciting match. Which team are you rooting for right now?",
+     "words": 14,
+     "first_frame_s": 0.12,
+     "synth_s": 1.02,
+     "audio_s": 4.08,
+     "rtf": 0.25,
+     "heard": "That sounds like an exciting match. Which team are you rooting for right now?",
+     "errors": 0
+    },
+    {
+     "text": "The motorway service area is coming up soon. Tell me what you see right now.",
+     "words": 15,
+     "first_frame_s": 0.109,
+     "synth_s": 0.906,
+     "audio_s": 3.84,
+     "rtf": 0.236,
+     "heard": "The motorway service area is coming up soon. Tell me what you see right now.",
+     "errors": 0
+    }
+   ]
+  }
+ },
+ "stream": {
+  "4 P-cores (0,2,4,6), 2 threads, prebuffer 160 ms": {
+   "turns": 23,
+   "prebuffer_ms": 160,
+   "ttfa_p50": 0.686,
+   "ttfa_p95": 1.023,
+   "first_piece_wait_p50": 0.596,
+   "first_frame_after_piece_p50": 0.059,
+   "rtf_mean": 0.227,
+   "underrun_turns": 0,
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "starved_turns": 0,
+   "starved_s": 0.0,
+   "audio_s": 101.9,
+   "detail": [
+    {
+     "turn": 1,
+     "text": "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.08,
+     "synth_s": 0.949,
+     "rtf": 0.233,
+     "ttfa_s": 0.686,
+     "ttfa_audible_s": 0.686,
+     "first_piece_wait_s": 0.595,
+     "first_frame_after_piece_s": 0.067,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, you seem a little tired.",
+       "words": 7,
+       "queued_s": 0.005,
+       "first_frame_s": 0.062,
+       "synth_s": 0.475,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.063,
+       "synth_s": 0.474,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "text": "Lahore is a long drive. What is the next major landmark you expect to see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.56,
+     "synth_s": 1.019,
+     "rtf": 0.223,
+     "ttfa_s": 0.577,
+     "ttfa_audible_s": 0.577,
+     "first_piece_wait_s": 0.483,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Lahore is a long drive.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.41,
+       "audio_s": 1.76
+      },
+      {
+       "text": "What is the next major landmark you expect to see?",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.063,
+       "synth_s": 0.609,
+       "audio_s": 2.8
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "text": "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.0,
+     "synth_s": 1.347,
+     "rtf": 0.225,
+     "ttfa_s": 0.687,
+     "ttfa_audible_s": 0.687,
+     "first_piece_wait_s": 0.598,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I notice you might be getting a",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.526,
+       "audio_s": 2.4
+      },
+      {
+       "text": "little tired.",
+       "words": 2,
+       "queued_s": 0.327,
+       "first_frame_s": 0.048,
+       "synth_s": 0.304,
+       "audio_s": 1.36
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.064,
+       "synth_s": 0.517,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 4,
+     "text": "Take a deep breath for me. Where are we headed next?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.12,
+     "synth_s": 0.716,
+     "rtf": 0.229,
+     "ttfa_s": 0.542,
+     "ttfa_audible_s": 0.542,
+     "first_piece_wait_s": 0.471,
+     "first_frame_after_piece_s": 0.054,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.366,
+       "audio_s": 1.6
+      },
+      {
+       "text": "Where are we headed next?",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.35,
+       "audio_s": 1.52
+      }
+     ]
+    },
+    {
+     "turn": 5,
+     "text": "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.0,
+     "synth_s": 1.351,
+     "rtf": 0.225,
+     "ttfa_s": 0.709,
+     "ttfa_audible_s": 0.709,
+     "first_piece_wait_s": 0.608,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.612,
+       "audio_s": 2.64
+      },
+      {
+       "text": "road now.",
+       "words": 2,
+       "queued_s": 0.408,
+       "first_frame_s": 0.046,
+       "synth_s": 0.272,
+       "audio_s": 1.2
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.467,
+       "audio_s": 2.16
+      }
+     ]
+    },
+    {
+     "turn": 6,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.6,
+     "synth_s": 0.883,
+     "rtf": 0.245,
+     "ttfa_s": 0.503,
+     "ttfa_audible_s": 0.503,
+     "first_piece_wait_s": 0.4,
+     "first_frame_after_piece_s": 0.061,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.434,
+       "audio_s": 1.6
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.449,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 7,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.8,
+     "synth_s": 1.061,
+     "rtf": 0.221,
+     "ttfa_s": 0.756,
+     "ttfa_audible_s": 0.756,
+     "first_piece_wait_s": 0.677,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.549,
+       "audio_s": 2.48
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.512,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 8,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.52,
+     "synth_s": 1.226,
+     "rtf": 0.222,
+     "ttfa_s": 0.69,
+     "ttfa_audible_s": 0.69,
+     "first_piece_wait_s": 0.596,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.481,
+       "audio_s": 2.16
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.116,
+       "first_frame_s": 0.049,
+       "synth_s": 0.335,
+       "audio_s": 1.52
+      },
+      {
+       "text": "Take a moment to stretch your eyes.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.064,
+       "synth_s": 0.41,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 9,
+     "text": "That sounds like an exciting match. Which team are you rooting for right now?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.0,
+     "synth_s": 0.879,
+     "rtf": 0.22,
+     "ttfa_s": 0.594,
+     "ttfa_audible_s": 0.594,
+     "first_piece_wait_s": 0.492,
+     "first_frame_after_piece_s": 0.061,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That sounds like an exciting match.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.434,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Which team are you rooting for right now?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.445,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 10,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.68,
+     "synth_s": 1.274,
+     "rtf": 0.224,
+     "ttfa_s": 0.696,
+     "ttfa_audible_s": 0.696,
+     "first_piece_wait_s": 0.603,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.423,
+       "audio_s": 2.0
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.089,
+       "first_frame_s": 0.05,
+       "synth_s": 0.359,
+       "audio_s": 1.52
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.066,
+       "synth_s": 0.492,
+       "audio_s": 2.16
+      }
+     ]
+    },
+    {
+     "turn": 11,
+     "text": "Take a deep breath for me now. What is the next exit sign you see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.84,
+     "synth_s": 0.886,
+     "rtf": 0.231,
+     "ttfa_s": 0.624,
+     "ttfa_audible_s": 0.624,
+     "first_piece_wait_s": 0.54,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.403,
+       "audio_s": 1.76
+      },
+      {
+       "text": "What is the next exit sign you see?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.483,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 12,
+     "text": "Sam, please focus on the road ahead. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.48,
+     "synth_s": 0.977,
+     "rtf": 0.218,
+     "ttfa_s": 0.705,
+     "ttfa_audible_s": 0.705,
+     "first_piece_wait_s": 0.615,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, please focus on the road ahead.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.48,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.062,
+       "synth_s": 0.497,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 13,
+     "text": "Sam, wake up now. Look straight ahead at the road.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.52,
+     "synth_s": 0.778,
+     "rtf": 0.221,
+     "ttfa_s": 0.471,
+     "ttfa_audible_s": 0.471,
+     "first_piece_wait_s": 0.401,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.447,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Look straight ahead at the road.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.05,
+       "synth_s": 0.331,
+       "audio_s": 1.52
+      }
+     ]
+    },
+    {
+     "turn": 14,
+     "text": "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.4,
+     "synth_s": 1.547,
+     "rtf": 0.242,
+     "ttfa_s": 0.682,
+     "ttfa_audible_s": 0.682,
+     "first_piece_wait_s": 0.603,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.596,
+       "audio_s": 2.64
+      },
+      {
+       "text": "road right now.",
+       "words": 3,
+       "queued_s": 0.328,
+       "first_frame_s": 0.055,
+       "synth_s": 0.357,
+       "audio_s": 1.36
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.062,
+       "synth_s": 0.594,
+       "audio_s": 2.4
+      }
+     ]
+    },
+    {
+     "turn": 15,
+     "text": "Hey Sam, I notice you seem a little tired. Take a moment to stretch your neck.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.28,
+     "synth_s": 1.235,
+     "rtf": 0.234,
+     "ttfa_s": 0.699,
+     "ttfa_audible_s": 0.699,
+     "first_piece_wait_s": 0.602,
+     "first_frame_after_piece_s": 0.061,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, I notice you seem a little",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.556,
+       "audio_s": 2.4
+      },
+      {
+       "text": "tired.",
+       "words": 1,
+       "queued_s": 0.421,
+       "first_frame_s": 0.048,
+       "synth_s": 0.282,
+       "audio_s": 1.12
+      },
+      {
+       "text": "Take a moment to stretch your neck.",
+       "words": 7,
+       "queued_s": 0.153,
+       "first_frame_s": 0.052,
+       "synth_s": 0.397,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 16,
+     "text": "That blue truck looks interesting. What is the next turnoff on your route?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.76,
+     "synth_s": 0.829,
+     "rtf": 0.22,
+     "ttfa_s": 0.51,
+     "ttfa_audible_s": 0.51,
+     "first_piece_wait_s": 0.403,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That blue truck looks interesting.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.41,
+       "audio_s": 1.84
+      },
+      {
+       "text": "What is the next turnoff on your route?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.419,
+       "audio_s": 1.92
+      }
+     ]
+    },
+    {
+     "turn": 17,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.44,
+     "synth_s": 0.84,
+     "rtf": 0.244,
+     "ttfa_s": 0.481,
+     "ttfa_audible_s": 0.481,
+     "first_piece_wait_s": 0.403,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.434,
+       "audio_s": 1.68
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.066,
+       "synth_s": 0.406,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 18,
+     "text": "Sam, focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.56,
+     "synth_s": 0.997,
+     "rtf": 0.219,
+     "ttfa_s": 1.116,
+     "ttfa_audible_s": 1.116,
+     "first_piece_wait_s": 1.034,
+     "first_frame_after_piece_s": 0.061,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, focus on the road right now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.482,
+       "audio_s": 2.24
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.515,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 19,
+     "text": "Sam, you need to pay attention. Pull over safely to the shoulder now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.76,
+     "synth_s": 0.855,
+     "rtf": 0.227,
+     "ttfa_s": 0.796,
+     "ttfa_audible_s": 0.796,
+     "first_piece_wait_s": 0.702,
+     "first_frame_after_piece_s": 0.061,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, you need to pay attention.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.426,
+       "audio_s": 1.84
+      },
+      {
+       "text": "Pull over safely to the shoulder now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.429,
+       "audio_s": 1.92
+      }
+     ]
+    },
+    {
+     "turn": 20,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.68,
+     "synth_s": 0.825,
+     "rtf": 0.224,
+     "ttfa_s": 0.493,
+     "ttfa_audible_s": 0.493,
+     "first_piece_wait_s": 0.422,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.446,
+       "audio_s": 1.92
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.379,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 21,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.4,
+     "synth_s": 1.036,
+     "rtf": 0.235,
+     "ttfa_s": 1.023,
+     "ttfa_audible_s": 1.023,
+     "first_piece_wait_s": 0.919,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.493,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.065,
+       "synth_s": 0.543,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 22,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.52,
+     "synth_s": 0.778,
+     "rtf": 0.221,
+     "ttfa_s": 0.495,
+     "ttfa_audible_s": 0.495,
+     "first_piece_wait_s": 0.401,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.375,
+       "audio_s": 1.68
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.403,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 23,
+     "text": "The motorway service area is coming up soon. Tell me what you see right now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.92,
+     "synth_s": 0.867,
+     "rtf": 0.221,
+     "ttfa_s": 0.703,
+     "ttfa_audible_s": 0.703,
+     "first_piece_wait_s": 0.619,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "The motorway service area is coming up soon.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.536,
+       "audio_s": 2.4
+      },
+      {
+       "text": "Tell me what you see right now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.05,
+       "synth_s": 0.331,
+       "audio_s": 1.52
+      }
+     ]
+    }
+   ]
+  },
+  "2 P-cores (0,2), 2 threads, prebuffer 160 ms": {
+   "turns": 23,
+   "prebuffer_ms": 160,
+   "ttfa_p50": 0.686,
+   "ttfa_p95": 0.992,
+   "first_piece_wait_p50": 0.597,
+   "first_frame_after_piece_p50": 0.059,
+   "rtf_mean": 0.275,
+   "underrun_turns": 0,
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "starved_turns": 0,
+   "starved_s": 0.0,
+   "audio_s": 103.8,
+   "detail": [
+    {
+     "turn": 1,
+     "text": "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.48,
+     "synth_s": 1.056,
+     "rtf": 0.236,
+     "ttfa_s": 0.718,
+     "ttfa_audible_s": 0.718,
+     "first_piece_wait_s": 0.594,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, you seem a little tired.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.571,
+       "audio_s": 2.32
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.069,
+       "synth_s": 0.485,
+       "audio_s": 2.16
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "text": "Lahore is a long drive. What is the next major landmark you expect to see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.4,
+     "synth_s": 0.985,
+     "rtf": 0.224,
+     "ttfa_s": 0.578,
+     "ttfa_audible_s": 0.578,
+     "first_piece_wait_s": 0.481,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Lahore is a long drive.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.385,
+       "audio_s": 1.76
+      },
+      {
+       "text": "What is the next major landmark you expect to see?",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.065,
+       "synth_s": 0.6,
+       "audio_s": 2.64
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "text": "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.32,
+     "synth_s": 1.503,
+     "rtf": 0.238,
+     "ttfa_s": 0.69,
+     "ttfa_audible_s": 0.69,
+     "first_piece_wait_s": 0.598,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I notice you might be getting a",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.629,
+       "audio_s": 2.64
+      },
+      {
+       "text": "little tired.",
+       "words": 2,
+       "queued_s": 0.431,
+       "first_frame_s": 0.044,
+       "synth_s": 0.33,
+       "audio_s": 1.36
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.052,
+       "synth_s": 0.544,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 4,
+     "text": "Take a deep breath for me. Where are we headed next?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 2.96,
+     "synth_s": 0.707,
+     "rtf": 0.239,
+     "ttfa_s": 0.568,
+     "ttfa_audible_s": 0.568,
+     "first_piece_wait_s": 0.471,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.342,
+       "audio_s": 1.44
+      },
+      {
+       "text": "Where are we headed next?",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.365,
+       "audio_s": 1.52
+      }
+     ]
+    },
+    {
+     "turn": 5,
+     "text": "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.4,
+     "synth_s": 1.416,
+     "rtf": 0.221,
+     "ttfa_s": 0.686,
+     "ttfa_audible_s": 0.686,
+     "first_piece_wait_s": 0.608,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.641,
+       "audio_s": 2.8
+      },
+      {
+       "text": "road now.",
+       "words": 2,
+       "queued_s": 0.435,
+       "first_frame_s": 0.043,
+       "synth_s": 0.284,
+       "audio_s": 1.28
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.072,
+       "synth_s": 0.491,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 6,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.6,
+     "synth_s": 0.852,
+     "rtf": 0.237,
+     "ttfa_s": 0.475,
+     "ttfa_audible_s": 0.475,
+     "first_piece_wait_s": 0.399,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.424,
+       "audio_s": 1.84
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.053,
+       "synth_s": 0.428,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 7,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.64,
+     "synth_s": 1.061,
+     "rtf": 0.229,
+     "ttfa_s": 0.763,
+     "ttfa_audible_s": 0.763,
+     "first_piece_wait_s": 0.677,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.511,
+       "audio_s": 2.24
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.066,
+       "synth_s": 0.55,
+       "audio_s": 2.4
+      }
+     ]
+    },
+    {
+     "turn": 8,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.36,
+     "synth_s": 1.243,
+     "rtf": 0.232,
+     "ttfa_s": 0.686,
+     "ttfa_audible_s": 0.686,
+     "first_piece_wait_s": 0.597,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.442,
+       "audio_s": 2.0
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.078,
+       "first_frame_s": 0.049,
+       "synth_s": 0.378,
+       "audio_s": 1.52
+      },
+      {
+       "text": "Take a moment to stretch your eyes.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.423,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 9,
+     "text": "That sounds like an exciting match. Which team are you rooting for right now?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.08,
+     "synth_s": 0.937,
+     "rtf": 0.23,
+     "ttfa_s": 0.574,
+     "ttfa_audible_s": 0.574,
+     "first_piece_wait_s": 0.492,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That sounds like an exciting match.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.484,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Which team are you rooting for right now?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.053,
+       "synth_s": 0.453,
+       "audio_s": 1.92
+      }
+     ]
+    },
+    {
+     "turn": 10,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.68,
+     "synth_s": 2.999,
+     "rtf": 0.528,
+     "ttfa_s": 0.684,
+     "ttfa_audible_s": 0.684,
+     "first_piece_wait_s": 0.603,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.865,
+       "audio_s": 2.0
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.528,
+       "first_frame_s": 0.146,
+       "synth_s": 0.566,
+       "audio_s": 1.52
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.22,
+       "first_frame_s": 0.063,
+       "synth_s": 1.568,
+       "audio_s": 2.16
+      }
+     ]
+    },
+    {
+     "turn": 11,
+     "text": "Take a deep breath for me now. What is the next exit sign you see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.84,
+     "synth_s": 1.315,
+     "rtf": 0.342,
+     "ttfa_s": 0.674,
+     "ttfa_audible_s": 0.674,
+     "first_piece_wait_s": 0.541,
+     "first_frame_after_piece_s": 0.099,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.099,
+       "synth_s": 0.683,
+       "audio_s": 1.76
+      },
+      {
+       "text": "What is the next exit sign you see?",
+       "words": 8,
+       "queued_s": 0.07,
+       "first_frame_s": 0.081,
+       "synth_s": 0.632,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 12,
+     "text": "Sam, please focus on the road ahead. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.8,
+     "synth_s": 1.531,
+     "rtf": 0.319,
+     "ttfa_s": 0.724,
+     "ttfa_audible_s": 0.724,
+     "first_piece_wait_s": 0.616,
+     "first_frame_after_piece_s": 0.081,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, please focus on the road ahead.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.08,
+       "synth_s": 0.656,
+       "audio_s": 2.4
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.137,
+       "synth_s": 0.875,
+       "audio_s": 2.4
+      }
+     ]
+    },
+    {
+     "turn": 13,
+     "text": "Sam, wake up now. Look straight ahead at the road.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.68,
+     "synth_s": 1.335,
+     "rtf": 0.363,
+     "ttfa_s": 0.549,
+     "ttfa_audible_s": 0.549,
+     "first_piece_wait_s": 0.401,
+     "first_frame_after_piece_s": 0.09,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.09,
+       "synth_s": 0.745,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Look straight ahead at the road.",
+       "words": 6,
+       "queued_s": 0.263,
+       "first_frame_s": 0.114,
+       "synth_s": 0.59,
+       "audio_s": 1.68
+      }
+     ]
+    },
+    {
+     "turn": 14,
+     "text": "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.16,
+     "synth_s": 1.965,
+     "rtf": 0.319,
+     "ttfa_s": 0.724,
+     "ttfa_audible_s": 0.724,
+     "first_piece_wait_s": 0.603,
+     "first_frame_after_piece_s": 0.085,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.084,
+       "synth_s": 0.763,
+       "audio_s": 2.64
+      },
+      {
+       "text": "road right now.",
+       "words": 3,
+       "queued_s": 0.496,
+       "first_frame_s": 0.069,
+       "synth_s": 0.448,
+       "audio_s": 1.28
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.13,
+       "first_frame_s": 0.074,
+       "synth_s": 0.754,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 15,
+     "text": "Hey Sam, I notice you seem a little tired. Take a moment to stretch your neck.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.96,
+     "synth_s": 1.923,
+     "rtf": 0.388,
+     "ttfa_s": 0.836,
+     "ttfa_audible_s": 0.836,
+     "first_piece_wait_s": 0.602,
+     "first_frame_after_piece_s": 0.171,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, I notice you seem a little",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.171,
+       "synth_s": 0.914,
+       "audio_s": 2.16
+      },
+      {
+       "text": "tired.",
+       "words": 1,
+       "queued_s": 0.776,
+       "first_frame_s": 0.058,
+       "synth_s": 0.368,
+       "audio_s": 1.12
+      },
+      {
+       "text": "Take a moment to stretch your neck.",
+       "words": 7,
+       "queued_s": 0.595,
+       "first_frame_s": 0.078,
+       "synth_s": 0.641,
+       "audio_s": 1.68
+      }
+     ]
+    },
+    {
+     "turn": 16,
+     "text": "That blue truck looks interesting. What is the next turnoff on your route?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.68,
+     "synth_s": 0.872,
+     "rtf": 0.237,
+     "ttfa_s": 0.479,
+     "ttfa_audible_s": 0.479,
+     "first_piece_wait_s": 0.403,
+     "first_frame_after_piece_s": 0.053,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That blue truck looks interesting.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.053,
+       "synth_s": 0.421,
+       "audio_s": 1.84
+      },
+      {
+       "text": "What is the next turnoff on your route?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.451,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 17,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.52,
+     "synth_s": 0.933,
+     "rtf": 0.265,
+     "ttfa_s": 0.495,
+     "ttfa_audible_s": 0.495,
+     "first_piece_wait_s": 0.402,
+     "first_frame_after_piece_s": 0.052,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.051,
+       "synth_s": 0.413,
+       "audio_s": 1.68
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.52,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 18,
+     "text": "Sam, focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.64,
+     "synth_s": 1.095,
+     "rtf": 0.236,
+     "ttfa_s": 1.137,
+     "ttfa_audible_s": 1.137,
+     "first_piece_wait_s": 1.033,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, focus on the road right now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.549,
+       "audio_s": 2.32
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.065,
+       "synth_s": 0.546,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 19,
+     "text": "Sam, you need to pay attention. Pull over safely to the shoulder now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.32,
+     "synth_s": 0.969,
+     "rtf": 0.224,
+     "ttfa_s": 0.803,
+     "ttfa_audible_s": 0.803,
+     "first_piece_wait_s": 0.702,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, you need to pay attention.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.496,
+       "audio_s": 2.24
+      },
+      {
+       "text": "Pull over safely to the shoulder now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.473,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 20,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.08,
+     "synth_s": 0.931,
+     "rtf": 0.228,
+     "ttfa_s": 0.505,
+     "ttfa_audible_s": 0.505,
+     "first_piece_wait_s": 0.422,
+     "first_frame_after_piece_s": 0.054,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.453,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.052,
+       "synth_s": 0.478,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 21,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.32,
+     "synth_s": 1.02,
+     "rtf": 0.236,
+     "ttfa_s": 0.992,
+     "ttfa_audible_s": 0.992,
+     "first_piece_wait_s": 0.919,
+     "first_frame_after_piece_s": 0.058,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.468,
+       "audio_s": 1.92
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.053,
+       "synth_s": 0.552,
+       "audio_s": 2.4
+      }
+     ]
+    },
+    {
+     "turn": 22,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.92,
+     "synth_s": 0.955,
+     "rtf": 0.244,
+     "ttfa_s": 0.511,
+     "ttfa_audible_s": 0.511,
+     "first_piece_wait_s": 0.401,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.517,
+       "audio_s": 2.08
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.047,
+       "first_frame_s": 0.049,
+       "synth_s": 0.438,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 23,
+     "text": "The motorway service area is coming up soon. Tell me what you see right now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.92,
+     "synth_s": 0.933,
+     "rtf": 0.238,
+     "ttfa_s": 0.733,
+     "ttfa_audible_s": 0.733,
+     "first_piece_wait_s": 0.619,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "The motorway service area is coming up soon.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.554,
+       "audio_s": 2.32
+      },
+      {
+       "text": "Tell me what you see right now.",
+       "words": 7,
+       "queued_s": 0.015,
+       "first_frame_s": 0.048,
+       "synth_s": 0.379,
+       "audio_s": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  "1 P-core (0), 1 thread, prebuffer 160 ms": {
+   "turns": 23,
+   "prebuffer_ms": 160,
+   "ttfa_p50": 0.683,
+   "ttfa_p95": 1.108,
+   "first_piece_wait_p50": 0.596,
+   "first_frame_after_piece_p50": 0.076,
+   "rtf_mean": 0.444,
+   "underrun_turns": 1,
+   "underruns": 1,
+   "underrun_s": 0.56,
+   "starved_turns": 0,
+   "starved_s": 0.0,
+   "audio_s": 102.8,
+   "detail": [
+    {
+     "turn": 1,
+     "text": "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.24,
+     "synth_s": 1.48,
+     "rtf": 0.349,
+     "ttfa_s": 0.68,
+     "ttfa_audible_s": 0.68,
+     "first_piece_wait_s": 0.594,
+     "first_frame_after_piece_s": 0.085,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, you seem a little tired.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.085,
+       "synth_s": 0.648,
+       "audio_s": 2.08
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.066,
+       "synth_s": 0.832,
+       "audio_s": 2.16
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "text": "Lahore is a long drive. What is the next major landmark you expect to see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.24,
+     "synth_s": 1.531,
+     "rtf": 0.361,
+     "ttfa_s": 0.576,
+     "ttfa_audible_s": 0.576,
+     "first_piece_wait_s": 0.482,
+     "first_frame_after_piece_s": 0.063,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Lahore is a long drive.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.063,
+       "synth_s": 0.523,
+       "audio_s": 1.6
+      },
+      {
+       "text": "What is the next major landmark you expect to see?",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.087,
+       "synth_s": 1.008,
+       "audio_s": 2.64
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "text": "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.36,
+     "synth_s": 2.078,
+     "rtf": 0.388,
+     "ttfa_s": 0.683,
+     "ttfa_audible_s": 0.683,
+     "first_piece_wait_s": 0.598,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I notice you might be getting a",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.845,
+       "audio_s": 2.08
+      },
+      {
+       "text": "little tired.",
+       "words": 2,
+       "queued_s": 0.623,
+       "first_frame_s": 0.088,
+       "synth_s": 0.503,
+       "audio_s": 1.2
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.219,
+       "first_frame_s": 0.063,
+       "synth_s": 0.73,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 4,
+     "text": "Take a deep breath for me. Where are we headed next?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 2.96,
+     "synth_s": 0.969,
+     "rtf": 0.327,
+     "ttfa_s": 0.556,
+     "ttfa_audible_s": 0.556,
+     "first_piece_wait_s": 0.471,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.476,
+       "audio_s": 1.44
+      },
+      {
+       "text": "Where are we headed next?",
+       "words": 5,
+       "queued_s": 0.048,
+       "first_frame_s": 0.079,
+       "synth_s": 0.493,
+       "audio_s": 1.52
+      }
+     ]
+    },
+    {
+     "turn": 5,
+     "text": "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.84,
+     "synth_s": 2.15,
+     "rtf": 0.368,
+     "ttfa_s": 0.696,
+     "ttfa_audible_s": 0.696,
+     "first_piece_wait_s": 0.608,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.901,
+       "audio_s": 2.48
+      },
+      {
+       "text": "road now.",
+       "words": 2,
+       "queued_s": 0.694,
+       "first_frame_s": 0.087,
+       "synth_s": 0.424,
+       "audio_s": 1.12
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.283,
+       "first_frame_s": 0.061,
+       "synth_s": 0.825,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 6,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.76,
+     "synth_s": 1.165,
+     "rtf": 0.31,
+     "ttfa_s": 0.487,
+     "ttfa_audible_s": 0.487,
+     "first_piece_wait_s": 0.4,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.548,
+       "audio_s": 1.76
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.049,
+       "first_frame_s": 0.047,
+       "synth_s": 0.617,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 7,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.96,
+     "synth_s": 1.626,
+     "rtf": 0.328,
+     "ttfa_s": 0.843,
+     "ttfa_audible_s": 0.843,
+     "first_piece_wait_s": 0.676,
+     "first_frame_after_piece_s": 0.074,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.074,
+       "synth_s": 0.909,
+       "audio_s": 2.64
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.073,
+       "first_frame_s": 0.08,
+       "synth_s": 0.717,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 8,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.76,
+     "synth_s": 1.776,
+     "rtf": 0.308,
+     "ttfa_s": 0.684,
+     "ttfa_audible_s": 0.684,
+     "first_piece_wait_s": 0.596,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.663,
+       "audio_s": 2.16
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.275,
+       "first_frame_s": 0.075,
+       "synth_s": 0.541,
+       "audio_s": 1.76
+      },
+      {
+       "text": "Take a moment to stretch your eyes.",
+       "words": 7,
+       "queued_s": 0.16,
+       "first_frame_s": 0.051,
+       "synth_s": 0.572,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 9,
+     "text": "That sounds like an exciting match. Which team are you rooting for right now?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.24,
+     "synth_s": 1.315,
+     "rtf": 0.31,
+     "ttfa_s": 0.578,
+     "ttfa_audible_s": 0.578,
+     "first_piece_wait_s": 0.492,
+     "first_frame_after_piece_s": 0.054,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That sounds like an exciting match.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.669,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Which team are you rooting for right now?",
+       "words": 8,
+       "queued_s": 0.049,
+       "first_frame_s": 0.049,
+       "synth_s": 0.646,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 10,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.92,
+     "synth_s": 1.838,
+     "rtf": 0.31,
+     "ttfa_s": 0.683,
+     "ttfa_audible_s": 0.683,
+     "first_piece_wait_s": 0.603,
+     "first_frame_after_piece_s": 0.08,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.08,
+       "synth_s": 0.672,
+       "audio_s": 2.16
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.338,
+       "first_frame_s": 0.075,
+       "synth_s": 0.486,
+       "audio_s": 1.52
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.68,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 11,
+     "text": "Take a deep breath for me now. What is the next exit sign you see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.92,
+     "synth_s": 1.198,
+     "rtf": 0.306,
+     "ttfa_s": 0.618,
+     "ttfa_audible_s": 0.618,
+     "first_piece_wait_s": 0.541,
+     "first_frame_after_piece_s": 0.078,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.078,
+       "synth_s": 0.503,
+       "audio_s": 1.68
+      },
+      {
+       "text": "What is the next exit sign you see?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.078,
+       "synth_s": 0.695,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 12,
+     "text": "Sam, please focus on the road ahead. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.64,
+     "synth_s": 2.17,
+     "rtf": 0.468,
+     "ttfa_s": 0.693,
+     "ttfa_audible_s": 0.693,
+     "first_piece_wait_s": 0.616,
+     "first_frame_after_piece_s": 0.077,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, please focus on the road ahead.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.077,
+       "synth_s": 1.121,
+       "audio_s": 2.32
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.272,
+       "first_frame_s": 0.092,
+       "synth_s": 1.049,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 13,
+     "text": "Sam, wake up now. Look straight ahead at the road.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.68,
+     "synth_s": 2.287,
+     "rtf": 0.621,
+     "ttfa_s": 0.666,
+     "ttfa_audible_s": 0.666,
+     "first_piece_wait_s": 0.402,
+     "first_frame_after_piece_s": 0.124,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.124,
+       "synth_s": 1.32,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Look straight ahead at the road.",
+       "words": 6,
+       "queued_s": 0.849,
+       "first_frame_s": 0.15,
+       "synth_s": 0.967,
+       "audio_s": 1.68
+      }
+     ]
+    },
+    {
+     "turn": 14,
+     "text": "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.56,
+     "synth_s": 4.641,
+     "rtf": 0.707,
+     "ttfa_s": 0.929,
+     "ttfa_audible_s": 0.929,
+     "first_piece_wait_s": 0.609,
+     "first_frame_after_piece_s": 0.263,
+     "underruns": 1,
+     "underrun_s": 0.56,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.001,
+       "first_frame_s": 0.262,
+       "synth_s": 2.906,
+       "audio_s": 2.72
+      },
+      {
+       "text": "road right now.",
+       "words": 3,
+       "queued_s": 2.644,
+       "first_frame_s": 0.083,
+       "synth_s": 0.612,
+       "audio_s": 1.44
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 2.437,
+       "first_frame_s": 0.07,
+       "synth_s": 1.123,
+       "audio_s": 2.4
+      }
+     ]
+    },
+    {
+     "turn": 15,
+     "text": "Hey Sam, I notice you seem a little tired. Take a moment to stretch your neck.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.04,
+     "synth_s": 3.211,
+     "rtf": 0.637,
+     "ttfa_s": 1.108,
+     "ttfa_audible_s": 1.108,
+     "first_piece_wait_s": 0.602,
+     "first_frame_after_piece_s": 0.313,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, I notice you seem a little",
+       "words": 8,
+       "queued_s": 0.001,
+       "first_frame_s": 0.312,
+       "synth_s": 1.449,
+       "audio_s": 2.24
+      },
+      {
+       "text": "tired.",
+       "words": 1,
+       "queued_s": 1.312,
+       "first_frame_s": 0.065,
+       "synth_s": 0.819,
+       "audio_s": 1.12
+      },
+      {
+       "text": "Take a moment to stretch your neck.",
+       "words": 7,
+       "queued_s": 1.582,
+       "first_frame_s": 0.147,
+       "synth_s": 0.943,
+       "audio_s": 1.68
+      }
+     ]
+    },
+    {
+     "turn": 16,
+     "text": "That blue truck looks interesting. What is the next turnoff on your route?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.92,
+     "synth_s": 2.307,
+     "rtf": 0.589,
+     "ttfa_s": 0.509,
+     "ttfa_audible_s": 0.509,
+     "first_piece_wait_s": 0.403,
+     "first_frame_after_piece_s": 0.075,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That blue truck looks interesting.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.075,
+       "synth_s": 0.691,
+       "audio_s": 1.84
+      },
+      {
+       "text": "What is the next turnoff on your route?",
+       "words": 8,
+       "queued_s": 0.012,
+       "first_frame_s": 0.067,
+       "synth_s": 1.616,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 17,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.52,
+     "synth_s": 2.037,
+     "rtf": 0.579,
+     "ttfa_s": 0.527,
+     "ttfa_audible_s": 0.527,
+     "first_piece_wait_s": 0.403,
+     "first_frame_after_piece_s": 0.081,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.081,
+       "synth_s": 1.049,
+       "audio_s": 1.76
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.577,
+       "first_frame_s": 0.064,
+       "synth_s": 0.988,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 18,
+     "text": "Sam, focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.48,
+     "synth_s": 1.762,
+     "rtf": 0.393,
+     "ttfa_s": 1.169,
+     "ttfa_audible_s": 1.169,
+     "first_piece_wait_s": 1.033,
+     "first_frame_after_piece_s": 0.088,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, focus on the road right now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.088,
+       "synth_s": 0.875,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.09,
+       "synth_s": 0.887,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 19,
+     "text": "Sam, you need to pay attention. Pull over safely to the shoulder now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.24,
+     "synth_s": 1.621,
+     "rtf": 0.382,
+     "ttfa_s": 0.806,
+     "ttfa_audible_s": 0.806,
+     "first_piece_wait_s": 0.702,
+     "first_frame_after_piece_s": 0.072,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, you need to pay attention.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.072,
+       "synth_s": 0.863,
+       "audio_s": 2.24
+      },
+      {
+       "text": "Pull over safely to the shoulder now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.074,
+       "synth_s": 0.758,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 20,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.68,
+     "synth_s": 1.652,
+     "rtf": 0.449,
+     "ttfa_s": 0.528,
+     "ttfa_audible_s": 0.528,
+     "first_piece_wait_s": 0.422,
+     "first_frame_after_piece_s": 0.073,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.073,
+       "synth_s": 0.908,
+       "audio_s": 1.92
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.39,
+       "first_frame_s": 0.067,
+       "synth_s": 0.744,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 21,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.48,
+     "synth_s": 1.749,
+     "rtf": 0.39,
+     "ttfa_s": 1.03,
+     "ttfa_audible_s": 1.03,
+     "first_piece_wait_s": 0.92,
+     "first_frame_after_piece_s": 0.078,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.077,
+       "synth_s": 0.743,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.085,
+       "synth_s": 1.006,
+       "audio_s": 2.48
+      }
+     ]
+    },
+    {
+     "turn": 22,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.52,
+     "synth_s": 1.634,
+     "rtf": 0.464,
+     "ttfa_s": 0.508,
+     "ttfa_audible_s": 0.508,
+     "first_piece_wait_s": 0.401,
+     "first_frame_after_piece_s": 0.076,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.076,
+       "synth_s": 0.704,
+       "audio_s": 1.76
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.232,
+       "first_frame_s": 0.11,
+       "synth_s": 0.93,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 23,
+     "text": "The motorway service area is coming up soon. Tell me what you see right now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.84,
+     "synth_s": 3.439,
+     "rtf": 0.896,
+     "ttfa_s": 0.893,
+     "ttfa_audible_s": 0.893,
+     "first_piece_wait_s": 0.62,
+     "first_frame_after_piece_s": 0.194,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "The motorway service area is coming up soon.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.194,
+       "synth_s": 2.061,
+       "audio_s": 2.32
+      },
+      {
+       "text": "Tell me what you see right now.",
+       "words": 7,
+       "queued_s": 1.519,
+       "first_frame_s": 0.157,
+       "synth_s": 1.378,
+       "audio_s": 1.52
+      }
+     ]
+    }
+   ]
+  },
+  "Windows default scheduling (all CPUs), 2 threads, prebuffer 160 ms": {
+   "turns": 23,
+   "prebuffer_ms": 160,
+   "ttfa_p50": 0.72,
+   "ttfa_p95": 1.027,
+   "first_piece_wait_p50": 0.597,
+   "first_frame_after_piece_p50": 0.099,
+   "rtf_mean": 0.395,
+   "underrun_turns": 0,
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "starved_turns": 0,
+   "starved_s": 0.0,
+   "audio_s": 103.7,
+   "detail": [
+    {
+     "turn": 1,
+     "text": "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.4,
+     "synth_s": 2.321,
+     "rtf": 0.527,
+     "ttfa_s": 0.776,
+     "ttfa_audible_s": 0.776,
+     "first_piece_wait_s": 0.595,
+     "first_frame_after_piece_s": 0.155,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, you seem a little tired.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.155,
+       "synth_s": 1.163,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.295,
+       "first_frame_s": 0.133,
+       "synth_s": 1.158,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "text": "Lahore is a long drive. What is the next major landmark you expect to see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.32,
+     "synth_s": 1.644,
+     "rtf": 0.381,
+     "ttfa_s": 0.712,
+     "ttfa_audible_s": 0.712,
+     "first_piece_wait_s": 0.482,
+     "first_frame_after_piece_s": 0.187,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Lahore is a long drive.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.187,
+       "synth_s": 0.833,
+       "audio_s": 1.76
+      },
+      {
+       "text": "What is the next major landmark you expect to see?",
+       "words": 10,
+       "queued_s": 0.046,
+       "first_frame_s": 0.067,
+       "synth_s": 0.811,
+       "audio_s": 2.56
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "text": "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.76,
+     "synth_s": 1.738,
+     "rtf": 0.302,
+     "ttfa_s": 0.726,
+     "ttfa_audible_s": 0.726,
+     "first_piece_wait_s": 0.598,
+     "first_frame_after_piece_s": 0.097,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I notice you might be getting a",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.097,
+       "synth_s": 0.626,
+       "audio_s": 2.16
+      },
+      {
+       "text": "little tired.",
+       "words": 2,
+       "queued_s": 0.427,
+       "first_frame_s": 0.066,
+       "synth_s": 0.367,
+       "audio_s": 1.28
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.074,
+       "synth_s": 0.745,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 4,
+     "text": "Take a deep breath for me. Where are we headed next?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 2.88,
+     "synth_s": 1.751,
+     "rtf": 0.608,
+     "ttfa_s": 0.702,
+     "ttfa_audible_s": 0.702,
+     "first_piece_wait_s": 0.47,
+     "first_frame_after_piece_s": 0.19,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.19,
+       "synth_s": 0.842,
+       "audio_s": 1.52
+      },
+      {
+       "text": "Where are we headed next?",
+       "words": 5,
+       "queued_s": 0.437,
+       "first_frame_s": 0.253,
+       "synth_s": 0.909,
+       "audio_s": 1.36
+      }
+     ]
+    },
+    {
+     "turn": 5,
+     "text": "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.52,
+     "synth_s": 2.366,
+     "rtf": 0.429,
+     "ttfa_s": 0.89,
+     "ttfa_audible_s": 0.89,
+     "first_piece_wait_s": 0.608,
+     "first_frame_after_piece_s": 0.235,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.234,
+       "synth_s": 0.987,
+       "audio_s": 2.16
+      },
+      {
+       "text": "road now.",
+       "words": 2,
+       "queued_s": 0.782,
+       "first_frame_s": 0.096,
+       "synth_s": 0.629,
+       "audio_s": 1.2
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.595,
+       "first_frame_s": 0.166,
+       "synth_s": 0.75,
+       "audio_s": 2.16
+      }
+     ]
+    },
+    {
+     "turn": 6,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.0,
+     "synth_s": 1.343,
+     "rtf": 0.336,
+     "ttfa_s": 0.527,
+     "ttfa_audible_s": 0.527,
+     "first_piece_wait_s": 0.4,
+     "first_frame_after_piece_s": 0.086,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.085,
+       "synth_s": 0.837,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.363,
+       "first_frame_s": 0.076,
+       "synth_s": 0.506,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 7,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.72,
+     "synth_s": 1.295,
+     "rtf": 0.274,
+     "ttfa_s": 0.786,
+     "ttfa_audible_s": 0.786,
+     "first_piece_wait_s": 0.676,
+     "first_frame_after_piece_s": 0.079,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.078,
+       "synth_s": 0.665,
+       "audio_s": 2.48
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.117,
+       "synth_s": 0.63,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 8,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.44,
+     "synth_s": 1.715,
+     "rtf": 0.315,
+     "ttfa_s": 0.72,
+     "ttfa_audible_s": 0.72,
+     "first_piece_wait_s": 0.597,
+     "first_frame_after_piece_s": 0.091,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.014,
+       "first_frame_s": 0.077,
+       "synth_s": 0.616,
+       "audio_s": 2.08
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.265,
+       "first_frame_s": 0.056,
+       "synth_s": 0.465,
+       "audio_s": 1.6
+      },
+      {
+       "text": "Take a moment to stretch your eyes.",
+       "words": 7,
+       "queued_s": 0.105,
+       "first_frame_s": 0.114,
+       "synth_s": 0.634,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 9,
+     "text": "That sounds like an exciting match. Which team are you rooting for right now?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.0,
+     "synth_s": 1.236,
+     "rtf": 0.309,
+     "ttfa_s": 0.624,
+     "ttfa_audible_s": 0.624,
+     "first_piece_wait_s": 0.492,
+     "first_frame_after_piece_s": 0.099,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That sounds like an exciting match.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.099,
+       "synth_s": 0.579,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Which team are you rooting for right now?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.101,
+       "synth_s": 0.657,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 10,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.0,
+     "synth_s": 4.361,
+     "rtf": 0.727,
+     "ttfa_s": 0.877,
+     "ttfa_audible_s": 0.877,
+     "first_piece_wait_s": 0.602,
+     "first_frame_after_piece_s": 0.208,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.001,
+       "first_frame_s": 0.208,
+       "synth_s": 1.879,
+       "audio_s": 2.08
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 1.546,
+       "first_frame_s": 0.258,
+       "synth_s": 1.441,
+       "audio_s": 1.6
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 2.112,
+       "first_frame_s": 0.144,
+       "synth_s": 1.041,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 11,
+     "text": "Take a deep breath for me now. What is the next exit sign you see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.0,
+     "synth_s": 1.453,
+     "rtf": 0.363,
+     "ttfa_s": 0.656,
+     "ttfa_audible_s": 0.656,
+     "first_piece_wait_s": 0.541,
+     "first_frame_after_piece_s": 0.083,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.083,
+       "synth_s": 0.492,
+       "audio_s": 1.76
+      },
+      {
+       "text": "What is the next exit sign you see?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.108,
+       "synth_s": 0.961,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 12,
+     "text": "Sam, please focus on the road ahead. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.8,
+     "synth_s": 1.807,
+     "rtf": 0.376,
+     "ttfa_s": 0.744,
+     "ttfa_audible_s": 0.744,
+     "first_piece_wait_s": 0.615,
+     "first_frame_after_piece_s": 0.088,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, please focus on the road ahead.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.088,
+       "synth_s": 0.954,
+       "audio_s": 2.32
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.137,
+       "first_frame_s": 0.109,
+       "synth_s": 0.853,
+       "audio_s": 2.48
+      }
+     ]
+    },
+    {
+     "turn": 13,
+     "text": "Sam, wake up now. Look straight ahead at the road.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.6,
+     "synth_s": 1.512,
+     "rtf": 0.42,
+     "ttfa_s": 0.535,
+     "ttfa_audible_s": 0.535,
+     "first_piece_wait_s": 0.401,
+     "first_frame_after_piece_s": 0.089,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.089,
+       "synth_s": 0.761,
+       "audio_s": 1.92
+      },
+      {
+       "text": "Look straight ahead at the road.",
+       "words": 6,
+       "queued_s": 0.29,
+       "first_frame_s": 0.112,
+       "synth_s": 0.751,
+       "audio_s": 1.68
+      }
+     ]
+    },
+    {
+     "turn": 14,
+     "text": "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.24,
+     "synth_s": 3.015,
+     "rtf": 0.483,
+     "ttfa_s": 0.74,
+     "ttfa_audible_s": 0.74,
+     "first_piece_wait_s": 0.603,
+     "first_frame_after_piece_s": 0.115,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.115,
+       "synth_s": 1.263,
+       "audio_s": 2.4
+      },
+      {
+       "text": "road right now.",
+       "words": 3,
+       "queued_s": 0.995,
+       "first_frame_s": 0.105,
+       "synth_s": 0.442,
+       "audio_s": 1.36
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.623,
+       "first_frame_s": 0.127,
+       "synth_s": 1.31,
+       "audio_s": 2.48
+      }
+     ]
+    },
+    {
+     "turn": 15,
+     "text": "Hey Sam, I notice you seem a little tired. Take a moment to stretch your neck.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.12,
+     "synth_s": 1.763,
+     "rtf": 0.344,
+     "ttfa_s": 0.759,
+     "ttfa_audible_s": 0.759,
+     "first_piece_wait_s": 0.602,
+     "first_frame_after_piece_s": 0.122,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, I notice you seem a little",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.122,
+       "synth_s": 0.754,
+       "audio_s": 2.24
+      },
+      {
+       "text": "tired.",
+       "words": 1,
+       "queued_s": 0.617,
+       "first_frame_s": 0.142,
+       "synth_s": 0.461,
+       "audio_s": 1.12
+      },
+      {
+       "text": "Take a moment to stretch your neck.",
+       "words": 7,
+       "queued_s": 0.528,
+       "first_frame_s": 0.127,
+       "synth_s": 0.548,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 16,
+     "text": "That blue truck looks interesting. What is the next turnoff on your route?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.84,
+     "synth_s": 1.695,
+     "rtf": 0.441,
+     "ttfa_s": 0.619,
+     "ttfa_audible_s": 0.619,
+     "first_piece_wait_s": 0.403,
+     "first_frame_after_piece_s": 0.161,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That blue truck looks interesting.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.161,
+       "synth_s": 0.704,
+       "audio_s": 1.84
+      },
+      {
+       "text": "What is the next turnoff on your route?",
+       "words": 8,
+       "queued_s": 0.027,
+       "first_frame_s": 0.073,
+       "synth_s": 0.991,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 17,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.76,
+     "synth_s": 1.496,
+     "rtf": 0.398,
+     "ttfa_s": 0.558,
+     "ttfa_audible_s": 0.558,
+     "first_piece_wait_s": 0.402,
+     "first_frame_after_piece_s": 0.101,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.101,
+       "synth_s": 0.805,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.332,
+       "first_frame_s": 0.095,
+       "synth_s": 0.691,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 18,
+     "text": "Sam, focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.48,
+     "synth_s": 2.55,
+     "rtf": 0.569,
+     "ttfa_s": 1.167,
+     "ttfa_audible_s": 1.167,
+     "first_piece_wait_s": 1.034,
+     "first_frame_after_piece_s": 0.104,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, focus on the road right now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.104,
+       "synth_s": 1.017,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.19,
+       "synth_s": 1.533,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 19,
+     "text": "Sam, you need to pay attention. Pull over safely to the shoulder now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.16,
+     "synth_s": 1.74,
+     "rtf": 0.418,
+     "ttfa_s": 0.841,
+     "ttfa_audible_s": 0.841,
+     "first_piece_wait_s": 0.702,
+     "first_frame_after_piece_s": 0.112,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, you need to pay attention.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.112,
+       "synth_s": 0.891,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Pull over safely to the shoulder now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.158,
+       "synth_s": 0.849,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 20,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.84,
+     "synth_s": 1.009,
+     "rtf": 0.263,
+     "ttfa_s": 0.529,
+     "ttfa_audible_s": 0.529,
+     "first_piece_wait_s": 0.422,
+     "first_frame_after_piece_s": 0.077,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.076,
+       "synth_s": 0.528,
+       "audio_s": 2.08
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.014,
+       "first_frame_s": 0.058,
+       "synth_s": 0.481,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 21,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.88,
+     "synth_s": 1.306,
+     "rtf": 0.268,
+     "ttfa_s": 1.027,
+     "ttfa_audible_s": 1.027,
+     "first_piece_wait_s": 0.919,
+     "first_frame_after_piece_s": 0.084,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.084,
+       "synth_s": 0.662,
+       "audio_s": 2.56
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.644,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 22,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.92,
+     "synth_s": 0.853,
+     "rtf": 0.218,
+     "ttfa_s": 0.485,
+     "ttfa_audible_s": 0.485,
+     "first_piece_wait_s": 0.4,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.454,
+       "audio_s": 2.08
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.049,
+       "synth_s": 0.399,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 23,
+     "text": "The motorway service area is coming up soon. Tell me what you see right now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.0,
+     "synth_s": 0.964,
+     "rtf": 0.241,
+     "ttfa_s": 0.714,
+     "ttfa_audible_s": 0.714,
+     "first_piece_wait_s": 0.62,
+     "first_frame_after_piece_s": 0.065,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "The motorway service area is coming up soon.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.065,
+       "synth_s": 0.533,
+       "audio_s": 2.32
+      },
+      {
+       "text": "Tell me what you see right now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.052,
+       "synth_s": 0.431,
+       "audio_s": 1.68
+      }
+     ]
+    }
+   ]
+  },
+  "4 P-cores (0,2,4,6), 2 threads, prebuffer 0 ms": {
+   "turns": 23,
+   "prebuffer_ms": 0,
+   "ttfa_p50": 0.667,
+   "ttfa_p95": 0.974,
+   "first_piece_wait_p50": 0.596,
+   "first_frame_after_piece_p50": 0.058,
+   "rtf_mean": 0.225,
+   "underrun_turns": 0,
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "starved_turns": 0,
+   "starved_s": 0.0,
+   "audio_s": 103.4,
+   "detail": [
+    {
+     "turn": 1,
+     "text": "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.24,
+     "synth_s": 0.981,
+     "rtf": 0.231,
+     "ttfa_s": 0.664,
+     "ttfa_audible_s": 0.664,
+     "first_piece_wait_s": 0.594,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, you seem a little tired.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.464,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.064,
+       "synth_s": 0.517,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "text": "Lahore is a long drive. What is the next major landmark you expect to see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.4,
+     "synth_s": 1.012,
+     "rtf": 0.23,
+     "ttfa_s": 0.55,
+     "ttfa_audible_s": 0.55,
+     "first_piece_wait_s": 0.482,
+     "first_frame_after_piece_s": 0.061,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Lahore is a long drive.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.437,
+       "audio_s": 1.76
+      },
+      {
+       "text": "What is the next major landmark you expect to see?",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.575,
+       "audio_s": 2.64
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "text": "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.16,
+     "synth_s": 1.362,
+     "rtf": 0.221,
+     "ttfa_s": 0.68,
+     "ttfa_audible_s": 0.68,
+     "first_piece_wait_s": 0.598,
+     "first_frame_after_piece_s": 0.062,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I notice you might be getting a",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.556,
+       "audio_s": 2.64
+      },
+      {
+       "text": "little tired.",
+       "words": 2,
+       "queued_s": 0.357,
+       "first_frame_s": 0.046,
+       "synth_s": 0.29,
+       "audio_s": 1.28
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.064,
+       "synth_s": 0.516,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 4,
+     "text": "Take a deep breath for me. Where are we headed next?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.04,
+     "synth_s": 0.671,
+     "rtf": 0.221,
+     "ttfa_s": 0.526,
+     "ttfa_audible_s": 0.526,
+     "first_piece_wait_s": 0.468,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.345,
+       "audio_s": 1.6
+      },
+      {
+       "text": "Where are we headed next?",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.326,
+       "audio_s": 1.44
+      }
+     ]
+    },
+    {
+     "turn": 5,
+     "text": "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.08,
+     "synth_s": 1.369,
+     "rtf": 0.225,
+     "ttfa_s": 0.68,
+     "ttfa_audible_s": 0.68,
+     "first_piece_wait_s": 0.608,
+     "first_frame_after_piece_s": 0.064,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.064,
+       "synth_s": 0.595,
+       "audio_s": 2.72
+      },
+      {
+       "text": "road now.",
+       "words": 2,
+       "queued_s": 0.39,
+       "first_frame_s": 0.046,
+       "synth_s": 0.265,
+       "audio_s": 1.12
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.509,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 6,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.6,
+     "synth_s": 0.816,
+     "rtf": 0.227,
+     "ttfa_s": 0.471,
+     "ttfa_audible_s": 0.471,
+     "first_piece_wait_s": 0.399,
+     "first_frame_after_piece_s": 0.058,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.42,
+       "audio_s": 1.84
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.396,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 7,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.88,
+     "synth_s": 1.086,
+     "rtf": 0.223,
+     "ttfa_s": 0.777,
+     "ttfa_audible_s": 0.777,
+     "first_piece_wait_s": 0.676,
+     "first_frame_after_piece_s": 0.079,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.079,
+       "synth_s": 0.543,
+       "audio_s": 2.48
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.064,
+       "synth_s": 0.543,
+       "audio_s": 2.4
+      }
+     ]
+    },
+    {
+     "turn": 8,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.92,
+     "synth_s": 1.427,
+     "rtf": 0.241,
+     "ttfa_s": 0.667,
+     "ttfa_audible_s": 0.667,
+     "first_piece_wait_s": 0.596,
+     "first_frame_after_piece_s": 0.067,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.067,
+       "synth_s": 0.554,
+       "audio_s": 2.24
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.188,
+       "first_frame_s": 0.055,
+       "synth_s": 0.419,
+       "audio_s": 1.68
+      },
+      {
+       "text": "Take a moment to stretch your eyes.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.062,
+       "synth_s": 0.454,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 9,
+     "text": "That sounds like an exciting match. Which team are you rooting for right now?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.4,
+     "synth_s": 0.982,
+     "rtf": 0.223,
+     "ttfa_s": 0.598,
+     "ttfa_audible_s": 0.598,
+     "first_piece_wait_s": 0.492,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That sounds like an exciting match.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.519,
+       "audio_s": 2.32
+      },
+      {
+       "text": "Which team are you rooting for right now?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.062,
+       "synth_s": 0.463,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 10,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.0,
+     "synth_s": 1.322,
+     "rtf": 0.22,
+     "ttfa_s": 0.668,
+     "ttfa_audible_s": 0.668,
+     "first_piece_wait_s": 0.602,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.488,
+       "audio_s": 2.24
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.154,
+       "first_frame_s": 0.05,
+       "synth_s": 0.361,
+       "audio_s": 1.6
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.473,
+       "audio_s": 2.16
+      }
+     ]
+    },
+    {
+     "turn": 11,
+     "text": "Take a deep breath for me now. What is the next exit sign you see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.76,
+     "synth_s": 0.838,
+     "rtf": 0.223,
+     "ttfa_s": 0.617,
+     "ttfa_audible_s": 0.617,
+     "first_piece_wait_s": 0.54,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.37,
+       "audio_s": 1.68
+      },
+      {
+       "text": "What is the next exit sign you see?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.468,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 12,
+     "text": "Sam, please focus on the road ahead. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.8,
+     "synth_s": 1.053,
+     "rtf": 0.219,
+     "ttfa_s": 0.696,
+     "ttfa_audible_s": 0.696,
+     "first_piece_wait_s": 0.616,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, please focus on the road ahead.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.536,
+       "audio_s": 2.4
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.517,
+       "audio_s": 2.4
+      }
+     ]
+    },
+    {
+     "turn": 13,
+     "text": "Sam, wake up now. Look straight ahead at the road.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.44,
+     "synth_s": 0.792,
+     "rtf": 0.23,
+     "ttfa_s": 0.461,
+     "ttfa_audible_s": 0.461,
+     "first_piece_wait_s": 0.401,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.398,
+       "audio_s": 1.84
+      },
+      {
+       "text": "Look straight ahead at the road.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.394,
+       "audio_s": 1.6
+      }
+     ]
+    },
+    {
+     "turn": 14,
+     "text": "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.76,
+     "synth_s": 1.281,
+     "rtf": 0.222,
+     "ttfa_s": 0.668,
+     "ttfa_audible_s": 0.668,
+     "first_piece_wait_s": 0.604,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.477,
+       "audio_s": 2.16
+      },
+      {
+       "text": "road right now.",
+       "words": 3,
+       "queued_s": 0.21,
+       "first_frame_s": 0.05,
+       "synth_s": 0.268,
+       "audio_s": 1.2
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.536,
+       "audio_s": 2.4
+      }
+     ]
+    },
+    {
+     "turn": 15,
+     "text": "Hey Sam, I notice you seem a little tired. Take a moment to stretch your neck.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.72,
+     "synth_s": 1.079,
+     "rtf": 0.229,
+     "ttfa_s": 0.67,
+     "ttfa_audible_s": 0.67,
+     "first_piece_wait_s": 0.602,
+     "first_frame_after_piece_s": 0.061,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, I notice you seem a little",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.47,
+       "audio_s": 2.08
+      },
+      {
+       "text": "tired.",
+       "words": 1,
+       "queued_s": 0.329,
+       "first_frame_s": 0.048,
+       "synth_s": 0.231,
+       "audio_s": 1.04
+      },
+      {
+       "text": "Take a moment to stretch your neck.",
+       "words": 7,
+       "queued_s": 0.014,
+       "first_frame_s": 0.05,
+       "synth_s": 0.378,
+       "audio_s": 1.6
+      }
+     ]
+    },
+    {
+     "turn": 16,
+     "text": "That blue truck looks interesting. What is the next turnoff on your route?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.84,
+     "synth_s": 0.839,
+     "rtf": 0.218,
+     "ttfa_s": 0.476,
+     "ttfa_audible_s": 0.476,
+     "first_piece_wait_s": 0.403,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That blue truck looks interesting.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.411,
+       "audio_s": 1.84
+      },
+      {
+       "text": "What is the next turnoff on your route?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.428,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 17,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.52,
+     "synth_s": 0.797,
+     "rtf": 0.226,
+     "ttfa_s": 0.47,
+     "ttfa_audible_s": 0.47,
+     "first_piece_wait_s": 0.402,
+     "first_frame_after_piece_s": 0.054,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.053,
+       "synth_s": 0.401,
+       "audio_s": 1.76
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.396,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 18,
+     "text": "Sam, focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.64,
+     "synth_s": 1.015,
+     "rtf": 0.219,
+     "ttfa_s": 1.116,
+     "ttfa_audible_s": 1.116,
+     "first_piece_wait_s": 1.033,
+     "first_frame_after_piece_s": 0.054,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, focus on the road right now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.489,
+       "audio_s": 2.32
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.526,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 19,
+     "text": "Sam, you need to pay attention. Pull over safely to the shoulder now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.92,
+     "synth_s": 0.88,
+     "rtf": 0.224,
+     "ttfa_s": 0.781,
+     "ttfa_audible_s": 0.781,
+     "first_piece_wait_s": 0.702,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, you need to pay attention.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.445,
+       "audio_s": 1.92
+      },
+      {
+       "text": "Pull over safely to the shoulder now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.435,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 20,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.92,
+     "synth_s": 0.904,
+     "rtf": 0.231,
+     "ttfa_s": 0.486,
+     "ttfa_audible_s": 0.486,
+     "first_piece_wait_s": 0.422,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.433,
+       "audio_s": 1.92
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.471,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 21,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.48,
+     "synth_s": 1.024,
+     "rtf": 0.229,
+     "ttfa_s": 0.974,
+     "ttfa_audible_s": 0.974,
+     "first_piece_wait_s": 0.919,
+     "first_frame_after_piece_s": 0.054,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.523,
+       "audio_s": 2.24
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.501,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 22,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.92,
+     "synth_s": 0.864,
+     "rtf": 0.22,
+     "ttfa_s": 0.475,
+     "ttfa_audible_s": 0.475,
+     "first_piece_wait_s": 0.401,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.434,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.052,
+       "synth_s": 0.43,
+       "audio_s": 1.92
+      }
+     ]
+    },
+    {
+     "turn": 23,
+     "text": "The motorway service area is coming up soon. Tell me what you see right now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.0,
+     "synth_s": 0.903,
+     "rtf": 0.226,
+     "ttfa_s": 0.712,
+     "ttfa_audible_s": 0.712,
+     "first_piece_wait_s": 0.619,
+     "first_frame_after_piece_s": 0.061,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "The motorway service area is coming up soon.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.553,
+       "audio_s": 2.4
+      },
+      {
+       "text": "Tell me what you see right now.",
+       "words": 7,
+       "queued_s": 0.014,
+       "first_frame_s": 0.047,
+       "synth_s": 0.35,
+       "audio_s": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  "4 P-cores (0,2,4,6), 2 threads, prebuffer 80 ms": {
+   "turns": 23,
+   "prebuffer_ms": 80,
+   "ttfa_p50": 0.664,
+   "ttfa_p95": 0.991,
+   "first_piece_wait_p50": 0.597,
+   "first_frame_after_piece_p50": 0.058,
+   "rtf_mean": 0.224,
+   "underrun_turns": 0,
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "starved_turns": 0,
+   "starved_s": 0.0,
+   "audio_s": 102.2,
+   "detail": [
+    {
+     "turn": 1,
+     "text": "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.4,
+     "synth_s": 1.019,
+     "rtf": 0.232,
+     "ttfa_s": 0.67,
+     "ttfa_audible_s": 0.67,
+     "first_piece_wait_s": 0.595,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, you seem a little tired.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.507,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.065,
+       "synth_s": 0.512,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "text": "Lahore is a long drive. What is the next major landmark you expect to see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.4,
+     "synth_s": 0.993,
+     "rtf": 0.226,
+     "ttfa_s": 0.543,
+     "ttfa_audible_s": 0.543,
+     "first_piece_wait_s": 0.481,
+     "first_frame_after_piece_s": 0.058,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Lahore is a long drive.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.395,
+       "audio_s": 1.68
+      },
+      {
+       "text": "What is the next major landmark you expect to see?",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.598,
+       "audio_s": 2.72
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "text": "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.92,
+     "synth_s": 1.335,
+     "rtf": 0.226,
+     "ttfa_s": 0.682,
+     "ttfa_audible_s": 0.682,
+     "first_piece_wait_s": 0.598,
+     "first_frame_after_piece_s": 0.063,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I notice you might be getting a",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.063,
+       "synth_s": 0.5,
+       "audio_s": 2.32
+      },
+      {
+       "text": "little tired.",
+       "words": 2,
+       "queued_s": 0.3,
+       "first_frame_s": 0.046,
+       "synth_s": 0.302,
+       "audio_s": 1.28
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.063,
+       "synth_s": 0.533,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 4,
+     "text": "Take a deep breath for me. Where are we headed next?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 2.96,
+     "synth_s": 0.683,
+     "rtf": 0.231,
+     "ttfa_s": 0.539,
+     "ttfa_audible_s": 0.539,
+     "first_piece_wait_s": 0.471,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.35,
+       "audio_s": 1.44
+      },
+      {
+       "text": "Where are we headed next?",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.333,
+       "audio_s": 1.52
+      }
+     ]
+    },
+    {
+     "turn": 5,
+     "text": "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.84,
+     "synth_s": 1.255,
+     "rtf": 0.215,
+     "ttfa_s": 0.673,
+     "ttfa_audible_s": 0.673,
+     "first_piece_wait_s": 0.608,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.509,
+       "audio_s": 2.4
+      },
+      {
+       "text": "road now.",
+       "words": 2,
+       "queued_s": 0.304,
+       "first_frame_s": 0.046,
+       "synth_s": 0.28,
+       "audio_s": 1.2
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.466,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 6,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.52,
+     "synth_s": 0.79,
+     "rtf": 0.224,
+     "ttfa_s": 0.472,
+     "ttfa_audible_s": 0.472,
+     "first_piece_wait_s": 0.4,
+     "first_frame_after_piece_s": 0.058,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.396,
+       "audio_s": 1.76
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.394,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 7,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.12,
+     "synth_s": 1.107,
+     "rtf": 0.216,
+     "ttfa_s": 0.76,
+     "ttfa_audible_s": 0.76,
+     "first_piece_wait_s": 0.676,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.576,
+       "audio_s": 2.72
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.063,
+       "synth_s": 0.531,
+       "audio_s": 2.4
+      }
+     ]
+    },
+    {
+     "turn": 8,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.44,
+     "synth_s": 1.23,
+     "rtf": 0.226,
+     "ttfa_s": 0.661,
+     "ttfa_audible_s": 0.661,
+     "first_piece_wait_s": 0.597,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.453,
+       "audio_s": 2.08
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.088,
+       "first_frame_s": 0.049,
+       "synth_s": 0.368,
+       "audio_s": 1.6
+      },
+      {
+       "text": "Take a moment to stretch your eyes.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.409,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 9,
+     "text": "That sounds like an exciting match. Which team are you rooting for right now?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.84,
+     "synth_s": 0.866,
+     "rtf": 0.226,
+     "ttfa_s": 0.562,
+     "ttfa_audible_s": 0.562,
+     "first_piece_wait_s": 0.492,
+     "first_frame_after_piece_s": 0.06,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That sounds like an exciting match.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.445,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Which team are you rooting for right now?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.421,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 10,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.68,
+     "synth_s": 1.266,
+     "rtf": 0.223,
+     "ttfa_s": 0.665,
+     "ttfa_audible_s": 0.665,
+     "first_piece_wait_s": 0.602,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.445,
+       "audio_s": 2.0
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.111,
+       "first_frame_s": 0.048,
+       "synth_s": 0.326,
+       "audio_s": 1.52
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.065,
+       "synth_s": 0.495,
+       "audio_s": 2.16
+      }
+     ]
+    },
+    {
+     "turn": 11,
+     "text": "Take a deep breath for me now. What is the next exit sign you see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.08,
+     "synth_s": 0.939,
+     "rtf": 0.23,
+     "ttfa_s": 0.613,
+     "ttfa_audible_s": 0.613,
+     "first_piece_wait_s": 0.541,
+     "first_frame_after_piece_s": 0.058,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.404,
+       "audio_s": 1.76
+      },
+      {
+       "text": "What is the next exit sign you see?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.062,
+       "synth_s": 0.535,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 12,
+     "text": "Sam, please focus on the road ahead. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.56,
+     "synth_s": 0.995,
+     "rtf": 0.218,
+     "ttfa_s": 0.696,
+     "ttfa_audible_s": 0.696,
+     "first_piece_wait_s": 0.616,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, please focus on the road ahead.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.504,
+       "audio_s": 2.32
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.491,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 13,
+     "text": "Sam, wake up now. Look straight ahead at the road.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.6,
+     "synth_s": 0.819,
+     "rtf": 0.227,
+     "ttfa_s": 0.464,
+     "ttfa_audible_s": 0.464,
+     "first_piece_wait_s": 0.401,
+     "first_frame_after_piece_s": 0.058,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.425,
+       "audio_s": 1.84
+      },
+      {
+       "text": "Look straight ahead at the road.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.394,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 14,
+     "text": "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.32,
+     "synth_s": 1.432,
+     "rtf": 0.227,
+     "ttfa_s": 0.664,
+     "ttfa_audible_s": 0.664,
+     "first_piece_wait_s": 0.604,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.548,
+       "audio_s": 2.48
+      },
+      {
+       "text": "road right now.",
+       "words": 3,
+       "queued_s": 0.281,
+       "first_frame_s": 0.049,
+       "synth_s": 0.331,
+       "audio_s": 1.36
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.553,
+       "audio_s": 2.48
+      }
+     ]
+    },
+    {
+     "turn": 15,
+     "text": "Hey Sam, I notice you seem a little tired. Take a moment to stretch your neck.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.72,
+     "synth_s": 1.081,
+     "rtf": 0.229,
+     "ttfa_s": 0.67,
+     "ttfa_audible_s": 0.67,
+     "first_piece_wait_s": 0.602,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, I notice you seem a little",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.453,
+       "audio_s": 2.08
+      },
+      {
+       "text": "tired.",
+       "words": 1,
+       "queued_s": 0.317,
+       "first_frame_s": 0.048,
+       "synth_s": 0.266,
+       "audio_s": 1.04
+      },
+      {
+       "text": "Take a moment to stretch your neck.",
+       "words": 7,
+       "queued_s": 0.034,
+       "first_frame_s": 0.052,
+       "synth_s": 0.362,
+       "audio_s": 1.6
+      }
+     ]
+    },
+    {
+     "turn": 16,
+     "text": "That blue truck looks interesting. What is the next turnoff on your route?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.68,
+     "synth_s": 0.8,
+     "rtf": 0.217,
+     "ttfa_s": 0.468,
+     "ttfa_audible_s": 0.468,
+     "first_piece_wait_s": 0.403,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That blue truck looks interesting.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.386,
+       "audio_s": 1.76
+      },
+      {
+       "text": "What is the next turnoff on your route?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.414,
+       "audio_s": 1.92
+      }
+     ]
+    },
+    {
+     "turn": 17,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.84,
+     "synth_s": 0.853,
+     "rtf": 0.222,
+     "ttfa_s": 0.475,
+     "ttfa_audible_s": 0.475,
+     "first_piece_wait_s": 0.402,
+     "first_frame_after_piece_s": 0.054,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.45,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.049,
+       "synth_s": 0.403,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 18,
+     "text": "Sam, focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.8,
+     "synth_s": 1.072,
+     "rtf": 0.223,
+     "ttfa_s": 1.092,
+     "ttfa_audible_s": 1.092,
+     "first_piece_wait_s": 1.034,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, focus on the road right now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.515,
+       "audio_s": 2.4
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.557,
+       "audio_s": 2.4
+      }
+     ]
+    },
+    {
+     "turn": 19,
+     "text": "Sam, you need to pay attention. Pull over safely to the shoulder now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.24,
+     "synth_s": 0.955,
+     "rtf": 0.225,
+     "ttfa_s": 0.778,
+     "ttfa_audible_s": 0.778,
+     "first_piece_wait_s": 0.702,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, you need to pay attention.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.442,
+       "audio_s": 2.08
+      },
+      {
+       "text": "Pull over safely to the shoulder now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.513,
+       "audio_s": 2.16
+      }
+     ]
+    },
+    {
+     "turn": 20,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.52,
+     "synth_s": 0.8,
+     "rtf": 0.227,
+     "ttfa_s": 0.494,
+     "ttfa_audible_s": 0.494,
+     "first_piece_wait_s": 0.422,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.418,
+       "audio_s": 1.76
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.382,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 21,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.32,
+     "synth_s": 0.937,
+     "rtf": 0.217,
+     "ttfa_s": 0.991,
+     "ttfa_audible_s": 0.991,
+     "first_piece_wait_s": 0.92,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.431,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.063,
+       "synth_s": 0.506,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 22,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.52,
+     "synth_s": 0.791,
+     "rtf": 0.225,
+     "ttfa_s": 0.472,
+     "ttfa_audible_s": 0.472,
+     "first_piece_wait_s": 0.401,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.398,
+       "audio_s": 1.76
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.393,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 23,
+     "text": "The motorway service area is coming up soon. Tell me what you see right now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.92,
+     "synth_s": 0.848,
+     "rtf": 0.216,
+     "ttfa_s": 0.689,
+     "ttfa_audible_s": 0.689,
+     "first_piece_wait_s": 0.619,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "The motorway service area is coming up soon.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.518,
+       "audio_s": 2.4
+      },
+      {
+       "text": "Tell me what you see right now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.049,
+       "synth_s": 0.33,
+       "audio_s": 1.52
+      }
+     ]
+    }
+   ]
+  },
+  "4 P-cores (0,2,4,6), 2 threads, prebuffer 320 ms": {
+   "turns": 23,
+   "prebuffer_ms": 320,
+   "ttfa_p50": 0.722,
+   "ttfa_p95": 1.036,
+   "first_piece_wait_p50": 0.597,
+   "first_frame_after_piece_p50": 0.057,
+   "rtf_mean": 0.231,
+   "underrun_turns": 0,
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "starved_turns": 0,
+   "starved_s": 0.0,
+   "audio_s": 103.0,
+   "detail": [
+    {
+     "turn": 1,
+     "text": "Hey Sam, you seem a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.16,
+     "synth_s": 0.971,
+     "rtf": 0.233,
+     "ttfa_s": 0.721,
+     "ttfa_audible_s": 0.721,
+     "first_piece_wait_s": 0.596,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, you seem a little tired.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.45,
+       "audio_s": 1.92
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.521,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "text": "Lahore is a long drive. What is the next major landmark you expect to see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.4,
+     "synth_s": 1.06,
+     "rtf": 0.241,
+     "ttfa_s": 0.615,
+     "ttfa_audible_s": 0.615,
+     "first_piece_wait_s": 0.481,
+     "first_frame_after_piece_s": 0.063,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Lahore is a long drive.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.063,
+       "synth_s": 0.44,
+       "audio_s": 1.76
+      },
+      {
+       "text": "What is the next major landmark you expect to see?",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.62,
+       "audio_s": 2.64
+      }
+     ]
+    },
+    {
+     "turn": 3,
+     "text": "Sam, I notice you might be getting a little tired. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.0,
+     "synth_s": 1.431,
+     "rtf": 0.239,
+     "ttfa_s": 0.722,
+     "ttfa_audible_s": 0.722,
+     "first_piece_wait_s": 0.598,
+     "first_frame_after_piece_s": 0.063,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I notice you might be getting a",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.063,
+       "synth_s": 0.563,
+       "audio_s": 2.4
+      },
+      {
+       "text": "little tired.",
+       "words": 2,
+       "queued_s": 0.363,
+       "first_frame_s": 0.048,
+       "synth_s": 0.308,
+       "audio_s": 1.28
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.062,
+       "synth_s": 0.56,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 4,
+     "text": "Take a deep breath for me. Where are we headed next?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.2,
+     "synth_s": 0.725,
+     "rtf": 0.227,
+     "ttfa_s": 0.585,
+     "ttfa_audible_s": 0.585,
+     "first_piece_wait_s": 0.47,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.372,
+       "audio_s": 1.68
+      },
+      {
+       "text": "Where are we headed next?",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.052,
+       "synth_s": 0.353,
+       "audio_s": 1.52
+      }
+     ]
+    },
+    {
+     "turn": 5,
+     "text": "Sam, I need you to focus on the road now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.24,
+     "synth_s": 1.406,
+     "rtf": 0.225,
+     "ttfa_s": 0.748,
+     "ttfa_audible_s": 0.748,
+     "first_piece_wait_s": 0.608,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.608,
+       "audio_s": 2.64
+      },
+      {
+       "text": "road now.",
+       "words": 2,
+       "queued_s": 0.403,
+       "first_frame_s": 0.044,
+       "synth_s": 0.299,
+       "audio_s": 1.28
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.06,
+       "synth_s": 0.499,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 6,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.84,
+     "synth_s": 0.847,
+     "rtf": 0.221,
+     "ttfa_s": 0.513,
+     "ttfa_audible_s": 0.513,
+     "first_piece_wait_s": 0.399,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.439,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.051,
+       "synth_s": 0.408,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 7,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.88,
+     "synth_s": 1.075,
+     "rtf": 0.22,
+     "ttfa_s": 0.827,
+     "ttfa_audible_s": 0.827,
+     "first_piece_wait_s": 0.677,
+     "first_frame_after_piece_s": 0.058,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.565,
+       "audio_s": 2.56
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.51,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 8,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your eyes.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 5.44,
+     "synth_s": 1.204,
+     "rtf": 0.221,
+     "ttfa_s": 0.728,
+     "ttfa_audible_s": 0.728,
+     "first_piece_wait_s": 0.597,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.45,
+       "audio_s": 2.0
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.086,
+       "first_frame_s": 0.049,
+       "synth_s": 0.329,
+       "audio_s": 1.52
+      },
+      {
+       "text": "Take a moment to stretch your eyes.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.062,
+       "synth_s": 0.425,
+       "audio_s": 1.92
+      }
+     ]
+    },
+    {
+     "turn": 9,
+     "text": "That sounds like an exciting match. Which team are you rooting for right now?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.16,
+     "synth_s": 0.936,
+     "rtf": 0.225,
+     "ttfa_s": 0.615,
+     "ttfa_audible_s": 0.615,
+     "first_piece_wait_s": 0.493,
+     "first_frame_after_piece_s": 0.062,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That sounds like an exciting match.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.062,
+       "synth_s": 0.484,
+       "audio_s": 2.08
+      },
+      {
+       "text": "Which team are you rooting for right now?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.063,
+       "synth_s": 0.452,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 10,
+     "text": "Hey Sam, it seems like you might be getting a little sleepy. Let's take a quick break when you have a moment.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.16,
+     "synth_s": 1.434,
+     "rtf": 0.233,
+     "ttfa_s": 0.747,
+     "ttfa_audible_s": 0.747,
+     "first_piece_wait_s": 0.602,
+     "first_frame_after_piece_s": 0.058,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, it seems like you might be",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.566,
+       "audio_s": 2.32
+      },
+      {
+       "text": "getting a little sleepy.",
+       "words": 4,
+       "queued_s": 0.231,
+       "first_frame_s": 0.049,
+       "synth_s": 0.343,
+       "audio_s": 1.52
+      },
+      {
+       "text": "Let's take a quick break when you have a moment.",
+       "words": 10,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.525,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 11,
+     "text": "Take a deep breath for me now. What is the next exit sign you see?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.68,
+     "synth_s": 0.834,
+     "rtf": 0.227,
+     "ttfa_s": 0.683,
+     "ttfa_audible_s": 0.683,
+     "first_piece_wait_s": 0.539,
+     "first_frame_after_piece_s": 0.053,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Take a deep breath for me now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.053,
+       "synth_s": 0.392,
+       "audio_s": 1.68
+      },
+      {
+       "text": "What is the next exit sign you see?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.442,
+       "audio_s": 2.0
+      }
+     ]
+    },
+    {
+     "turn": 12,
+     "text": "Sam, please focus on the road ahead. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.72,
+     "synth_s": 1.112,
+     "rtf": 0.236,
+     "ttfa_s": 0.754,
+     "ttfa_audible_s": 0.754,
+     "first_piece_wait_s": 0.615,
+     "first_frame_after_piece_s": 0.058,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, please focus on the road ahead.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.609,
+       "audio_s": 2.48
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.503,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 13,
+     "text": "Sam, wake up now. Look straight ahead at the road.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.52,
+     "synth_s": 0.804,
+     "rtf": 0.228,
+     "ttfa_s": 0.524,
+     "ttfa_audible_s": 0.524,
+     "first_piece_wait_s": 0.401,
+     "first_frame_after_piece_s": 0.053,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.053,
+       "synth_s": 0.438,
+       "audio_s": 1.92
+      },
+      {
+       "text": "Look straight ahead at the road.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.05,
+       "synth_s": 0.366,
+       "audio_s": 1.6
+      }
+     ]
+    },
+    {
+     "turn": 14,
+     "text": "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 6.16,
+     "synth_s": 1.482,
+     "rtf": 0.241,
+     "ttfa_s": 0.736,
+     "ttfa_audible_s": 0.736,
+     "first_piece_wait_s": 0.603,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus on the",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.623,
+       "audio_s": 2.64
+      },
+      {
+       "text": "road right now.",
+       "words": 3,
+       "queued_s": 0.355,
+       "first_frame_s": 0.054,
+       "synth_s": 0.306,
+       "audio_s": 1.2
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.063,
+       "synth_s": 0.553,
+       "audio_s": 2.32
+      }
+     ]
+    },
+    {
+     "turn": 15,
+     "text": "Hey Sam, I notice you seem a little tired. Take a moment to stretch your neck.",
+     "pieces": 3,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.8,
+     "synth_s": 1.189,
+     "rtf": 0.248,
+     "ttfa_s": 0.763,
+     "ttfa_audible_s": 0.763,
+     "first_piece_wait_s": 0.602,
+     "first_frame_after_piece_s": 0.073,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Hey Sam, I notice you seem a little",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.073,
+       "synth_s": 0.505,
+       "audio_s": 2.08
+      },
+      {
+       "text": "tired.",
+       "words": 1,
+       "queued_s": 0.369,
+       "first_frame_s": 0.052,
+       "synth_s": 0.276,
+       "audio_s": 1.12
+      },
+      {
+       "text": "Take a moment to stretch your neck.",
+       "words": 7,
+       "queued_s": 0.094,
+       "first_frame_s": 0.056,
+       "synth_s": 0.408,
+       "audio_s": 1.6
+      }
+     ]
+    },
+    {
+     "turn": 16,
+     "text": "That blue truck looks interesting. What is the next turnoff on your route?",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.6,
+     "synth_s": 0.874,
+     "rtf": 0.243,
+     "ttfa_s": 0.555,
+     "ttfa_audible_s": 0.555,
+     "first_piece_wait_s": 0.403,
+     "first_frame_after_piece_s": 0.056,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "That blue truck looks interesting.",
+       "words": 5,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.465,
+       "audio_s": 1.84
+      },
+      {
+       "text": "What is the next turnoff on your route?",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.409,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 17,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.76,
+     "synth_s": 0.857,
+     "rtf": 0.228,
+     "ttfa_s": 0.515,
+     "ttfa_audible_s": 0.515,
+     "first_piece_wait_s": 0.403,
+     "first_frame_after_piece_s": 0.053,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.053,
+       "synth_s": 0.421,
+       "audio_s": 1.92
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.053,
+       "synth_s": 0.436,
+       "audio_s": 1.84
+      }
+     ]
+    },
+    {
+     "turn": 18,
+     "text": "Sam, focus on the road right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.24,
+     "synth_s": 0.96,
+     "rtf": 0.226,
+     "ttfa_s": 1.151,
+     "ttfa_audible_s": 1.151,
+     "first_piece_wait_s": 1.033,
+     "first_frame_after_piece_s": 0.055,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, focus on the road right now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.055,
+       "synth_s": 0.455,
+       "audio_s": 2.0
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.062,
+       "synth_s": 0.505,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 19,
+     "text": "Sam, you need to pay attention. Pull over safely to the shoulder now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.24,
+     "synth_s": 0.984,
+     "rtf": 0.232,
+     "ttfa_s": 0.829,
+     "ttfa_audible_s": 0.829,
+     "first_piece_wait_s": 0.703,
+     "first_frame_after_piece_s": 0.057,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, you need to pay attention.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.057,
+       "synth_s": 0.496,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Pull over safely to the shoulder now.",
+       "words": 7,
+       "queued_s": 0.0,
+       "first_frame_s": 0.056,
+       "synth_s": 0.488,
+       "audio_s": 2.08
+      }
+     ]
+    },
+    {
+     "turn": 20,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.84,
+     "synth_s": 0.906,
+     "rtf": 0.236,
+     "ttfa_s": 0.543,
+     "ttfa_audible_s": 0.543,
+     "first_piece_wait_s": 0.422,
+     "first_frame_after_piece_s": 0.05,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.05,
+       "synth_s": 0.496,
+       "audio_s": 2.08
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.051,
+       "synth_s": 0.41,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 21,
+     "text": "Sam, I need you to focus right now. Tell me what you see directly in front of the car.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.4,
+     "synth_s": 1.004,
+     "rtf": 0.228,
+     "ttfa_s": 1.036,
+     "ttfa_audible_s": 1.036,
+     "first_piece_wait_s": 0.919,
+     "first_frame_after_piece_s": 0.054,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, I need you to focus right now.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.496,
+       "audio_s": 2.16
+      },
+      {
+       "text": "Tell me what you see directly in front of the car.",
+       "words": 11,
+       "queued_s": 0.0,
+       "first_frame_s": 0.058,
+       "synth_s": 0.508,
+       "audio_s": 2.24
+      }
+     ]
+    },
+    {
+     "turn": 22,
+     "text": "Sam, wake up now. Look at the road ahead immediately.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 3.6,
+     "synth_s": 0.812,
+     "rtf": 0.226,
+     "ttfa_s": 0.524,
+     "ttfa_audible_s": 0.524,
+     "first_piece_wait_s": 0.399,
+     "first_frame_after_piece_s": 0.059,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "Sam, wake up now.",
+       "words": 4,
+       "queued_s": 0.0,
+       "first_frame_s": 0.059,
+       "synth_s": 0.422,
+       "audio_s": 1.84
+      },
+      {
+       "text": "Look at the road ahead immediately.",
+       "words": 6,
+       "queued_s": 0.0,
+       "first_frame_s": 0.054,
+       "synth_s": 0.39,
+       "audio_s": 1.76
+      }
+     ]
+    },
+    {
+     "turn": 23,
+     "text": "The motorway service area is coming up soon. Tell me what you see right now.",
+     "pieces": 2,
+     "cancelled": false,
+     "queued_behind": false,
+     "audio_s": 4.0,
+     "synth_s": 0.91,
+     "rtf": 0.228,
+     "ttfa_s": 0.743,
+     "ttfa_audible_s": 0.743,
+     "first_piece_wait_s": 0.62,
+     "first_frame_after_piece_s": 0.061,
+     "underruns": 0,
+     "underrun_s": 0.0,
+     "starved": 0,
+     "starved_s": 0.0,
+     "piece_detail": [
+      {
+       "text": "The motorway service area is coming up soon.",
+       "words": 8,
+       "queued_s": 0.0,
+       "first_frame_s": 0.061,
+       "synth_s": 0.561,
+       "audio_s": 2.4
+      },
+      {
+       "text": "Tell me what you see right now.",
+       "words": 7,
+       "queued_s": 0.022,
+       "first_frame_s": 0.05,
+       "synth_s": 0.349,
+       "audio_s": 1.6
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -16,7 +16,7 @@ import numpy as np
 
 from ..bus import Bus
 from .emotion import EmotionClassifier
-from .vad import SR, make_segmenter
+from .vad import END_SILENCE_S, SR, make_segmenter
 
 BLOCK_S = 0.05      # mic callback block (50 ms)
 ECHO_TAIL_S = 0.3   # keep the mic muted this long after the companion stops talking (room echo)
@@ -66,8 +66,18 @@ class Transcriber:
 class SpeechListener:
     def __init__(self, bus: Bus, loop: asyncio.AbstractEventLoop, arbiter, session,
                  model_dir: str, emotion: EmotionClassifier, num_threads: int = 2,
-                 vad_model: str = "", vad_threshold: float = 0.5):
+                 vad_model: str = "", vad_threshold: float = 0.5, source: str = "device",
+                 audio_queue_s: float = 30.0):
+        if source not in ("device", "stream"):
+            raise ValueError(f"mic source must be 'device' or 'stream', got '{source}'")
         self.bus, self.loop, self.arbiter, self.session = bus, loop, arbiter, session
+        self.source = source
+        # bounded: if transcription falls far behind, the oldest audio goes, never the memory
+        self._queue_blocks = max(1, int(audio_queue_s / BLOCK_S))
+        self._stream_q: queue.Queue = queue.Queue(maxsize=self._queue_blocks)
+        self.dropped_audio_s = 0.0
+        self._pending = np.zeros(0, np.float32)
+        self.dropped_samples = 0   # streamed audio that arrived while not listening
         self.model_dir, self.num_threads = model_dir, num_threads
         self.vad_model, self.vad_threshold = vad_model, vad_threshold
         self.emotion = emotion
@@ -123,12 +133,17 @@ class SpeechListener:
             self._set_status("no model")
             _log(f"[stt] disabled: {e}")
             return
+        if self.source == "stream":
+            self._set_status("listening")
+            _log("[stt] listening (streamed audio on /ws/audio)")
+            self._loop(self._stream_q)
+            return
         try:
             import sounddevice as sd
-            q: queue.Queue = queue.Queue()
+            q: queue.Queue = queue.Queue(maxsize=self._queue_blocks)
 
             def cb(indata, frames, t, status):
-                q.put((indata[:, 0].copy(), self._muted()))
+                self._put_latest(q, (indata[:, 0].copy(), self._muted()))
 
             with sd.InputStream(samplerate=SR, channels=1, dtype="float32",
                                 blocksize=int(SR * BLOCK_S), callback=cb):
@@ -139,9 +154,40 @@ class SpeechListener:
             self._set_status("no mic")
             _log(f"[stt] microphone unavailable: {e}")
 
+    def feed(self, samples: np.ndarray) -> None:
+        """Streamed-audio input (mic_source='stream'): 16 kHz mono float32 in any chunk size.
+        Re-blocked to the mic's 50 ms blocks, and each block gets the echo-guard 'muted' flag
+        when it arrives, exactly as the microphone callback does at capture time. Audio sent
+        before the listener is ready is dropped, like sound before a mic is opened."""
+        if self.source != "stream":
+            raise RuntimeError("feed() is only for mic_source='stream'")
+        x = np.asarray(samples, dtype=np.float32).reshape(-1)
+        if self.status != "listening":
+            self.dropped_samples += x.size
+            return
+        buf = np.concatenate([self._pending, x])
+        block = int(SR * BLOCK_S)
+        n = buf.size // block * block
+        for i in range(0, n, block):
+            self._put_latest(self._stream_q, (buf[i:i + block], self._muted()))
+        self._pending = buf[n:]
+
+    def _put_latest(self, q: queue.Queue, item) -> None:
+        """Never blocks the audio callback: a full queue loses its oldest block."""
+        while True:
+            try:
+                q.put_nowait(item)
+                return
+            except queue.Full:
+                try:
+                    q.get_nowait()
+                    self.dropped_audio_s += BLOCK_S
+                except queue.Empty:
+                    pass
+
     def _loop(self, q: queue.Queue) -> None:
         """Feed unmuted audio to the VAD; transcribe each utterance it completes."""
-        was_muted = False
+        was_muted, heard = False, False
         while not self._stop.is_set():
             try:
                 chunk, muted = q.get(timeout=0.2)
@@ -153,7 +199,12 @@ class SpeechListener:
                 was_muted = True
                 continue
             was_muted = False
-            for utterance in self.segmenter.accept(chunk):
+            utterances = self.segmenter.accept(chunk)
+            now_heard = bool(getattr(self.segmenter, "speaking", False))
+            if now_heard != heard:                 # the driver started / stopped talking
+                heard = now_heard
+                self._publish("vad", dict(speaking=heard, ts=time.time()))
+            for utterance in utterances:
                 self._handle(utterance)
 
     def _handle(self, audio: np.ndarray) -> None:
@@ -167,8 +218,13 @@ class SpeechListener:
         if not text:
             return
         emo = self.emotion.classify(audio, SR)
+        audio_s = len(audio) / SR
+        # the VAD closes an utterance after END_SILENCE_S of silence, so speech started about
+        # this long before transcription began (used to time the driver's replies)
         self._publish("speech", dict(text=text, lang=ASR_LANG, emotion=emo, source="voice",
-                                     ts=time.time()))
+                                     ts=time.time(), audio_s=round(audio_s, 2),
+                                     speech_start_ts=round(t0 - END_SILENCE_S - audio_s, 3),
+                                     stt_s=round(dt, 3)))
         _log(f"[stt] {len(audio) / SR:.1f}s audio -> {dt * 1000:.0f} ms, lang={ASR_LANG}: {text}")
 
 

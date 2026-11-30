@@ -1,0 +1,174 @@
+import { Theme } from "theme.slint";
+
+// A rounded text button with hover and press feedback.
+export component PillButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> enabled: true;
+    in property <bool> primary;
+    callback clicked();
+
+    height: 52px;
+    min-width: 140px;
+    border-radius: self.height / 2;
+    background: !root.enabled ? Theme.card
+        : touch.pressed ? (root.primary ? Theme.accent.darker(0.3) : #ffffff26)
+        : touch.has-hover ? (root.primary ? Theme.accent.brighter(0.1) : #ffffff1a)
+        : (root.primary ? Theme.accent : Theme.card);
+    border-width: 1px;
+    border-color: root.primary ? transparent : Theme.card-border;
+    animate background { duration: 150ms; }
+    accessible-role: button;
+    accessible-label: root.text;
+
+    HorizontalLayout {
+        padding-left: 28px;
+        padding-right: 28px;
+        Text {
+            text: root.text;
+            color: !root.enabled ? Theme.faint : root.primary ? Theme.bg : Theme.ink;
+            font-size: Theme.font-small + 2px;
+            font-weight: 600;
+            vertical-alignment: center;
+            horizontal-alignment: center;
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? pointer : default;
+        clicked => { root.clicked(); }
+    }
+}
+
+// A round icon button; the icon is an SVG path in a 24x24 view box.
+export component IconButton inherits Rectangle {
+    in property <string> icon;
+    in property <string> label;
+    in property <length> size: 52px;
+    in property <color> tint: Theme.ink;
+    callback clicked();
+
+    width: root.size;
+    height: root.size;
+    border-radius: root.size / 2;
+    background: touch.pressed ? #ffffff2e : touch.has-hover ? #ffffff1c : Theme.card;
+    border-width: 1px;
+    border-color: Theme.card-border;
+    animate background { duration: 150ms; }
+    accessible-role: button;
+    accessible-label: root.label;
+
+    Path {
+        width: root.size * 0.46;
+        height: root.size * 0.46;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        commands: root.icon;
+        stroke: root.tint;
+        stroke-width: 2px;
+        stroke-line-cap: round;
+        stroke-line-join: round;
+    }
+
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+}
+
+export global Icons {
+    out property <string> pulse: "M3 12 H7 L10 4 L14 20 L17 12 H21";
+    out property <string> gear: "M12 8.5 A3.5 3.5 0 1 0 12 15.5 A3.5 3.5 0 1 0 12 8.5 M12 2 V5 M12 19 V22 M2 12 H5 M19 12 H22 M4.9 4.9 L7 7 M17 17 L19.1 19.1 M19.1 4.9 L17 7 M7 17 L4.9 19.1";
+    out property <string> close: "M6 6 L18 18 M18 6 L6 18";
+    out property <string> back: "M15 5 L8 12 L15 19";
+    out property <string> chart: "M4 20 V10 M10 20 V4 M16 20 V13 M22 20 H2";
+}
+
+// A small status chip: dim until `on`.
+export component Chip inherits Rectangle {
+    in property <string> text;
+    in property <bool> on;
+    height: 34px;
+    border-radius: 17px;
+    background: root.on ? Theme.ok.transparentize(0.82) : Theme.card;
+    border-width: 1px;
+    border-color: root.on ? Theme.ok.transparentize(0.4) : Theme.card-border;
+    animate background, border-color { duration: 200ms; }
+
+    HorizontalLayout {
+        padding-left: 14px;
+        padding-right: 14px;
+        spacing: 8px;
+        Rectangle {
+            width: 8px;
+            height: 8px;
+            y: (parent.height - self.height) / 2;
+            border-radius: 4px;
+            background: root.on ? Theme.ok : Theme.faint;
+        }
+        Text {
+            text: root.text;
+            color: root.on ? Theme.ink : Theme.dim;
+            font-size: Theme.font-small;
+            vertical-alignment: center;
+        }
+    }
+}
+
+// A titled panel for the monitoring screen.
+export component Card inherits Rectangle {
+    in property <string> title;
+    background: Theme.card;
+    border-radius: Theme.radius;
+    border-width: 1px;
+    border-color: Theme.card-border;
+
+    VerticalLayout {
+        padding: Theme.gap;
+        spacing: Theme.gap-small;
+        Text {
+            text: root.title;
+            color: Theme.dim;
+            font-size: Theme.font-tiny;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+        @children
+    }
+}
+
+// One labelled probability bar (0..1).
+export component ProbBar inherits HorizontalLayout {
+    in property <string> label;
+    in property <float> value;
+    in property <color> tint: Theme.accent;
+    spacing: Theme.gap-small;
+
+    Text {
+        text: root.label;
+        width: 110px;
+        color: Theme.dim;
+        font-size: Theme.font-small;
+        vertical-alignment: center;
+    }
+    Rectangle {
+        height: 12px;
+        border-radius: 6px;
+        background: Theme.faint;
+        Rectangle {
+            x: 0;
+            width: parent.width * max(0, min(1, root.value));
+            height: parent.height;
+            border-radius: 6px;
+            background: root.tint;              // no animation: values arrive 10x a second already
+        }
+    }
+    Text {
+        text: round(root.value * 100) + " %";
+        width: 52px;
+        color: Theme.ink;
+        font-size: Theme.font-small;
+        horizontal-alignment: right;
+        vertical-alignment: center;
+    }
+}

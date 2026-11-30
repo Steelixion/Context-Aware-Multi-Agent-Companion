@@ -1,0 +1,701 @@
+{
+ "hardware": "Windows 11 AMD64: 13th Gen Intel(R) Core(TM) i5-13420H, 12/12 usable logical CPUs, 8 physical cores, SMT on, 8 P + 4 E logical CPUs; RAM 4380/16013 MB free; GPU: NVIDIA GeForce RTX 4050 Laptop GPU (discrete); Intel(R) UHD Graphics (integrated)",
+ "part_a": {
+  "winit-skia": {
+   "cockpit idle": {
+    "lazy": {
+     "fps_mean": 0,
+     "fps_samples": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cpu": 6.7,
+     "rss_mb": 215.1,
+     "renderer_line": "Slint: Build config: release; Backend: Skia renderer (skia backend wgpu; surface: 32 bpp)"
+    },
+    "full": {
+     "fps_mean": 138,
+     "fps_samples": [
+      138
+     ],
+     "cpu": 58.6,
+     "rss_mb": 175.2,
+     "renderer_line": "Slint: Build config: release; Backend: Skia renderer (skia backend wgpu; surface: 32 bpp)",
+     "frame_ms": 7.25
+    }
+   },
+   "cockpit listening (ripples)": {
+    "lazy": {
+     "fps_mean": 29.4,
+     "fps_samples": [
+      29,
+      30,
+      29,
+      30,
+      29
+     ],
+     "cpu": 28.0,
+     "rss_mb": 212.9,
+     "renderer_line": "Slint: Build config: release; Backend: Skia renderer (skia backend wgpu; surface: 32 bpp)"
+    },
+    "full": {
+     "fps_mean": 136.7,
+     "fps_samples": [
+      137,
+      134,
+      139
+     ],
+     "cpu": 49.9,
+     "rss_mb": 212.0,
+     "renderer_line": "Slint: Build config: release; Backend: Skia renderer (skia backend wgpu; surface: 32 bpp)",
+     "frame_ms": 7.32
+    }
+   },
+   "cockpit alert (pulse)": {
+    "lazy": {
+     "fps_mean": 29.6,
+     "fps_samples": [
+      30,
+      29,
+      30,
+      29,
+      30
+     ],
+     "cpu": 12.9,
+     "rss_mb": 213.7,
+     "renderer_line": "Slint: Build config: release; Backend: Skia renderer (skia backend wgpu; surface: 32 bpp)"
+    },
+    "full": {
+     "fps_mean": 123,
+     "fps_samples": [
+      129,
+      106,
+      134
+     ],
+     "cpu": 51.7,
+     "rss_mb": 211.6,
+     "renderer_line": "Slint: Build config: release; Backend: Skia renderer (skia backend wgpu; surface: 32 bpp)",
+     "frame_ms": 8.13
+    }
+   },
+   "alignment, live camera": {
+    "lazy": {
+     "fps_mean": 7.6,
+     "fps_samples": [
+      8,
+      7,
+      8,
+      7,
+      8
+     ],
+     "cpu": 8.3,
+     "rss_mb": 265.8,
+     "renderer_line": "Slint: Build config: release; Backend: Skia renderer (skia backend wgpu; surface: 32 bpp)"
+    },
+    "full": {
+     "fps_mean": 144,
+     "fps_samples": [
+      144,
+      144,
+      144
+     ],
+     "cpu": 37.1,
+     "rss_mb": 245.8,
+     "renderer_line": "Slint: Build config: release; Backend: Skia renderer (skia backend wgpu; surface: 32 bpp)",
+     "frame_ms": 6.94
+    }
+   },
+   "monitoring, live camera + values": {
+    "lazy": {
+     "fps_mean": 17.6,
+     "fps_samples": [
+      18,
+      17,
+      18,
+      17,
+      18
+     ],
+     "cpu": 16.5,
+     "rss_mb": 265.8,
+     "renderer_line": "Slint: Build config: release; Backend: Skia renderer (skia backend wgpu; surface: 32 bpp)"
+    },
+    "full": {
+     "fps_mean": 126.7,
+     "fps_samples": [
+      129,
+      126,
+      125
+     ],
+     "cpu": 59.8,
+     "rss_mb": 260.1,
+     "renderer_line": "Slint: Build config: release; Backend: Skia renderer (skia backend wgpu; surface: 32 bpp)",
+     "frame_ms": 7.89
+    }
+   }
+  },
+  "winit-femtovg": {
+   "cockpit idle": {
+    "lazy": {
+     "fps_mean": 0,
+     "fps_samples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cpu": 1.3,
+     "rss_mb": 154.4,
+     "renderer_line": "Slint: Build config: release; Backend: FemtoVG renderer with OpenGL backend"
+    },
+    "full": {
+     "fps_mean": 97,
+     "fps_samples": [
+      80,
+      98,
+      110,
+      100
+     ],
+     "cpu": 28.4,
+     "rss_mb": 152.2,
+     "renderer_line": "Slint: Build config: release; Backend: FemtoVG renderer with OpenGL backend",
+     "frame_ms": 10.31
+    }
+   },
+   "cockpit listening (ripples)": {
+    "lazy": {
+     "fps_mean": 29.5,
+     "fps_samples": [
+      29,
+      30,
+      29,
+      30,
+      29,
+      30
+     ],
+     "cpu": 9.5,
+     "rss_mb": 154.6,
+     "renderer_line": "Slint: Build config: release; Backend: FemtoVG renderer with OpenGL backend"
+    },
+    "full": {
+     "fps_mean": 142.2,
+     "fps_samples": [
+      142,
+      142,
+      143,
+      142
+     ],
+     "cpu": 45.5,
+     "rss_mb": 153.6,
+     "renderer_line": "Slint: Build config: release; Backend: FemtoVG renderer with OpenGL backend",
+     "frame_ms": 7.03
+    }
+   },
+   "cockpit alert (pulse)": {
+    "lazy": {
+     "fps_mean": 29.5,
+     "fps_samples": [
+      29,
+      30,
+      29,
+      30,
+      30,
+      29
+     ],
+     "cpu": 22.1,
+     "rss_mb": 218.4,
+     "renderer_line": "Slint: Build config: release; Backend: FemtoVG renderer with OpenGL backend"
+    },
+    "full": {
+     "fps_mean": 119.5,
+     "fps_samples": [
+      86,
+      130,
+      132,
+      130
+     ],
+     "cpu": 55.1,
+     "rss_mb": 206.0,
+     "renderer_line": "Slint: Build config: release; Backend: FemtoVG renderer with OpenGL backend",
+     "frame_ms": 8.37
+    }
+   },
+   "alignment, live camera": {
+    "lazy": {
+     "fps_mean": 7.5,
+     "fps_samples": [
+      8,
+      7,
+      8,
+      7,
+      8,
+      7
+     ],
+     "cpu": 5.8,
+     "rss_mb": 219.0,
+     "renderer_line": "Slint: Build config: release; Backend: FemtoVG renderer with OpenGL backend"
+    },
+    "full": {
+     "fps_mean": 126.5,
+     "fps_samples": [
+      90,
+      139,
+      140,
+      137
+     ],
+     "cpu": 43.6,
+     "rss_mb": 218.5,
+     "renderer_line": "Slint: Build config: release; Backend: FemtoVG renderer with OpenGL backend",
+     "frame_ms": 7.91
+    }
+   },
+   "monitoring, live camera + values": {
+    "lazy": {
+     "fps_mean": 17.5,
+     "fps_samples": [
+      18,
+      17,
+      18,
+      17,
+      18,
+      17
+     ],
+     "cpu": 16.1,
+     "rss_mb": 221.0,
+     "renderer_line": "Slint: Build config: release; Backend: FemtoVG renderer with OpenGL backend"
+    },
+    "full": {
+     "fps_mean": 126,
+     "fps_samples": [
+      134,
+      132,
+      120,
+      118
+     ],
+     "cpu": 66.1,
+     "rss_mb": 219.0,
+     "renderer_line": "Slint: Build config: release; Backend: FemtoVG renderer with OpenGL backend",
+     "frame_ms": 7.94
+    }
+   }
+  },
+  "winit-software": {
+   "cockpit idle": {
+    "lazy": {
+     "fps_mean": 0,
+     "fps_samples": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "cpu": 0.0,
+     "rss_mb": 79.0,
+     "renderer_line": "Slint: Build config: release; Backend: software"
+    },
+    "full": {
+     "fps_mean": 23.4,
+     "fps_samples": [
+      34,
+      36,
+      16,
+      15,
+      16
+     ],
+     "cpu": 94.7,
+     "rss_mb": 78.7,
+     "renderer_line": "Slint: Build config: release; Backend: software",
+     "frame_ms": 42.74
+    }
+   },
+   "cockpit listening (ripples)": {
+    "lazy": {
+     "fps_mean": 29.5,
+     "fps_samples": [
+      30,
+      29,
+      30,
+      29,
+      30,
+      29
+     ],
+     "cpu": 25.5,
+     "rss_mb": 78.7,
+     "renderer_line": "Slint: Build config: release; Backend: software"
+    },
+    "full": {
+     "fps_mean": 15.4,
+     "fps_samples": [
+      15,
+      15,
+      16,
+      15,
+      16
+     ],
+     "cpu": 93.9,
+     "rss_mb": 78.4,
+     "renderer_line": "Slint: Build config: release; Backend: software",
+     "frame_ms": 64.94
+    }
+   },
+   "cockpit alert (pulse)": {
+    "lazy": {
+     "fps_mean": 29.5,
+     "fps_samples": [
+      29,
+      30,
+      29,
+      30,
+      29,
+      30
+     ],
+     "cpu": 22.5,
+     "rss_mb": 78.8,
+     "renderer_line": "Slint: Build config: release; Backend: software"
+    },
+    "full": {
+     "fps_mean": 16.6,
+     "fps_samples": [
+      24,
+      15,
+      15,
+      14,
+      15
+     ],
+     "cpu": 92.7,
+     "rss_mb": 78.4,
+     "renderer_line": "Slint: Build config: release; Backend: software",
+     "frame_ms": 60.24
+    }
+   },
+   "alignment, live camera": {
+    "lazy": {
+     "fps_mean": 7.5,
+     "fps_samples": [
+      8,
+      7,
+      7,
+      8,
+      7,
+      8
+     ],
+     "cpu": 3.4,
+     "rss_mb": 135.6,
+     "renderer_line": "Slint: Build config: release; Backend: software"
+    },
+    "full": {
+     "fps_mean": 85.8,
+     "fps_samples": [
+      96,
+      111,
+      63,
+      78,
+      81
+     ],
+     "cpu": 90.6,
+     "rss_mb": 133.0,
+     "renderer_line": "Slint: Build config: release; Backend: software",
+     "frame_ms": 11.66
+    }
+   },
+   "monitoring, live camera + values": {
+    "lazy": {
+     "fps_mean": 27.5,
+     "fps_samples": [
+      28,
+      27,
+      28,
+      27,
+      28,
+      27
+     ],
+     "cpu": 15.0,
+     "rss_mb": 134.6,
+     "renderer_line": "Slint: Build config: release; Backend: software"
+    },
+    "full": {
+     "fps_mean": 62.4,
+     "fps_samples": [
+      84,
+      52,
+      57,
+      58,
+      61
+     ],
+     "cpu": 91.4,
+     "rss_mb": 134.3,
+     "renderer_line": "Slint: Build config: release; Backend: software",
+     "frame_ms": 16.03
+    }
+   }
+  }
+ },
+ "part_b": [
+  {
+   "renderer": "winit-software",
+   "checks": {
+    "reached the cockpit from alignment": true,
+    "live transcript shown in the cockpit": "Well, I don't wish to see it any more, observed Phebe, turning away her eyes. It is certainly very like the old portrait.",
+    "monitoring shows the live camera image": true,
+    "monitoring shows the model state": "Alert",
+    "event log has the driver's words": true,
+    "event log has a reply": "Companion: That sounds like a familiar scene. Is everything okay with the road ahead?",
+    "no process left after closing the window": true,
+    "clean shutdown logged": true,
+    "no panic / traceback": true
+   },
+   "screens": {
+    "cockpit idle": {
+     "main_cpu": 3.6,
+     "main_rss_mb": 925.4,
+     "children_cpu": 104.0,
+     "children_rss_mb": 257.8
+    },
+    "cockpit with speech + reply": {
+     "main_cpu": 91.6,
+     "main_rss_mb": 976.2,
+     "children_cpu": 103.9,
+     "children_rss_mb": 258.1
+    },
+    "monitoring (live camera)": {
+     "main_cpu": 28.1,
+     "main_rss_mb": 1015.6,
+     "children_cpu": 111.7,
+     "children_rss_mb": 261.6
+    }
+   },
+   "shots": {
+    "cockpit": "docs\\reports\\phase2_ui\\software_cockpit.png",
+    "transcript": "docs\\reports\\phase2_ui\\software_transcript.png",
+    "monitoring": "docs\\reports\\phase2_ui\\software_monitoring.png"
+   },
+   "transcript_after_speech_end_s": 7.1,
+   "shutdown_s": 1.76,
+   "log_tail": [
+    "[system] Windows 11 AMD64: 13th Gen Intel(R) Core(TM) i5-13420H, 12/12 usable logical CPUs, 8 physical cores, SMT on, 8 P + 4 E logical CPUs; RAM 3536/16013 MB free; GPU: NVIDIA GeForce RTX 4050 Laptop GPU (discrete); Intel(R) UHD Graphics (integrated)",
+    "[ui] renderer winit-software (SLINT_BACKEND set by the user)",
+    "Slint: Build config: release; Backend: software",
+    "[vision] running: source=camera, tcn=yes, baseline=stored",
+    "[ui] window closed, stopping the backend",
+    "[main] stopped"
+   ],
+   "fps_lazy": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    34,
+    5,
+    30,
+    8,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    7,
+    33,
+    29,
+    29,
+    30,
+    29,
+    30,
+    25,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    16,
+    34,
+    34,
+    30,
+    29,
+    36,
+    15,
+    0,
+    13,
+    17,
+    14,
+    18,
+    15,
+    16,
+    19,
+    15,
+    17,
+    18,
+    16,
+    17,
+    16,
+    19,
+    20,
+    19,
+    19,
+    21,
+    24,
+    0
+   ],
+   "stt": [
+    "[stt] 7.3s audio -> 6380 ms, lang=en: Well, I don't wish to see it any more, observed Phebe, turning away her eyes. It is certainly very like the old portrait."
+   ],
+   "errors": []
+  },
+  {
+   "renderer": "winit-skia",
+   "checks": {
+    "reached the cockpit from alignment": true,
+    "live transcript shown in the cockpit": "Well, I don't wish to see it any more, observed Phebe, turning away her eyes. It is certainly very like the old portrait.",
+    "monitoring shows the live camera image": true,
+    "monitoring shows the model state": "Alert",
+    "event log has the driver's words": true,
+    "event log has a reply": "Companion: That sounds like a very striking image. Are you referring to a specific portrait?",
+    "no process left after closing the window": true,
+    "clean shutdown logged": true,
+    "no panic / traceback": true
+   },
+   "screens": {
+    "cockpit idle": {
+     "main_cpu": 5.6,
+     "main_rss_mb": 1077.0,
+     "children_cpu": 91.9,
+     "children_rss_mb": 257.5
+    },
+    "cockpit with speech + reply": {
+     "main_cpu": 37.9,
+     "main_rss_mb": 1129.6,
+     "children_cpu": 88.6,
+     "children_rss_mb": 257.2
+    },
+    "monitoring (live camera)": {
+     "main_cpu": 21.2,
+     "main_rss_mb": 1178.9,
+     "children_cpu": 95.8,
+     "children_rss_mb": 261.6
+    }
+   },
+   "shots": {
+    "cockpit": "docs\\reports\\phase2_ui\\skia_cockpit.png",
+    "transcript": "docs\\reports\\phase2_ui\\skia_transcript.png",
+    "monitoring": "docs\\reports\\phase2_ui\\skia_monitoring.png"
+   },
+   "transcript_after_speech_end_s": 1.67,
+   "shutdown_s": 3.33,
+   "log_tail": [
+    "[system] Windows 11 AMD64: 13th Gen Intel(R) Core(TM) i5-13420H, 12/12 usable logical CPUs, 8 physical cores, SMT on, 8 P + 4 E logical CPUs; RAM 4357/16013 MB free; GPU: NVIDIA GeForce RTX 4050 Laptop GPU (discrete); Intel(R) UHD Graphics (integrated)",
+    "[ui] renderer winit-skia (SLINT_BACKEND set by the user)",
+    "Slint: Build config: release; Backend: Skia renderer (skia backend wgpu; surface: 32 bpp)",
+    "[vision] running: source=camera, tcn=yes, baseline=stored",
+    "[ui] window closed, stopping the backend",
+    "[main] stopped"
+   ],
+   "fps_lazy": [
+    1,
+    0,
+    0,
+    33,
+    41,
+    105,
+    12,
+    10,
+    51,
+    34,
+    44,
+    11,
+    8,
+    44,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    65,
+    30,
+    29,
+    30,
+    30,
+    29,
+    30,
+    16,
+    51,
+    53,
+    55,
+    29,
+    30,
+    30,
+    64,
+    0,
+    9,
+    18,
+    18,
+    17,
+    18,
+    17,
+    18,
+    17,
+    18,
+    17,
+    17,
+    17,
+    17,
+    18,
+    17,
+    17,
+    18,
+    17,
+    18,
+    11,
+    0
+   ],
+   "stt": [
+    "[stt] 7.3s audio -> 1030 ms, lang=en: Well, I don't wish to see it any more, observed Phebe, turning away her eyes. It is certainly very like the old portrait."
+   ],
+   "errors": []
+  }
+ ]
+}

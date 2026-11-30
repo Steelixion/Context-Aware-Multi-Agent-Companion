@@ -9,12 +9,12 @@ DIM = 384
 
 
 class Embedder:
-    def __init__(self, model_name: str):
+    def __init__(self, model_name: str, threads: int | None = None):
         self.model = None
         self.name = "hash-fallback"
         try:
             from fastembed import TextEmbedding
-            self.model = TextEmbedding(model_name=model_name)
+            self.model = TextEmbedding(model_name=model_name, threads=threads)
             self.name = model_name
         except Exception as e:  # noqa: BLE001
             print(f"[embed] fastembed unavailable ({e}); using hashed-trigram fallback")

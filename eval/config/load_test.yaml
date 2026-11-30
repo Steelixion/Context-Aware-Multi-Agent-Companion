@@ -1,0 +1,28 @@
+# Phase 4 load test (eval/load_test.py): the whole app under conversation load on fewer CPUs.
+clip: Dataset/Testing_Dataset/010_glasses_mix.mp4   # golden test clip with drowsiness episodes, used as the camera
+utterance: models/stt/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/test_wavs/0.wav   # 7.4 s of speech
+turns: 6                  # spoken questions per run, each sent once the companion has finished talking
+renderers:                # "GPU on" and "GPU off"
+  gpu: winit-skia
+  cpu: winit-software
+
+# CPU sets simulated with process affinity, by this laptop's numbering (0-7: 4 P-cores with two
+# threads each; 8-11: E-cores). Affinity does not shrink caches or memory bandwidth, so a real
+# machine with this many CPUs will be somewhat slower: read the results as an upper bound.
+cpu_sets:
+  "2 cores": [0, 2]
+  "4 threads (2 cores)": [0, 1, 2, 3]
+  "4 cores": [0, 2, 4, 6]
+  "6 cores (4P+2E)": [0, 2, 4, 6, 8, 9]
+  "8 cores (4P+4E)": [0, 2, 4, 6, 8, 9, 10, 11]
+  "all 12 threads": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+
+# a run passes only if every line holds
+pass:
+  vision_fps_p50: 14.0          # at least: the model expects 15 Hz
+  vision_p95_ms: 66.7           # at most: one frame time (95th percentile of the 6 s windows' p95, median)
+  answered_share: 1.0           # at least: every spoken question gets a spoken reply
+  stt_s_max: 3.0                # at most: transcription of the 7.4 s question
+  tts_rtf_max: 1.0              # below: the voice is produced faster than it plays
+  underrun_turn_share: 0.1      # at most: replies with an audible gap
+  reply_s_p50: 6.0              # at most: end of the question to the first sound of the reply

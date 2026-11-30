@@ -1,0 +1,97 @@
+{
+ "model": "gemma-4-E2B-it-Q4_0",
+ "episodes": 10,
+ "turns": 13,
+ "spoken_turns": 23,
+ "empty_spoken_turns": 0,
+ "coherent_dismissed": 4,
+ "coherent_total": 4,
+ "slow_confirmed": 3,
+ "slow_total": 3,
+ "none_confirmed": 3,
+ "none_total": 3,
+ "dismissed_without_reply": 0,
+ "assessment_after_coherent_reply": [
+  "alert",
+  "alert",
+  "alert",
+  "alert"
+ ],
+ "assessment_after_slow_reply": [
+  "drowsy",
+  "drowsy",
+  "drowsy"
+ ],
+ "judge_verdicts": {
+  "coherent": [
+   [
+    "alert"
+   ],
+   [
+    "alert"
+   ],
+   [
+    "alert"
+   ],
+   [
+    "alert"
+   ]
+  ],
+  "slow": [
+   [
+    "drowsy",
+    "drowsy"
+   ],
+   [
+    "drowsy",
+    "drowsy"
+   ],
+   [
+    "drowsy",
+    "drowsy"
+   ]
+  ],
+  "none": [
+   [
+    "drowsy"
+   ],
+   [
+    "drowsy"
+   ],
+   [
+    "drowsy"
+   ]
+  ]
+ },
+ "ttft_p50_s": 1.0778,
+ "ttft_p95_s": 1.3331999999999997,
+ "tokens_per_s_p50": 14.857737166629521,
+ "sample_lines": [
+  [
+   "Sam, I noticed you seem a little tired. Let's take a quick break when you have a moment.",
+   "Lahore is a long drive. What is the next major landmark you expect to see?"
+  ],
+  [
+   "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch and refocus your eyes on the road. What is the next exit sign you see?",
+   "Take a deep breath and look around the scenery for a moment. Tell me what you see right in front of the car.",
+   "Sam, I need you to pay attention now. Let's check the speed limit sign ahead. What is the posted speed limit?"
+  ],
+  [
+   "Sam, wake up now. Look at the road ahead immediately.",
+   "Sam, I need you to focus on the road right now. Tell me what you see directly in front of the car."
+  ],
+  [
+   "Hey Sam, I think you might be getting a little sleepy. Take a quick look around for a moment.",
+   "That sounds like an exciting match. Which team are you rooting for in this game?"
+  ],
+  [
+   "Hey Sam, it seems like you might be getting a little sleepy. Take a moment to stretch your neck and eyes.",
+   "Take a deep breath and focus on something outside the car for a moment. What is the nearest exit sign you see?",
+   "Sam, I need you to pay attention right now. Tell me what the next major road junction is on your current route."
+  ],
+  [
+   "Sam, wake up now. Look at the road right in front of you.",
+   "Sam, I need you to focus on the road ahead. What is the nearest exit sign you see?"
+  ]
+ ]
+}

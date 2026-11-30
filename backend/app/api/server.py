@@ -4,6 +4,7 @@ import asyncio
 import json
 from contextlib import asynccontextmanager
 
+import numpy as np
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -36,15 +37,20 @@ class MemoryIn(BaseModel):
     topic: str = ""
 
 
-def create_app(cfg: Config | None = None) -> FastAPI:
+def create_app(cfg: Config | None = None, rt: Runtime | None = None) -> FastAPI:
+    """The HTTP/WebSocket API (evaluation harness, the old web dashboard). With `rt`, it serves an
+    already running runtime (the Slint app owns its lifecycle); without, it runs its own."""
     cfg = cfg or Config()
-    rt = Runtime(cfg)
+    owns = rt is None
+    rt = rt or Runtime(cfg)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        await rt.start()
+        if owns:
+            await rt.start()
         yield
-        await rt.stop()
+        if owns:
+            await rt.stop()
 
     app = FastAPI(title="Driver Companion", lifespan=lifespan)
 
@@ -52,7 +58,7 @@ def create_app(cfg: Config | None = None) -> FastAPI:
     async def session():
         s = rt.session
         return dict(user_id=s.user_id, name=s.name, lang=s.lang, record_id=s.record_id,
-                    vision_mode=cfg.vision_mode, mic=cfg.enable_mic, tts=rt.tts.engine_name,
+                    vision_mode=cfg.vision_mode, mic=cfg.enable_mic, tts=rt.arbiter.engine_name,
                     stt=rt.listener.engine if rt.listener else "off",
                     embedder=rt.embedder.name, llm_online=rt.llm_online)
 
@@ -60,7 +66,6 @@ def create_app(cfg: Config | None = None) -> FastAPI:
     async def profile(p: Profile):
         await rt.db.update_user(rt.session.user_id, p.display_name, p.lang)
         rt.session.name, rt.session.lang = p.display_name, p.lang
-        rt.sync.trigger()
         return {"ok": True}
 
     @app.get("/api/history")
@@ -80,15 +85,6 @@ def create_app(cfg: Config | None = None) -> FastAPI:
     @app.delete("/api/memories/{memory_id}")
     async def del_memory(memory_id: str):
         await rt.store.delete(rt.session.user_id, memory_id)
-        return {"ok": True}
-
-    @app.get("/api/sync")
-    async def sync_status():
-        return rt.sync.status
-
-    @app.post("/api/sync/now")
-    async def sync_now():
-        rt.sync.trigger()
         return {"ok": True}
 
     @app.get("/api/calibration")
@@ -121,7 +117,7 @@ def create_app(cfg: Config | None = None) -> FastAPI:
         s = rt.session
         # status changes after this arrive as 'stt' events on the same (ordered) socket
         stt = rt.listener.engine if rt.listener else "off"
-        await sock.send_text(json.dumps(dict(type="snapshot", chat=s.chat_log, sync=rt.sync.status,
+        await sock.send_text(json.dumps(dict(type="snapshot", chat=s.chat_log,
                                              name=s.name, lang=s.lang, stt=stt, llm_online=rt.llm_online,
                                              calibration=rt.calibration)))
 
@@ -157,6 +153,25 @@ def create_app(cfg: Config | None = None) -> FastAPI:
         finally:
             send_task.cancel()
             rt.bus.unsubscribe("*", q)
+
+    @app.websocket("/ws/audio")
+    async def ws_audio(sock: WebSocket):
+        """Streamed microphone (DC_ENABLE_MIC=1, DC_MIC_SOURCE=stream): binary messages of
+        16 kHz mono int16 little-endian PCM, sent in real time. One sender at a time."""
+        await sock.accept()
+        lst = rt.listener
+        if lst is None or lst.source != "stream":
+            await sock.close(code=1008, reason="streamed audio needs DC_ENABLE_MIC=1 and DC_MIC_SOURCE=stream")
+            return
+        try:
+            while True:
+                data = await sock.receive_bytes()
+                if len(data) % 2:
+                    continue                      # not int16 PCM: ignore, keep the socket
+                pcm = np.frombuffer(data, dtype="<i2").astype(np.float32) / 32768.0
+                lst.feed(pcm)
+        except (WebSocketDisconnect, KeyError):   # KeyError: a text frame where bytes were expected
+            pass
 
     if DIST.exists():
         app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")

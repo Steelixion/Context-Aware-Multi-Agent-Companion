@@ -1,9 +1,9 @@
 """Companion Agent: LangGraph pipeline  retrieve_memory -> build_prompt -> generate+speak.
-Every await is cancellable, so the Safety Agent can kill a reply mid-token."""
+Every await is cancellable, so a reply can be dropped mid-token (barge-in, or a drowsiness
+episode: then the Wake Agent takes over the conversation)."""
 from __future__ import annotations
 
 import asyncio
-import re
 import time
 import uuid
 from typing import TypedDict
@@ -15,11 +15,8 @@ from ..llm.client import LLMClient, LLMUnavailable
 from ..state import Session
 from .tone_policy import build_system_prompt
 
-_SENT_END = re.compile(r"(?<=[.!?。؟۔])\s+")
 OFFLINE_REPLY = "My language model isn't running right now, but I'm here and I'm watching the road with you."
 REPLY_LANG = "en"
-def _speakable(text: str) -> bool:
-    return bool(re.search(r"\w", text))
 
 
 class GState(TypedDict, total=False):
@@ -37,6 +34,7 @@ class CompanionAgent:
                  arbiter: AudioArbiter):
         self.bus, self.s, self.llm, self.store, self.arbiter = bus, session, llm, store, arbiter
         self.task: asyncio.Task | None = None
+        self.wake = None            # WakeAgent: owns the conversation while a drowsiness episode is open
         self.graph = self._build_graph()
 
     # ---- lifecycle ----
@@ -44,14 +42,20 @@ class CompanionAgent:
         q = self.bus.subscribe("speech")
         while True:
             msg = await q.get()
+            if self.wake is not None and self.wake.active and msg.get("source") != "safety":
+                self._emit("user", msg["text"], str(uuid.uuid4()), True, emotion=msg.get("emotion"))
+                self.wake.on_driver_speech(msg)
+                continue
             if msg.get("source") != "safety":
+                if self.wake is not None:
+                    self.wake.abandon_reply()
                 self.cancel()  # barge-in: new utterance replaces any running reply
             self.task = asyncio.create_task(self._turn(msg), name="companion-turn")
 
     def cancel(self) -> None:
         if self.task and not self.task.done():
             self.task.cancel()
-        self.arbiter.flush_chat()
+        self.arbiter.cancel()
 
     # ---- turn ----
     async def _turn(self, msg: dict) -> None:
@@ -71,6 +75,7 @@ class CompanionAgent:
             raise
         except Exception as e:  # noqa: BLE001 - a failed reply must not leave a dangling chat bubble
             print(f"[companion] reply failed: {e}", flush=True)
+            self.arbiter.drop_partial()
             self._emit("assistant", "", mid, True, interrupted=True)
             return
         if not internal:
@@ -102,21 +107,16 @@ class CompanionAgent:
         return dict(messages=msgs)
 
     async def _generate(self, st: GState) -> GState:
-        mid, buf, full = st["msg_id"], "", ""
+        mid, full = st["msg_id"], ""
         self._emit("assistant", "", mid, False)
         try:
             async for tok in self.llm.stream(st["messages"]):
-                buf += tok
                 full += tok
-                parts = _SENT_END.split(buf)
-                for sent in parts[:-1]:
-                    if _speakable(sent):
-                        await self.arbiter.say(sent.strip(), REPLY_LANG)
-                buf = parts[-1]
-            if _speakable(buf):
-                await self.arbiter.say(buf.strip(), REPLY_LANG)
+                self.arbiter.push_text(tok)              # streamed into the TTS as it arrives
+            self.arbiter.flush()
         except LLMUnavailable:
             full = OFFLINE_REPLY
+            self.arbiter.drop_partial()                  # a reply that broke off mid-sentence
             await self.arbiter.say(full, "en")
         self._emit("assistant", full, mid, True)
         return dict(reply=full)

@@ -1,4 +1,5 @@
-"""Telemetry contract between the vision process and the orchestrator (one message per frame)."""
+"""The pre-TCN telemetry contract. Only the disabled Safety Agent (app/agents/safety.py) and its tests
+use it; the vision process now sends the TCN telemetry described in docs/ARCHITECTURE.md section 4."""
 from __future__ import annotations
 
 from typing import Literal

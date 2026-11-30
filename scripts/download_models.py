@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Download the model files the app needs into <repo>/models (git-ignored).
 
-    python scripts/download_models.py                 # speech-to-text, VAD and vision models
+    python scripts/download_models.py                 # speech-to-text, VAD, vision and TTS models
     python scripts/download_models.py --test-assets   # also the sample images used by the tests
     python scripts/download_models.py --only vision   # just one group
+    python scripts/download_models.py --tcn-from DIR  # install driver_3s_tcn.onnx/.json from a local folder
 
 Every file is checked against a pinned SHA-256; interrupted downloads resume; files that are
 already present and correct are skipped. Standard library only, so it runs before any pip install.
@@ -26,6 +27,10 @@ MODELS = ROOT / "models"
 GH = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/"
 MP = "https://storage.googleapis.com/mediapipe-models/"
 MPA = "https://storage.googleapis.com/mediapipe-assets/"
+# Kyutai Pocket TTS, the public weights (no voice cloning), pinned to repository revisions
+PT = "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/resolve/"
+PT_REV = "a7056f505a4a8ca72d8b5fb1440071d6f1a35739"
+PT_TOK_REV = "00eac05ed3d16bdc3f6b5d598874019c34a89214"
 STT_NAME = "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"
 
 # group -> [(url, destination relative to models/, sha256)]
@@ -38,6 +43,14 @@ FILES = {
         (MP + "pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
          "vision/pose_landmarker_lite.task",
          "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"),
+    ],
+    "tts": [
+        (PT + PT_REV + "/languages/english/model.safetensors", "tts/pocket-tts/model.safetensors",
+         "4c56cbd171c63e8a26ea61f5d48b8a0cd8f3c51f4652c0ab9a19bfcced8c931d"),
+        (PT + PT_TOK_REV + "/languages/english/tokenizer.json", "tts/pocket-tts/tokenizer.json",
+         "f498428e1eafee50492f7be13dc9bfafcfc12e508cd0eb1b01c92ecd5d8c6687"),
+        (PT + PT_REV + "/languages/english/embeddings/alba.safetensors", "tts/pocket-tts/alba.safetensors",
+         "5850f417028fb2bf6de31e5e395e56ee7a21ac0e52ef31aebd4a6a2847d72e9c"),
     ],
     "test-assets": [
         (MPA + "portrait.jpg", "test-assets/portrait.jpg",
@@ -52,6 +65,12 @@ FILES = {
 STT_ARCHIVE = GH + STT_NAME + ".tar.bz2"
 STT_ARCHIVE_SHA256 = "6fc4426b54aa549a0019b8a75b8dea59164e71790a37ac56a045ad57f915f714"
 STT_FILES = ("encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt")
+# The drowsiness TCN (FYP-Training, artifacts_3s/) has no public download: it is installed from a
+# local copy and checked against these pinned hashes. config/companion.toml pins the same .onnx hash.
+TCN_FILES = {
+    "driver_3s_tcn.onnx": "d7ce0ef167b5f061bde3774a8d8611de0fc4da60fadaf1621eef740b8189a86c",
+    "driver_3s_tcn.json": "340d9b0d9e95ab091d77c88dbb3a8ec2f1e444d273f5b9bf43501fd05ef21999",
+}
 
 
 def set_models_dir(path: Path) -> None:
@@ -165,15 +184,38 @@ def get_stt() -> bool:
     return True
 
 
+def install_tcn(src: Path) -> bool:
+    ok = True
+    for name, digest in TCN_FILES.items():
+        f = Path(src) / name
+        dest = MODELS / "tcn" / name
+        if not f.is_file():
+            print(f"FAILED    tcn/{name}: not found in {src}")
+            ok = False
+            continue
+        if sha256(f) != digest:
+            print(f"FAILED    tcn/{name}: checksum mismatch (not the model this app was built for)")
+            ok = False
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, dest)
+        print(f"ok        tcn/{name}")
+    return ok
+
+
 def main() -> int:
-    groups = ["stt", "vad", "vision", "test-assets"]
+    groups = ["stt", "vad", "vision", "tts", "test-assets"]
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--only", nargs="+", choices=groups, help="download only these groups")
     p.add_argument("--test-assets", action="store_true", help="also download the sample images for the tests")
     p.add_argument("--dest", type=Path, default=MODELS, help=argparse.SUPPRESS)  # for testing the script
+    p.add_argument("--tcn-from", type=Path, help="folder holding driver_3s_tcn.onnx and .json to install")
     a = p.parse_args()
     set_models_dir(a.dest)
-    wanted = a.only or (["stt", "vad", "vision"] + (["test-assets"] if a.test_assets else []))
+    if a.tcn_from:
+        MODELS.mkdir(exist_ok=True)
+        return 0 if install_tcn(a.tcn_from) else 1
+    wanted = a.only or (["stt", "vad", "vision", "tts"] + (["test-assets"] if a.test_assets else []))
     MODELS.mkdir(exist_ok=True)
     ok = True
     for g in wanted:

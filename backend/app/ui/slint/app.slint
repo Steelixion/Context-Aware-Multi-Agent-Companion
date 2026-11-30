@@ -1,0 +1,28 @@
+import { Theme } from "theme.slint";
+import { UiState, UiActions } from "globals.slint";
+import { CockpitScreen } from "cockpit.slint";
+import { MonitoringScreen, DebugOverlay } from "monitoring.slint";
+import { AlignmentScreen, EnrollmentScreen } from "setup_screens.slint";
+
+export { UiState, UiActions }
+
+// One window, one screen at a time; screens that are not shown do not exist (no hidden redraws).
+export component AppWindow inherits Window {
+    title: "Driver Companion";
+    preferred-width: 1280px;
+    preferred-height: 720px;
+    min-width: 1024px;
+    min-height: 640px;
+    background: Theme.bg;
+    default-font-size: Theme.font-small;
+
+    if UiState.screen == "cockpit": CockpitScreen { }
+    if UiState.screen == "monitoring": MonitoringScreen { }
+    if UiState.screen == "alignment": AlignmentScreen { }
+    if UiState.screen == "enrollment": EnrollmentScreen { }
+
+    if UiState.debug-visible: DebugOverlay {
+        x: parent.width - self.width - 16px;
+        y: 84px;
+    }
+}

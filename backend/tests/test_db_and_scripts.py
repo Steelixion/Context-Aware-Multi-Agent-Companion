@@ -67,7 +67,8 @@ def test_download_manifest_is_pinned(dl):
     entries = [e for group in dl.FILES.values() for e in group]
     assert entries and all(url.startswith("https://") and re.fullmatch(r"[0-9a-f]{64}", digest)
                            for url, _, digest in entries)
-    assert all(re.fullmatch(r"[0-9a-f]{64}", d) for d in dl.STT_FILES.values())
+    assert re.fullmatch(r"[0-9a-f]{64}", dl.STT_ARCHIVE_SHA256) and dl.STT_ARCHIVE.startswith("https://")
+    assert all(re.fullmatch(r"[0-9a-f]{64}", d) for d in dl.TCN_FILES.values())
     assert "/1/" in entries[1][0]                    # versioned MediaPipe URLs, not "latest"
 
 
