@@ -17,11 +17,11 @@ erDiagram
     TEXT user_id PK "UUID"
     TEXT display_name
     TEXT preferred_lang "default en"
-    TEXT cloud_account "NULL until linked"
+    TEXT cloud_account "unused (no account linking)"
     TEXT settings_json "JSON: thresholds, voice, etc."
     REAL created_at
     REAL updated_at
-    REAL deleted_at "tombstone for sync"
+    REAL deleted_at "soft delete"
   }
 
   MONITORING_RECORDS {
@@ -47,7 +47,7 @@ erDiagram
     REAL mar
     TEXT safety_prompt "NULL if none"
     TEXT emotion "speech-emotion label"
-    INTEGER synced "default 0"
+    INTEGER synced "unused (no sync)"
   }
 
   CALIBRATION_PROFILES {
@@ -56,14 +56,6 @@ erDiagram
     REAL created_at
     INTEGER frames
     TEXT profile_json "JSON: base, sigma, frames, created_at, calibrated"
-  }
-
-  SYNC_STATE {
-    INTEGER id PK "singleton row id=1"
-    REAL last_success_at
-    REAL last_attempt_at
-    TEXT last_bundle_hash
-    TEXT last_error
   }
 
   SCHEMA_VERSION {
@@ -80,14 +72,13 @@ Indexes and pragmas:
 - `PRAGMA journal_mode = WAL`, `foreign_keys = ON`, `synchronous = NORMAL`
 - `idx_records_user_time(user_id, started_at DESC)`
 - `idx_logs_record_ts(record_id, ts)`
-- `idx_logs_unsynced(synced) WHERE synced = 0`
 - `idx_calibration_user_time(user_id, created_at DESC)`
 
 Notes:
 
 - The newest `calibration_profiles` row is the active driver baseline; only the latest 10 rows per user are kept.
-- `profile_json` contains robust neutral baselines: `base` and `sigma` values for `ear`, `mar`, head pose, gaze and posture features.
-- `sync_state` is a singleton bookkeeping row. The actual encrypted sync bundle is a separate file, not a DB table.
+- `profile_json` is the driver's enrolled TCN baseline (`kind: tcn_baseline_v1`): `face` = [ear, mar, pitch, yaw, roll, gaze_h, gaze_v] and `pose` = [tilt, lean, head_h] in the in-car camera view, `source` (enrolled / fallback per part) and `info` (frames, viewpoint transform).
+- `drowsiness_episodes` / `episode_log` (see `schema.sql`) hold every candidate the gate raised, the companion's lines, the driver's replies with latency and the LLM's decisions.
 
 ## 2. LanceDB — `data/vectors/`
 
@@ -113,16 +104,3 @@ Notes:
 - Inserts are skipped when cosine similarity to an existing memory for the same user is `>= 0.92`.
 - Retrieval keeps results with cosine score `>= 0.35`; the dashboard limit is 200 rows per user.
 - Embeddings come from the configured sentence-transformer model; `EMBED_DIM = 384`.
-
-## Cross-store sync bundle
-
-The sync manager packages both stores into one encrypted `DCP1` blob (`data/cloud_outbox/<user_id>.dcp` by default, or `CLOUD_URL` when configured).
-
-```mermaid
-flowchart LR
-  SQLITE[("data/driver.db")] --> BUNDLE["encrypted bundle<br/>driver.db + vectors/**"]
-  VECTORS[("data/vectors/**")] --> BUNDLE
-  KEY["data/.profile.key<br/>or OS keyring"] --> BUNDLE
-  BUNDLE --> OUTBOX[("data/cloud_outbox/user.dcp")]
-  BUNDLE --> CLOUD["CLOUD_URL/profiles/user_id"]
-```

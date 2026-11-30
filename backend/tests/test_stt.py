@@ -85,7 +85,7 @@ def test_noise_does_not_crash(transcriber):
 
 @needs_model
 def test_concurrent_calls_are_safe(transcriber):
-    audio, sr = load_wav("de")
+    audio, sr = load_wav("en")
     out, errs = [], []
 
     def work():
@@ -187,18 +187,17 @@ def test_listener_transcribes_and_publishes(transcriber):
     assert msg["emotion"] in ("neutral", "sad", "stressed", "happy", "angry")
 
 
-def test_listener_keeps_session_language_when_unsure():
+def test_listener_publishes_english_with_reply_timing():
+    """Parakeet TDT v2 is English-only: every transcript is labelled 'en', whatever the session
+    language. The utterance length and estimated speech start time the reply ends here."""
+    import time
     lst, published = _listener(lang="ur")
-    lst.transcriber = SimpleNamespace(transcribe=lambda a, sr: "ok")
+    lst.transcriber = SimpleNamespace(transcribe=lambda a, sr: "where am I going")
+    before = time.time()
     lst._handle(silence(1))
-    assert published[0][1]["lang"] is None   # the companion then keeps session.lang ("ur")
-
-
-def test_listener_uses_session_language_for_arabic_script_ties():
-    lst, published = _listener(lang="ur")
-    lst.transcriber = SimpleNamespace(transcribe=lambda a, sr: "کیا")
-    lst._handle(silence(1))
-    assert published[0][1]["lang"] == "ur"
+    msg = published[0][1]
+    assert msg["lang"] == "en" and msg["audio_s"] == pytest.approx(1.0)
+    assert msg["speech_start_ts"] < before                     # started before the transcript arrived
 
 
 def test_listener_publishes_nothing_for_empty_transcripts():

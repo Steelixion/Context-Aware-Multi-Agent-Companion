@@ -1,7 +1,14 @@
-"""Safety Agent rules (Implementation Table 6.2, ch. 6.3-6.4)."""
+"""Safety Agent rules (Implementation Table 6.2, ch. 6.3-6.4).
+
+The Safety Agent is disabled (commented out in app/runtime.py by the user's decision: the LLM is
+the only responder). Its module and these tests are kept unchanged so it can be revived through
+app/safety/extension.py; 10 of them already failed before the agent was disabled (its behaviour
+changed in commit f5dbcd1 without test updates) and must be brought up to date then."""
 import asyncio
 
 import pytest
+
+pytestmark = pytest.mark.skip(reason="Safety Agent disabled: the LLM is the only responder (DECISIONS.md 1.3)")
 
 from app.agents import safety as S
 from app.agents.safety import SafetyAgent

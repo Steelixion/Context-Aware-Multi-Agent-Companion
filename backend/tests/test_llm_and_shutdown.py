@@ -109,12 +109,13 @@ def test_shutdown_in_the_middle_of_a_reply_is_clean(monkeypatch, tmp_path, caplo
                 ws.receive_json()
                 client.post("/api/chat", json={"text": "hi"})
                 deadline = time.time() + 20
-                while time.time() < deadline:   # wait until the reply is streaming
+                while time.time() < deadline:   # wait until the reply has started
                     m = ws.receive_json()
-                    if m["type"] == "chat" and m["data"]["role"] == "assistant" and m["data"]["text"]:
+                    if m["type"] == "chat" and m["data"]["role"] == "assistant" and not m["data"]["final"]:
                         break
                 else:
                     pytest.fail("reply never started")
+                time.sleep(0.5)                 # the stub LLM is now mid-reply (it pauses 5 s)
             t0 = time.time()
             gc.collect()
         assert time.time() - t0 < 5

@@ -7,7 +7,8 @@
 model = "models/tcn/driver_3s_tcn.onnx"
 meta = "models/tcn/driver_3s_tcn.json"
 sha256 = "d7ce0ef167b5f061bde3774a8d8611de0fc4da60fadaf1621eef740b8189a86c"
-inference_stride = 1          # run the model on every Nth 15 Hz frame; 1 = every frame (run_live_3s.py)
+inference_stride = 5          # run the model on every 5th 15 Hz frame, so the gate's last 3 outputs span 1 s
+                              # (at stride 1 consecutive windows share 44 of 45 frames; dev gate study: 3x fewer false alarms)
 min_face_coverage = 0.30      # windows with face_mask.mean() below this are "no reliable data", never inferred (build_3s_dataset.py:280)
 
 [vision]

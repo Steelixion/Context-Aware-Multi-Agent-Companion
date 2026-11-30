@@ -22,7 +22,6 @@ def env(monkeypatch, tmp_path):
     monkeypatch.setenv("DC_ENABLE_MIC", "0")
     monkeypatch.setenv("DC_ENABLE_SPEAKER", "0")
     monkeypatch.setenv("DC_LLM_URL", "http://127.0.0.1:9/v1")
-    monkeypatch.setenv("DC_SYNC_INTERVAL", "3600")
     return monkeypatch
 
 

@@ -1,4 +1,4 @@
-# Runtime dependencies (simulator, camera, voice, chat, memory, sync).
+# Runtime dependencies (simulator, camera, voice, chat, memory).
 # Models are downloaded separately: python scripts/download_models.py
 aiosqlite>=0.20
 lancedb>=0.13
@@ -7,7 +7,6 @@ fastapi>=0.111
 uvicorn[standard]>=0.30
 httpx>=0.27
 numpy
-cryptography>=42
 langgraph>=0.2
 soundfile
 sounddevice
@@ -15,9 +14,8 @@ pyttsx3
 piper-tts
 sherpa-onnx>=2.0.0     # speech-to-text (Parakeet TDT int8) and VAD (Silero), CPU
 mediapipe>=1.2         # Face + Pose Landmarker; brings opencv-contrib-python
-onnxruntime            # trained TCN (DC_TEMPORAL_MODEL); also used by piper-tts
+onnxruntime            # driver_3s_tcn (models/tcn)
 
 # Optional:
 #   fastembed            real multilingual embeddings (otherwise a hashed-trigram fallback)
 #   transformers torch   speech-emotion model (DC_SER_MODEL)
-#   keyring              store the sync key in the OS keyring

@@ -270,7 +270,7 @@ def test_pipeline_warms_up_then_gates_and_never_infers_out_of_position(tmp_path)
         states.append(p.step(RawFrame(), t).state)
         t += DT
     assert calls == [] and states[-1] == NO_DRIVER
-    for _ in range(90):
+    for _ in range(150):                                    # enter (2 s) + window (3 s) + gate + delay
         r = p.step(seated(t), t)
         states.append(r.state)
         events += r.events

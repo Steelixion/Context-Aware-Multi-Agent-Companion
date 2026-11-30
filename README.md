@@ -1,6 +1,6 @@
 # Context-Aware Multi-Agent Driver Companion
 
-An in-car assistant that watches for driver fatigue and talks with the driver, running entirely on the device. A camera pipeline classifies the driver's state with a trained temporal model (alert, yawning, severe drowsiness). When a drowsy episode is confirmed by a 2-of-3 agreement gate, a local LLM takes over the conversation to wake the driver up, and decides from their replies whether it was real. A voice companion keeps the driver engaged and remembers them across trips. No cloud services are needed; profile sync is optional and encrypted.
+An in-car assistant that watches for driver fatigue and talks with the driver, running entirely on the device. A camera pipeline classifies the driver's state with a trained temporal model (alert, yawning, severe drowsiness). When a drowsy episode is confirmed by a 2-of-3 agreement gate, a local LLM takes over the conversation to wake the driver up, and decides from their replies whether it was real. A voice companion keeps the driver engaged and remembers them across trips. Everything runs on the device; nothing is sent over the network.
 
 Final year project. The design follows the Implementation chapter of the project report; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) maps each part of it to code.
 
@@ -28,7 +28,7 @@ Final year project. The design follows the Implementation chapter of the project
 
 **Dashboard** (React)
 - Live risk gauge, eye and gaze metrics, head pose and posture; calibration status with a Recalibrate button
-- Camera preview with tracked points, a 30 s timeline, chat, memories, sync status and a monitoring log
+- Camera preview with tracked points, a 30 s timeline, chat, memories and a monitoring log
 - A simulator with scenario buttons, so the whole system can be demonstrated without a camera
 
 ## Architecture
@@ -62,7 +62,6 @@ Vision runs in its own process, so speech recognition and the LLM can never slow
 | Text-to-speech | Piper, or pyttsx3 with OS voices |
 | LLM | llama.cpp server (OpenAI-compatible), LangGraph |
 | Storage | SQLite (aiosqlite), LanceDB |
-| Sync | AES-256-GCM encrypted bundle |
 | Dashboard | React 18, Tailwind CSS 4, Vite |
 
 ## Quick start
@@ -87,7 +86,7 @@ backend/
     audio/       VAD, speech-to-text, language ID, emotion, TTS, audio arbiter
     vision/      the vision process (worker.py); the other modules are the unused pre-TCN pipeline
     db/          SQLite schema and repository, LanceDB memory store
-    llm/ memory/ sync/
+    llm/ memory/
   tests/         pytest suite (unit, model and end-to-end tests)
 dashboard/       React + Tailwind dashboard (Vite)
 docs/            architecture, reports (golden-dataset results)
@@ -130,7 +129,6 @@ Measured on an Intel i5-13420H laptop CPU, no GPU:
 - Parakeet v2 is English-only and returns punctuation/capitalisation; number and spelling formatting may differ from other ASR engines.
 - Speech emotion without a model (`DC_SER_MODEL`) is a rough loudness heuristic.
 - Posture monitoring needs both shoulders in the camera's view.
-- Profile sync is upload-only; restoring from the cloud is not implemented.
 
 ## Third-party models
 

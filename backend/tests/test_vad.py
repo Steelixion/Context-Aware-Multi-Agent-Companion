@@ -58,7 +58,9 @@ def test_no_false_triggers_on_clicks_and_bumps(silero):
 @needs_vad
 def test_energy_vad_fails_in_cabin_noise_where_silero_works(silero):
     """Why Silero: steady engine noise above the energy threshold hides every pause."""
-    clean = scene(1.0, at_rms(speech16k("en"), 0.1), 1.5, at_rms(speech16k("de"), 0.1), 2.0)
+    en = speech16k("en")
+    a, b = en[: len(en) // 2], en[len(en) // 2:]           # two utterances from the English sample
+    clean = scene(1.0, at_rms(a, 0.1), 1.5, at_rms(b, 0.1), 2.0)
     audio = clean + noise("cabin", len(clean) / SR, 0.03)
     assert len(run(EnergySegmenter(), audio)) <= 1    # one endless "utterance", or none
     assert len(run(silero, audio)) == 2
@@ -100,7 +102,9 @@ def test_short_pauses_stay_inside_one_utterance(silero, pause, expected):
 @needs_vad
 @needs_model
 def test_short_word_is_caught(silero, transcriber):
-    word = speech16k("en")[: int(0.6 * SR)]
+    en = speech16k("en")
+    onset = next(i for i in range(0, len(en), 160) if np.sqrt(np.mean(en[i:i + 800] ** 2)) > 0.02)
+    word = en[onset: onset + int(0.6 * SR)]           # 0.6 s from the start of speech (the WAV opens with 0.55 s of silence)
     segs = run(silero, scene(1.0, word, 1.5))
     assert len(segs) == 1 and transcriber.transcribe(segs[0])
 

@@ -28,7 +28,6 @@ flowchart LR
     WAKE[Wake Agent<br/>LLM wakes the driver]
     COMP[Companion Agent<br/>LangGraph]
     MEM[Memory Agent]
-    SYNC[Sync manager]
     API[FastAPI + WebSocket]
   end
 
@@ -46,7 +45,6 @@ flowchart LR
   WAKE & COMP -- speech --> ARB
   WAKE -- episodes, replies, decisions --> SQL
   COMP --> MEM --> VEC
-  SYNC --> SQL & VEC
   API <--> UI
 ```
 
@@ -155,10 +153,9 @@ VAD choice, measured on speech mixed into synthetic cabin, pink and white noise 
 
 ## 6. Data stores
 
-- **SQLite** (WAL), schema in `app/db/schema.sql`: `users`, `monitoring_records` (one per session), `monitoring_logs`, `calibration_profiles` (enrolled baselines, last 10 per driver), `drowsiness_episodes` and `episode_log` (candidates, replies, LLM decisions, probabilities), `sync_state`.
+- **SQLite** (WAL), schema in `app/db/schema.sql`: `users`, `monitoring_records` (one per session), `monitoring_logs`, `calibration_profiles` (enrolled baselines, last 10 per driver), `drowsiness_episodes` and `episode_log` (candidates, replies, LLM decisions, probabilities).
 - **Episode log**: `data/episodes/<date>.jsonl`, the same episode records as JSON lines, for labelling and retraining.
 - **LanceDB**: `memories` (`context_text`, 384-d `embedding`, `category`, `topic`, `user_id`).
-- **Sync**: SQLite snapshot + LanceDB → zip → AES-256-GCM → upload when online (or `data/cloud_outbox/`).
 
 ## 7. Directory structure
 
@@ -173,7 +170,7 @@ backend/app/
   audio/                       stt.py, vad.py, language.py, emotion.py, tts.py, arbiter.py
   vision/worker.py             the vision process (the other vision/ modules are the unused pre-TCN pipeline)
   db/                          schema.sql, relational.py, vector_store.py
-  llm/client.py  memory/embeddings.py  sync/manager.py
+  llm/client.py  memory/embeddings.py
 backend/tests/                 pytest suite
 config/companion.toml          all settings (thresholds come from the model's meta file)
 eval/golden_pipeline.py        golden-dataset evaluation of the drowsiness pipeline (one command)

@@ -29,7 +29,6 @@ from .llm.client import LLMClient
 from .memory.embeddings import Embedder
 from .safety.extension import make_safety_layer
 from .state import Session
-from .sync.manager import SyncManager
 from .vision import worker as vision_worker
 
 
@@ -77,9 +76,8 @@ class Runtime:
                               decide=self.episode_decision, cancel_companion=self.companion.cancel)
         self.companion.wake = self.wake                        # driver speech goes to it during episodes
         self.memory = MemoryAgent(cfg, self.bus, self.session, self.llm, self.store)
-        self.sync = SyncManager(cfg, self.bus, uid)
         for coro, name in [(self.wake.run(), "wake"), (self.companion.run(), "companion"),
-                           (self.memory.run(), "memory"), (self.sync.run(), "sync"),
+                           (self.memory.run(), "memory"),
                            (self._telemetry(), "telemetry"),
                            # (self.safety.run(), "safety"),       # Safety Agent disabled
                            (self._vision_events(), "vision-events"), (self._llm_watch(), "llm-watch")]:
@@ -148,7 +146,6 @@ class Runtime:
                 await self.db.save_profile(self.session.user_id,
                                            dict(b, created_at=time.time(), frames=ev.get("frames", 0)))
                 self.profile = b
-                self.sync.trigger()
             except Exception as e:  # noqa: BLE001
                 print(f"[runtime] could not save the baseline: {e}", flush=True)
         self.calibration = dict(state="calibrated" if ev.get("ok") else "failed", progress=1.0,

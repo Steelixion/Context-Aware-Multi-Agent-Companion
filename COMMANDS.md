@@ -181,9 +181,8 @@ Everything else is an environment variable named `DC_<NAME>`.
 | `DC_PIPER_MODELS` | auto | `en=C:/voices/en.onnx,ur=...`; auto-detected in `models/tts/` or `tts/voices/` |
 | `DC_SER_MODEL` | | Hugging Face speech-emotion model id (needs `transformers torch`) |
 | `DC_EMBED_MODEL` | multilingual MiniLM | embedding model (needs `fastembed`) |
-| `DC_DATA_DIR` | `data/` | SQLite database, vector memory, sync outbox |
+| `DC_DATA_DIR` | `data/` | SQLite database, vector memory, episode logs |
 | `DC_HOST`, `DC_PORT` | `127.0.0.1`, `8000` | server address |
-| `DC_CLOUD_URL`, `DC_CLOUD_TOKEN` | | optional encrypted profile sync target |
 
 ## 6a. Golden-dataset evaluation of the drowsiness pipeline
 

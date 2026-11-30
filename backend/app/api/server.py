@@ -61,7 +61,6 @@ def create_app(cfg: Config | None = None) -> FastAPI:
     async def profile(p: Profile):
         await rt.db.update_user(rt.session.user_id, p.display_name, p.lang)
         rt.session.name, rt.session.lang = p.display_name, p.lang
-        rt.sync.trigger()
         return {"ok": True}
 
     @app.get("/api/history")
@@ -81,15 +80,6 @@ def create_app(cfg: Config | None = None) -> FastAPI:
     @app.delete("/api/memories/{memory_id}")
     async def del_memory(memory_id: str):
         await rt.store.delete(rt.session.user_id, memory_id)
-        return {"ok": True}
-
-    @app.get("/api/sync")
-    async def sync_status():
-        return rt.sync.status
-
-    @app.post("/api/sync/now")
-    async def sync_now():
-        rt.sync.trigger()
         return {"ok": True}
 
     @app.get("/api/calibration")
@@ -122,7 +112,7 @@ def create_app(cfg: Config | None = None) -> FastAPI:
         s = rt.session
         # status changes after this arrive as 'stt' events on the same (ordered) socket
         stt = rt.listener.engine if rt.listener else "off"
-        await sock.send_text(json.dumps(dict(type="snapshot", chat=s.chat_log, sync=rt.sync.status,
+        await sock.send_text(json.dumps(dict(type="snapshot", chat=s.chat_log,
                                              name=s.name, lang=s.lang, stt=stt, llm_online=rt.llm_online,
                                              calibration=rt.calibration)))
 

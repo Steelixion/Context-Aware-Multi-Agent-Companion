@@ -6,11 +6,11 @@ CREATE TABLE IF NOT EXISTS users (
     user_id        TEXT PRIMARY KEY,                 -- UUID
     display_name   TEXT NOT NULL,
     preferred_lang TEXT NOT NULL DEFAULT 'en',
-    cloud_account  TEXT,                             -- NULL until linked
+    cloud_account  TEXT,                             -- unused (no account linking); kept so existing databases stay valid
     settings_json  TEXT NOT NULL DEFAULT '{}',       -- thresholds, voice, etc.
     created_at     REAL NOT NULL,
     updated_at     REAL NOT NULL,
-    deleted_at     REAL                              -- tombstone for sync
+    deleted_at     REAL                              -- soft delete
 );
 
 -- One row per drive/session.
@@ -39,10 +39,9 @@ CREATE TABLE IF NOT EXISTS monitoring_logs (
     mar              REAL,
     safety_prompt    TEXT,                           -- text/ID of warning issued, NULL if none
     emotion          TEXT,                           -- speech-emotion label, if available
-    synced           INTEGER NOT NULL DEFAULT 0
+    synced           INTEGER NOT NULL DEFAULT 0      -- unused (no sync); kept so existing databases stay valid
 );
 CREATE INDEX IF NOT EXISTS idx_logs_record_ts ON monitoring_logs(record_id, ts);
-CREATE INDEX IF NOT EXISTS idx_logs_unsynced ON monitoring_logs(synced) WHERE synced = 0;
 
 -- Per-driver calibration baselines (Implementation ch. 6.2); the newest row is the active profile.
 CREATE TABLE IF NOT EXISTS calibration_profiles (
@@ -83,16 +82,6 @@ CREATE TABLE IF NOT EXISTS episode_log (
     data_json        TEXT                            -- probabilities, state, etc.
 );
 CREATE INDEX IF NOT EXISTS idx_episode_log ON episode_log(episode_id, ts);
-
--- Sync bookkeeping.
-CREATE TABLE IF NOT EXISTS sync_state (
-    id               INTEGER PRIMARY KEY CHECK (id = 1),
-    last_success_at  REAL,
-    last_attempt_at  REAL,
-    last_bundle_hash TEXT,
-    last_error       TEXT
-);
-INSERT OR IGNORE INTO sync_state(id) VALUES (1);
 
 CREATE TABLE IF NOT EXISTS schema_version (version INTEGER NOT NULL);
 INSERT INTO schema_version(version) SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM schema_version);

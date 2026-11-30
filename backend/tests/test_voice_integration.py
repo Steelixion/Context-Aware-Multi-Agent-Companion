@@ -14,7 +14,6 @@ def app_env(monkeypatch, tmp_path, fake_mic):
     monkeypatch.setenv("DC_ENABLE_SPEAKER", "0")
     monkeypatch.setenv("DC_VISION_MODE", "sim")
     monkeypatch.setenv("DC_LLM_URL", "http://127.0.0.1:9/v1")   # nothing there: offline reply
-    monkeypatch.setenv("DC_SYNC_INTERVAL", "3600")
     return fake_mic
 
 
@@ -81,8 +80,7 @@ def test_streamed_audio_over_websocket_reaches_companion(monkeypatch, tmp_path):
     from app.api.server import create_app
     from app.config import Config
     for k, v in dict(DC_DATA_DIR=str(tmp_path / "data"), DC_ENABLE_MIC="1", DC_MIC_SOURCE="stream",
-                     DC_ENABLE_SPEAKER="0", DC_VISION_MODE="sim", DC_LLM_URL="http://127.0.0.1:9/v1",
-                     DC_SYNC_INTERVAL="3600").items():
+                     DC_ENABLE_SPEAKER="0", DC_VISION_MODE="sim", DC_LLM_URL="http://127.0.0.1:9/v1").items():
         monkeypatch.setenv(k, v)
     audio, sr = load_wav("en")
     x = np.concatenate([np.zeros(16000, np.float32), resample(audio, sr, 16000), np.zeros(16000 * 2, np.float32)])
